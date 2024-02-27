@@ -11,6 +11,10 @@
 
 Project ini merupakan website sistem informasi yang digunakan untuk melakukan data kepada para alumni SMAN 4 Banjarbaru. Project ini dibangun menggunakan framework laravel dengan menggunakan css melalui bootstrap dan menggunakan mysql sebagai database.
 
+## Project Progress
+
+https://trello.com/b/Ew5PZ21W/project-sman-4-banjarbaru
+
 ## Design UI/UX
 
 https://www.figma.com/file/HIsn824LdAh7Duo4glfrBd/Web-App-SMAN-4-Banjarbaru?type=design&node-id=0-1&mode=design&t=Cq4vaB0yRF15CtgT-0
