@@ -16,10 +16,11 @@ use Illuminate\Support\Facades\Route;
 */
 
 // Route::get('/', [AuthController::class , 'index'] );
+Route::get('/', [AuthController::class , 'index'] );
 
-Route::get('/', function () {
-    return view('dummy');
-});
+// Route::get('/', function () {
+//     return view('dummy');
+// });
 
 Route::get('/master-alumni', [AdminController::class , 'index'] )-> name('master-alumni');
 
