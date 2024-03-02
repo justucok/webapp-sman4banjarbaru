@@ -10,7 +10,7 @@
 
 <body>
     <h1>This is Master Data Alumni</h1>
-    <form action="{{ route('alumni.create') }}" method="POST">
+    <form action="{{ route('alumni-create') }}" method="POST">
         @csrf
         <label>Nama :</label><br>
         <input name="name" type="text" id="event_name"><br>
