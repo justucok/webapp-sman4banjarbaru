@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -15,17 +16,27 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-// Route::get('/', [AuthController::class , 'index'] );
-Route::get('/', [AuthController::class , 'index'] );
+/* Auth Routes */
 
-// Route::get('/', function () {
-//     return view('dummy');
-// });
+Route::get('/', [AuthController::class , 'index'] )-> name('login');
+Route::post('/', [AuthController::class , 'authenticate'] );
+Route::get('/register', [AuthController::class , 'register'] )-> name('register');
+Route::post('/register', [AuthController::class , 'store'] );
+Route::get('/auth-confirm', [AuthController::class , 'authConfirm'] )-> name('auth-confirm');
+
+// End Auth Routes
+
+// Admin Routes
 
 Route::get('/master-alumni', [AdminController::class , 'index'] )-> name('master-alumni');
-
-Route::post('/post-alumni', [AdminController::class , 'index'] )-> name('alumni.create');
-
+Route::post('/post-alumni', [AdminController::class , 'index'] )-> name('alumni-create');
 Route::get('/master-event', [AdminController::class , 'event'] )-> name('master-event');
+Route::post('/post-event', [AdminController::class , 'saveEvent'] )-> name('event-create');
 
-Route::post('/post-event', [AdminController::class , 'saveEvent'] )-> name('event.create');
+// End Admin Routes
+
+// User Routes
+
+Route::get('/dashboard', [UserController::class , 'index'] )-> name('dashboard');
+
+// End User Routes
