@@ -134,5 +134,5 @@
         <p>SMA Negeri 4 Banjarbaru <br> &copy; Copyright 2024</p>
     </div>
 </footer>
-
+{{-- Footer End --}}
 </html>
