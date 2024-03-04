@@ -1,10 +1,10 @@
 @extends('layout.auth')
 
 @section('content')
-    <div class="col-md-7 pe-0">
+    <div class="col-md-7 " style="padding: 10% 0%;">
         <div class="form-left h-100 py-5 px-5">
             <!-- Start Form -->
-            <form action="" class="row g-4 justify-content-end">
+            <form action="{{ route("login") }}" method="POST" class="row g-4 justify-content-end">
                 @csrf
                 <div class="col-12">
                     <h3 class="mb-3 fw-bold">Masuk</h3>
@@ -15,7 +15,7 @@
                     </div>
                 </div>
                 <div class="mb-3">
-                    <label for="password" class="form-label">Paswword</label>
+                    <label for="password" class="form-label">Password</label>
                     <input type="password" class="form-control" name="password" id="password"
                         placeholder="Masukan Password">
                 </div>
