@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISTEM INFORMASI ALUMNI</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+</head>
+
+<body>
+    <!-- Start Navbar -->
+    <nav class="navbar navbar-expand-lg fw-bold navbar-light bg-light">
+        <div class="container">
+            <!-- Navbar brand -->
+            <img src="https://static.schoolmedia.id/assets/socmed/NI/photo/sman4banjarbaru.png" alt=""
+                style="width: 60px; height: auto;">
+            <a class="navbar-brand p-2" href="#">SISTEM INFORMASI ALUMNI</a>
+
+            <!-- Collapse button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navbar links -->
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Event</a>
+                    </li>
+                    <li class="nav-item" style="border-radius: 10px;">
+                        <a class="nav-link" href="#">Profile</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- End Navbar -->
+    <!-- Form Start -->
+    <div class="container-fluid mt-4">
+        <div class="row align-items-start">
+            <div class="text-primary col" style="margin-right: 10px; margin-left: 10px;">
+                Data Event
+            </div>
+            <div class="col" style="margin-right: 10px; margin-left: 10px;">
+                <div class="mb-3">
+                    <label for="exampleFormControlInput1" class="form-label">Nama</label>
+                    <input type="email" class="form-control" id="exampleFormControlInput1">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleFormControlInput1" class="form-label">Tempat</label>
+                    <input type="email" class="form-control" id="exampleFormControlInput1">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleFormControlTextarea1" class="form-label">Keterangan</label>
+                    <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col text-primary">
+                    Tanggal & Jam
+                </div>
+                <div class="col me-5">
+                    <div class="container-fluid">
+                        <div class="row gy-5">
+                            <div class="col-6">
+                                <div class="p-3">
+                                    <style>
+                                        .form-group {
+                                            display: flex;
+                                            flex-direction: column;
+                                        }
+
+                                        label {
+                                            margin-bottom: 5px;
+                                            /* Atur jarak antara label dan input */
+                                        }
+                                    </style>
+
+                                    <div class="form-group">
+                                        <label for="date">Tanggal:</label>
+                                        <input type="date" id="date" name="date">
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-3">
+                                    <label for="time">Jam:</label><br>
+                                    <input type="time" id="time" name="time">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Form End -->
+        <!-- Start Button -->
+        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-1 fixed-bottom">
+            <a class="register-link text-dark" href="event.html" style="text-decoration: none;">Batal</a>
+            <button class="btn btn-primary me-md-2" type="button">Simpan</button>
+        </div>
+        <!-- End Button -->
+
+</body>
+
+</html>
