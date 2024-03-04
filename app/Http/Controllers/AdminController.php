@@ -136,4 +136,5 @@ class AdminController extends Controller
         return redirect()->route('master-event');
 
     }
+
 }

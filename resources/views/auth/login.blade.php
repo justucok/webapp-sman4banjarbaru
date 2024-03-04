@@ -4,7 +4,7 @@
 <form action="{{ route('login') }}" method="POST">
     @csrf
     <div class="container">
-        <div class="row justify-content-center align-items-center">
+        <div class="row justify-content-center bg-light">
             <div class="col-lg-8 col-md-8 infinity-form-container">
                 <div class="col-lg-9 col-md-12 col-sm-9 col-xs-12 infinity-form">
                     <div class=" mb-4">

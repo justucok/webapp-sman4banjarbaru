@@ -12,8 +12,8 @@
 
 <body>
     <!-- {{-- LAYOUT START --}} -->
-    <div class="container-fluid align-item-center">
-        <div class="row align-items-center " style="height: 100vh;">
+    <div class="container-fluid align-item-cente bg-secondary" style="height: 100vh">
+        <div class="row align-items-center">
             @include('shared.logo')
             <div class="col-md-6 p-4 ">
                 @yield('content')
