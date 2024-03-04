@@ -1,40 +1,35 @@
 @extends('layout.auth')
 
 @section('content')
-<form action="{{ route('login') }}" method="POST">
-    @csrf
-    <div class="container">
-        <div class="row justify-content-center bg-light">
-            <div class="col-lg-8 col-md-8 infinity-form-container">
-                <div class="col-lg-9 col-md-12 col-sm-9 col-xs-12 infinity-form">
-                    <div class=" mb-4">
-                        <label class="fs-4 fw-bold ">Masuk</label>
-                    </div>
-                    <div class="mb-3">
+    <div class="col-md-7 pe-0">
+        <div class="form-left h-100 py-5 px-5">
+            <!-- Start Form -->
+            <form action="" class="row g-4 justify-content-end">
+                @csrf
+                <div class="col-12">
+                    <h3 class="mb-3 fw-bold">Masuk</h3>
+                    <div class="">
                         <label for="email" class="form-label">Email</label>
-                        <input class="form-control" name="email" id="email" type="email" placeholder="Masukan email anda"
-                            aria-label="enabled input example" enabled>
-                    </div>
-                    <div class="mb-3">
-                        <label for="password" class="form-label">Password</label>
-                        <input class="form-control" name="password" id="password" type="password"
-                            placeholder="Masukan password anda" aria-label="enabled input example"
-                            enabled>
-                    </div>
-
-                    <!-- Login Button -->
-                    <div class="d-grid gap-4 pt-5 pb-2">
-                        <button class="btn btn-primary"
-                            type="submit" style="background-color: #1375AC;">Masuk</button>
-                    </div>
-                    <div class="text-center mb-5 p-2 text-black">Belum punya akun?
-                        <a class="register-link" href="{{ route('register') }}">Daftar</a>
+                        <input type="email" class="form-control" name="email" id="email"
+                            placeholder="Masukan Email Anda">
                     </div>
                 </div>
-            </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Paswword</label>
+                    <input type="password" class="form-control" name="password" id="password"
+                        placeholder="Masukan Password">
+                </div>
+                <!-- start Button -->
+                <div class="col-12">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary fw-bold" type="submit">Masuk</button>
+                    </div>
+                    <div class="text-center mb-5 text-black fs-6">Belum punya akun ?
+                        <a class="register-link" type="submit" href="{{ route('register') }}">Daftar</a>
+                    </div>
+                    <!-- End Form -->
+            </form>
+            <!-- End Form -->
         </div>
     </div>
-
-</form>
 @endsection
-
