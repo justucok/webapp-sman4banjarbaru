@@ -38,5 +38,6 @@ Route::post('/post-event', [AdminController::class , 'saveEvent'] )-> name('even
 // User Routes
 
 Route::get('/dashboard', [UserController::class , 'index'] )-> name('dashboard');
+Route::get('/profile', [UserController::class , 'profile'] )-> name('profile');
 
 // End User Routes
