@@ -18,7 +18,7 @@
                 <div class="col-lg-10 offset-lg-1 ">
                     <div class="bg-white shadow rounded" >
                         <div class="row">
-                            <div class="col-md-5  d-md-block bg-light" style="padding: 20% 0%;">
+                            <div class="col-md-5 d-md-block bg-light" style="padding: 20% 0%;">
                                 <div class="form-right text-white text-center">
                                     <i class="bi bi-bootstrap"></i>
                                     <!-- Start Image -->
