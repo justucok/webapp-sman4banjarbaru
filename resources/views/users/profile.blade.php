@@ -162,14 +162,10 @@
                                                                                 </div>
                                                                                 <!-- End Form -->
                                                                                 <!-- Start Button -->
-                                                                                <div
-                                                                                    class="d-grid gap-2 d-md-flex justify-content-md-end mt-1">
-                                                                                    <a class="register-link"
-                                                                                        href="event.html">Batal</a>
-                                                                                    <button
-                                                                                        class="btn btn-primary me-md-2"
-                                                                                        type="button">Simpan</button>
-                                                                                </div>
+                                                                                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                                                                    <button class="btn btn-toggle me-md-2" type="button">Batal</button>
+                                                                                    <button class="btn btn-primary" type="button">Simpan</button>
+                                                                                  </div>
                                                                                 <!-- End Button -->
                                                                             </div>
                                                                         </div>
