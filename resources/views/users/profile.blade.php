@@ -1,178 +1,113 @@
 @extends('layout.dashboard')
 
 @section('content')
-<!-- Image Start -->
-<div class="container-fluid">
-    <div class="row align-items-start">
-        <div style="position: relative; width: 10000vh;">
-            <img src="https://sman4banjarbaru.sch.id/themes/template3/images/head.jpg" class="d-block w-100" alt="..."
-                style="height: 300px;">
-            <div
-                style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; text-align: center;">
-                <h2>DATA DIRI ALUMNI</h2>
-            </div>
+    {{-- Img Banner Start --}}
+    <div style="position: relative; text-align: center;">
+        <img src="https://sman4banjarbaru.sch.id/themes/template3/images/head.jpg" class="img-fluid"
+            style="height: 300px; width: 100%" alt="...">
+        <div
+            style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 30px; font-weight: bold;">
+            DATA DIRI ALUMNI
         </div>
-        <!-- Image End -->
-        <!-- Form End -->
+    </div>
+    {{-- Img Banner End --}}
+    {{-- Form --}}
 
-        <div class="border container text-start mt-6 px-6" style="padding: 0px 100px;">
-            <!-- Menambahkan padding di kiri dan kanan -->
-            <div class="border row align-items-center mt-4">
-                <div class="col text-primary fw-bold">
+    <div class="container border border-2 rounded my-2 ">
+        {{-- Data diri --}}
+        <div class="container mt-3 ">
+            <div class="row align-items-start">
+                <div class=" text-primary fw-bold col">
                     Data Diri
                 </div>
-                <div class="containers-start row align-items-center">
-                    <div class="col text-primary">
+                <div class="col">
+                    <div class="mb-3">
+                        <label for="exampleFormControlInput1" class="form-label">Nama</label>
+                        <input type="email" class="form-control" id="exampleFormControlInput1"
+                            placeholder="Masukan Nama Lengkap Anda">
+                        <label for="exampleFormControlTextarea1" class="form-label">Alamat</label>
+                        <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"
+                            placeholder="Masukan Alamat Lengkap Anda"></textarea>
                     </div>
-                    <div class=" col-11">
-                        <div class="mb-3">
-                            <label for="exampleFormControlInput1" class="form-label">Nama</label>
-                            <input type="email" class="form-control" id="exampleFormControlInput1">
-                            <div class="mb-3">
-                                <label for="exampleFormControlTextarea1" class="form-label">Alamat</label>
-                                <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
-                            </div>
-                            <label for="tanggal" class="form-label">Tanggal Lahir</label>
-                            <input type="date" class="form-control" id="tanggal" name="tanggal"
-                                style="width: 140px; height: 60px;">
-                            <label for="pilihan" class="form-label">Angkatan</label>
-                            <select class="form-select" id="pilihan" name="pilihan" style="width: 140px; height: 60px;">
-                                <option value="1">Alumni</option>
-                                <option value="2">2023</option>
-                                <option value="3">2022</option>
-                                <option value="4">2021</option>
-                                <option value="5">2020</option>
-                                <option value="6">2019</option>
-                            </select>
-                            <label for="pilihan" class="form-label">Jurusan</label>
-                            <select class="form-select" id="pilihan" name="pilihan" style="width: 140px; height: 60px;">
-                                <option value="1">Jurusan</option>
-                                <option value="2">IPA</option>
-                                <option value="3">IPS</option>
-                            </select>
-                            <label for="pilihan" class="form-label">Alumni Kelas</label>
-                            <select class="form-select" id="pilihan" name="pilihan" style="width: 140px; height: 60px;">
-                                <option value="1">Alumni Kelas</option>\
-                                <option value="2">IPA 1</option>
-                                <option value="3">IPA 2</option>
-                                <option value="4">IPA 3</option>
-                                <option value="5">IPS 1</option>
-                                <option value="6">IPS 2</option>
-                                <option value="7">IPS 3</option>
-                            </select>
-                        </div>
+                    <label for="pilihan" class="form-label">Angkatan</label>
+                    <select class="form-select" id="pilihan" name="pilihan" style="width: 120px; height: 40px;">
+                        <option value="1">Alumni</option>
+                        <option value="2">2023</option>
+                        <option value="3">2022</option>
+                        <option value="4">2021</option>
+                        <option value="5">2020</option>
+                        <option value="6">2019</option>
+                    </select>
+                    <label for="pilihan" class="form-label">Jurusan</label>
+                    <select class="form-select" id="pilihan" name="pilihan" style="width: 120px; height: 40px;">
+                        <option value="1">Jurusan</option>
+                        <option value="2">IPA</option>
+                        <option value="3">IPS</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        {{-- End Data diri --}}
+        {{-- Universitas --}}
+        <div class="container mt-2 ">
+            <div class="row align-items-center">
+                <div class="text-primary fw-bold col">
+                    Universitas
+                </div>
+                <div class="col">
+                    <div class="mb-3">
+                        <label for="exampleFormControlInput1" class="form-label">Universitas</label>
+                        <input type="email" class="form-control" id="exampleFormControlInput1"
+                            placeholder="Masukan Universitas Anda">
                     </div>
+                </div>
+            </div>
+        </div>
+        {{-- End Universitas --}}
+        {{-- Pekerjaan --}}
+        <div class="container  mt-2">
+            <div class="row align-items-start">
+                <div class="text-primary fw-bold col">
+                    Pekerjaan
+                </div>
+                <div class="col">
+                    <label for="exampleFormControlInput1" class="form-label">Pekerjaan</label>
+                    <input type="email" class="form-control" id="exampleFormControlInput1"
+                        placeholder="Masukan Pekerjaan Anda">
+                </div>
+            </div>
+        </div>
+        {{-- End Pekerjaan --}}
+        {{-- Data Tambahan --}}
+        <div class="container mt-2">
+            <div class="row align-items-start">
+                <div class="text-primary fw-bold col">
+                    Data Tambahan
+                </div>
+                <div class=" col ">
+                    <label for="exampleFormControlInput1" class="form-label">Prestasi</label>
+                    <input type="email" class="form-control" id="exampleFormControlInput1"
+                        placeholder="Masukan Prestasi Anda">
+                    <label for="exampleFormControlInput1" class="form-label">Instagram</label>
+                    <input type="email" class="form-control" id="exampleFormControlInput1"
+                        placeholder="Masukan Instagram Anda">
+                    <label for="exampleFormControlInput1" class="form-label">Facebook</label>
+                    <input type="email" class="form-control" id="exampleFormControlInput1"
+                        placeholder="Masukan Facebook Anda">
+                    <label for="exampleFormControlTextarea1" class="form-label">Sosial Media Lainnya</label>
+                    <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"
+                        placeholder="Sosial Media Anda"></textarea>
+                </div>
+            </div>
+        </div>
+        {{-- End Data Tambahan --}}
+        <!-- Start Button -->
+        <div class="d-grid gap-3 d-md-flex justify-content-md-end my-1">
+            <a class="nav-link" href="event.html">Batal</a>
+            <button class="btn btn-primary me-md-2" type="button">Simpan</button>
+        </div>
+        <!-- End Button -->
+    </div>
 
-                    <div class="col-12">
-                        <div class="row align-items-center">
-                            <div class="col text-primary fw-bold">
-                                Universitas
-                            </div>
-                            <div class="container-fluid text-start">
-                                <div class="row align-items-center">
-                                    <div class="col text-primary">
-                                    </div>
-                                    <div class="col-11">
-                                        <div class="mb-3">
-                                            <label for="exampleFormControlInput1" class="form-label">Universitas</label>
-                                            <input type="email" class="form-control" id="exampleFormControlInput1">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="row align-items-center">
-                                        <div class="col text-primary fw-bold">
-                                            Pekerjaan
-                                        </div>
-                                        <div class="container-fluid text-start">
-                                            <div class="row align-items-center">
-                                                <div class="col text-primary">
-                                                </div>
-                                                <div class="col-11">
-                                                    <div class="mb-3">
-                                                        <label for="exampleFormControlInput1"
-                                                            class="form-label">Pekerjaan</label>
-                                                        <input type="email" class="form-control"
-                                                            id="exampleFormControlInput1">
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-12">
-                                                <div class="row align-items-center">
-                                                    <div class="col text-primary fw-bold">
-                                                        Data Diri
-                                                    </div>
-                                                    <div class="container-fluid text-start">
-                                                        <div class="row align-items-center">
-                                                            <div class="col text-primary">
-                                                            </div>
-                                                            <div class="col-11">
-                                                                <div class="mb-3">
-                                                                    <label for="exampleFormControlInput1"
-                                                                        class="form-label">Prestasi</label>
-                                                                    <input type="email" class="form-control"
-                                                                        id="exampleFormControlInput1">
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-12">
-                                                                <div class="row align-items-center">
-                                                                    <div class="col text-primary fw-bold">
-                                                                    </div>
-                                                                    <div class="container-fluid text-start">
-                                                                        <div class="row align-items-center">
-                                                                            <div class="col text-primary">
-                                                                            </div>
-                                                                            <div class="col-11">
-                                                                                <div class="mb-3">
-                                                                                    <label
-                                                                                        for="exampleFormControlInput1"
-                                                                                        class="form-label">Prestasi</label>
-                                                                                    <input type="email"
-                                                                                        class="form-control"
-                                                                                        id="exampleFormControlInput1">
-                                                                                </div>
-                                                                            </div>
-                                                                            <div class="col-12">
-                                                                                <div class="row align-items-center">
-                                                                                    <div
-                                                                                        class="col text-primary fw-bold">
-                                                                                    </div>
-                                                                                    <div
-                                                                                        class="container-fluid text-start">
-                                                                                        <div
-                                                                                            class="row align-items-center">
-                                                                                            <div
-                                                                                                class="col text-primary">
-                                                                                            </div>
-                                                                                            <div class="col-11">
-                                                                                                <div class="mb-3">
-                                                                                                    <label
-                                                                                                        for="exampleFormControlTextarea1"
-                                                                                                        class="form-label">Sosial
-                                                                                                        Media
-                                                                                                        Lainnya</label>
-                                                                                                    <textarea
-                                                                                                        class="form-control"
-                                                                                                        id="exampleFormControlTextarea1"
-                                                                                                        rows="3"></textarea>
-                                                                                                </div>
-                                                                                            </div>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                                <!-- End Form -->
-                                                                                <!-- Start Button -->
-                                                                                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                                                                                    <button class="btn btn-toggle me-md-2" type="button">Batal</button>
-                                                                                    <button class="btn btn-primary" type="button">Simpan</button>
-                                                                                  </div>
-                                                                                <!-- End Button -->
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                @endsection
+    {{-- Form End --}}
+@endsection
