@@ -20,6 +20,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [AuthController::class , 'index'] )-> name('login');
 Route::post('/', [AuthController::class , 'authenticate'] );
+Route::post('/logout', [AuthController::class , 'logout'] )-> name('logout');
+
 Route::get('/register', [AuthController::class , 'register'] )-> name('register');
 Route::post('/register', [AuthController::class , 'store'] );
 Route::get('/auth-confirm', [AuthController::class , 'authConfirm'] )-> name('auth-confirm');

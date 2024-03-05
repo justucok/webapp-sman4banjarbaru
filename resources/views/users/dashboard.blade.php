@@ -1,68 +1,32 @@
 @extends('layout.dashboard')
 
 @section('content')
-    <div class="container-fluid">
-        <div class="row align-items-start">
-            <div class="col-12 p-0">
-                <img src="https://sman4banjarbaru.sch.id/themes/template3/images/head.jpg" class="image-fluid w-100"
-                    alt="..." style="height: 300px; ">
-                <div
-                    style="position: absolute; top: 35%; left: 50%; transform: translate(-50%, -50%); color: white; text-align: center;">
-                    <h2>EVENT TERBARU</h2>
-                </div>
-            </div>
-            <!-- Image End -->
-            <!-- Card  Start -->
-
-            @include('shared.card')
-
-            <!-- Card End-->
-            {{-- Text Bar Start --}}
-
-            <div class="container justify-content-center">
-                <div class="d-flex badge justify-content-center align-items-center bg-primary text-wrap" style="height: 80px; margin: 10px 100px">
-                    <h5 class="fw-bold text-center">Event Yang Akan Dibuka</h5>
-                </div>
-            </div>
-
-            <!-- Text Bar End -->
-
-            <div class="row align-items-start">
-                <div class="col">
-                    <div class="container mt-2">
-                        <div class="container mt-2">
-                            <div class="row align-items-center">
-                                <div class="col-auto">
-                                    <div class="container text-center">
-                                        <div class="row">
-                                            <div class="col">
-                                                <!-- Start Search Bar -->
-                                                @include('shared.search-bar')
-                                                <!-- End Search Bar -->
-                                                {{-- <div class="container text-center">
-                                                    <div class="row">
-                                                        <div class="col">
-
-                                                            <!-- Button Start -->
-                                                            {{-- @include('shared.search-filter-button') --}}
-                                                            <!-- Button End -->
-                                                        {{-- </div>
-                                                    </div>
-                                                </div> --}}
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- button End -->
-                                </div>
-                                <!-- Card Start -->
-                                @include('shared.event-list')
-                                <!-- Card End -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    {{-- Img Banner Start --}}
+    <div style="position: relative; text-align: center;">
+        <img src="https://sman4banjarbaru.sch.id/themes/template3/images/head.jpg" class="img-fluid"
+            style="height: 300px; width: 100%" alt="...">
+        <div
+            style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 30px; font-weight: bold;">
+            EVENT YANG AKAN DIBUKA
+        </div>
+    </div>
+    {{-- Img Banner End --}}
+    {{-- Card Start --}}
+    @include('shared.card')
+    {{-- Card End --}}
+    {{-- Title Banner --}}
+    <div class="container my-3 rounded bg-primary text-light text-center">
+        <div class="row">
+            <div class="col-12 fw-bold my-4">
+                Event Yang Akan Dibuka
             </div>
         </div>
     </div>
+    {{-- End Title Banne --}}
+    {{-- Search bar Start --}}
+    @include('shared.search-bar')
+    {{-- Search Bar End --}}
+    {{-- Event List Start --}}
+    @include('shared.event-list')
+    {{-- Event List End --}}
 @endsection
