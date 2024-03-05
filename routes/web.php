@@ -34,7 +34,9 @@ Route::get('/master-alumni', [AdminController::class , 'index'] )-> name('master
 Route::post('/post-alumni', [AdminController::class , 'index'] )-> name('alumni-create');
 Route::get('/master-event', [AdminController::class , 'event'] )-> name('master-event');
 Route::post('/post-event', [AdminController::class , 'saveEvent'] )-> name('event-create');
-
+// Route::get('/dashboard-admin', function () {
+//     return view('layout.admin-dashboard');
+// });
 // End Admin Routes
 
 // User Routes
