@@ -19,21 +19,24 @@ use Illuminate\Support\Facades\Route;
 /* Auth Routes */
 
 Route::get('/', [AuthController::class , 'index'] )-> name('login');
+
 Route::post('/', [AuthController::class , 'authenticate'] );
 Route::post('/logout', [AuthController::class , 'logout'] )-> name('logout');
 
 Route::get('/register', [AuthController::class , 'register'] )-> name('register');
 Route::post('/register', [AuthController::class , 'store'] );
-Route::get('/auth-confirm', [AuthController::class , 'authConfirm'] )-> name('auth-confirm');
+
+Route::get('/auth-show', [AuthController::class , 'show'] )-> name('auth-show');
 
 // End Auth Routes
 
 // Admin Routes
 
-Route::get('/master-alumni', [AdminController::class , 'index'] )-> name('master-alumni');
-Route::post('/post-alumni', [AdminController::class , 'index'] )-> name('alumni-create');
-Route::get('/master-event', [AdminController::class , 'event'] )-> name('master-event');
-Route::post('/post-event', [AdminController::class , 'saveEvent'] )-> name('event-create');
+Route::get('/master-alumni', [AdminController::class , 'indexAlumni'] )-> name('master-alumni');
+Route::post('/alumni-store', [AdminController::class , 'storeAlumni'] )-> name('alumni-store');
+
+Route::get('/master-event', [AdminController::class , 'indexEvent'] )-> name('master-event');
+Route::post('/event-store', [AdminController::class , 'storeEvent'] )-> name('event-store');
 // Route::get('/dashboard-admin', function () {
 //     return view('layout.admin-dashboard');
 // });

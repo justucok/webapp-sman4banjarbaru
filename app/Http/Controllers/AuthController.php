@@ -60,10 +60,10 @@ class AuthController extends Controller
             'password' => Hash::make($validated['password']),
         ]);
 
-        return redirect()->route('auth-confirm');
+        return redirect()->route('auth-show');
     }
 
-    public function authConfirm() {
+    public function show() {
         return view('auth.confirm');
     }
 }

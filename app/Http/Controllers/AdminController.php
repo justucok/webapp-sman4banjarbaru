@@ -9,8 +9,7 @@ use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
-    public function index()
-    {
+    public function indexAlumni(){
         /* START TEST POST DATA */
 
         // $alumni = new Alumni([
@@ -49,7 +48,7 @@ class AdminController extends Controller
         /* END SEND ALL DATA */
     }
 
-    public function event() {
+    public function indexEvent() {
 
         /* START TEST POST DATA */
 
@@ -79,7 +78,7 @@ class AdminController extends Controller
         /* END SEND ALL DATA */
     }
 
-    public function saveAlumni(){
+    public function storeAlumni(){
 
         /* START TEST REQUEST DATA */
 
@@ -109,10 +108,10 @@ class AdminController extends Controller
 
         /* END POST REQEST DATA */
 
-        return redirect()->route('master-event');
+        return redirect()->route('alumni-store');
     }
 
-    public function saveEvent(){
+    public function storeEvent(){
 
         /* START TEST REQUEST DATA */
 
@@ -133,7 +132,7 @@ class AdminController extends Controller
 
         /* END POST REQEST DATA */
 
-        return redirect()->route('master-event');
+        return redirect()->route('event-store');
 
     }
 
