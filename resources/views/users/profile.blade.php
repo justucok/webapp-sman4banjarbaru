@@ -101,7 +101,7 @@
                             placeholder="Masukan Facebook Anda">
                         <label for="other_account" class="form-label">Sosial Media Lainnya</label>
                         <textarea class="form-control" id="other_account" name="other_account" rows="3"
-                            placeholder="Sosial Media Anda"></textarea>
+                            placeholder="Masukan Sosial Media Anda"></textarea>
                     </div>
                 </div>
             </div>

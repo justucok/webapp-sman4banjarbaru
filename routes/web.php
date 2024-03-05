@@ -39,8 +39,8 @@ Route::post('/post-event', [AdminController::class , 'saveEvent'] )-> name('even
 
 // User Routes
 
-Route::get('/dashboard', [UserController::class , 'index'] )-> name('dashboard');
-Route::get('/profile', [UserController::class , 'profile'] )-> name('profile');
+Route::get('/dashboard', [UserController::class , 'index'] )-> name('dashboard')-> middleware('auth');
+Route::get('/profile', [UserController::class , 'profile'] )-> name('profile')-> middleware('auth');
 Route::post('/profile', [UserController::class , 'store'] )-> name('profile-store');
 
 // End User Routes

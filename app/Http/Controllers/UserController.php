@@ -11,9 +11,14 @@ class UserController extends Controller
     public function index() {
 
         // dump(Event::all());
+        $events = Event::orderBy('created_at', 'desc');
+
+        if (request()->has('search')) {
+            $events = $events->where('event_name', 'like', '%' . request()->get('search', '') . '%');
+        }
 
         return view('users.dashboard', [
-            'events' => Event::orderBy('created_at', 'desc')->get()
+            'events' => $events->get()
         ]);
 
     }
