@@ -43,6 +43,6 @@ Route::post('/post-event', [AdminController::class , 'saveEvent'] )-> name('even
 
 Route::get('/dashboard', [UserController::class , 'index'] )-> name('dashboard')-> middleware('auth');
 Route::get('/profile', [UserController::class , 'profile'] )-> name('profile')-> middleware('auth');
-Route::post('/profile', [UserController::class , 'store'] )-> name('profile-store');
+Route::post('/profile', [UserController::class , 'store'] )-> name('profile-store')-> middleware('auth');
 
 // End User Routes
