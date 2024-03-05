@@ -1,12 +1,32 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
-</head>
-<body>
-    <h1>This is user Dashboard</h1>
-</body>
-</html>
+@extends('layout.dashboard')
+
+@section('content')
+    {{-- Img Banner Start --}}
+    <div style="position: relative; text-align: center;">
+        <img src="https://sman4banjarbaru.sch.id/themes/template3/images/head.jpg" class="img-fluid"
+            style="height: 300px; width: 100%" alt="...">
+        <div
+            style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 30px; font-weight: bold;">
+            EVENT YANG AKAN DIBUKA
+        </div>
+    </div>
+    {{-- Img Banner End --}}
+    {{-- Card Start --}}
+    @include('shared.card')
+    {{-- Card End --}}
+    {{-- Title Banner --}}
+    <div class="container my-3 rounded bg-primary text-light text-center">
+        <div class="row">
+            <div class="col-12 fw-bold my-4">
+                Event Yang Akan Dibuka
+            </div>
+        </div>
+    </div>
+    {{-- End Title Banne --}}
+    {{-- Search bar Start --}}
+    @include('shared.search-bar')
+    {{-- Search Bar End --}}
+    {{-- Event List Start --}}
+    @include('shared.event-list')
+    {{-- Event List End --}}
+@endsection
