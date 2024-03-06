@@ -60,7 +60,7 @@ class AuthController extends Controller
             'password' => Hash::make($validated['password']),
         ]);
 
-        return redirect()->route('register-show');
+        return redirect()->route('register.show');
     }
 
     public function show() {

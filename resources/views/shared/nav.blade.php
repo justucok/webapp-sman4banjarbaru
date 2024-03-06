@@ -5,9 +5,8 @@
                 width="auto" height="30" class="d-inline-block align-text-top me-2">
             SISTEM INFORMASI ALUMNI
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-            aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
@@ -22,9 +21,12 @@
             <div class="d-flex">
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
-                    <button class="btn btn-sm btn-outline-secondary ms-2" type="submit">Log Out</button>
+                    <button class="btn btn-sm btn-outline-secondary" type="submit">Log Out</button>
                     {{-- <a type="submit" class="rounded btn btn-light"><i class="bi bi-box-arrow-in-right"></i> Log Out</a> --}}
                 </form>
+                @if (Auth::user()->is_admin)
+                    <a class="btn btn-sm btn-primary mx-1 " href="{{ route('alumnis.index') }}">ADMIN PANEL</a>
+                @endif
             </div>
         </div>
     </div>

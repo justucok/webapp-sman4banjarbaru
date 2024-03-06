@@ -10,49 +10,45 @@ use Illuminate\Http\Request;
 class AdminController extends Controller
 {
     public function indexAlumni(){
-        /* START TEST GET ALL DATA */
 
-        // dump(Alumni::all());
+        if (!auth()->user()->is_admin) {
+            abort(403);
+        }
 
-        /* END TEST GEST ALL DATA */
+        $alumnis = Alumni::query();
 
-        /* START SEND ALL DATA */
+        if (request()->has('search')) {
+            $alumnis->where('name', 'like', '%' . request()->get('search') . '%');
+        }
+
+        if (request()->has('filter')) {
+            $alumnis->where('graduate', request()->get('filter'));
+        }
+
+        // Fetch the results after applying search and filter
+        $alumnis = $alumnis->get();
 
         return view('admin.master-alumni', [
-            'alumnis' => Alumni::all()
+            'alumnis' => $alumnis
         ]);
-
-        /* END SEND ALL DATA */
     }
 
     public function indexEvent(){
 
-        /* START TEST POST DATA */
+        if (!auth()->user()->is_admin) {
+            abort(403);
+        }
 
-        // $event = new Event([
-        //     'event_name' => 'lulusan',
-        //     'event_date' => '2004-02-27',
-        //     'location' => 'lapangan',
-        //     'event_time' => '08:00',
-        //     'note' => 'gada',
-        // ]);
-        // $event->save();
+        $events = Event::orderBy('created_at', 'asc');
 
-        /* END TEST POST DATA */
-
-        /* START TEST GET ALL DATA */
-
-        // dump(Event::all());
-
-        /* END TEST GET ALL DATA */
-
-        /* START SEND ALL DATA */
+        if (request()->has('search')) {
+            $events = $events->where('event_name', 'like', '%' . request()->get('search', '') . '%');
+        }
 
         return view('admin.master-event', [
-            'events' => Event::orderBy('created_at', 'desc')->get()
+            'events' => $events->get()
         ]);
 
-        /* END SEND ALL DATA */
     }
 
     public function createAlumni(){
@@ -76,20 +72,21 @@ class AdminController extends Controller
             'phone' => request()->get('phone', null),
             'graduate' => request()->get('graduate', null),
             'class' => request()->get('class', null),
-            'university' => request()->get('university', null),
-            'major' => request()->get('major', null),
-            'job' => request()->get('job', null),
-            'office_address' => request()->get('office_address', null),
-            'achievement' => request()->get('achievement', null),
-            'instagram_account' => request()->get('instagram_account', null),
-            'facebook_account' => request()->get('facebook_account', null),
-            'other_account' => request()->get('other_account', null),
+            'university' => request()->get('university', ''),
+            'major' => request()->get('major', ''),
+            'job' => request()->get('job', ''),
+            'office_address' => request()->get('office_address', ''),
+            'achievement' => request()->get('achievement', ''),
+            'instagram_account' => request()->get('instagram_account', ''),
+            'facebook_account' => request()->get('facebook_account', ''),
+            'other_account' => request()->get('other_account', ''),
+            'image_url' => request()->get('image_url', ''),
         ]);
         $alumni->save();
 
         /* END POST REQEST DATA */
 
-        return redirect()->route('master-alumni');
+        return redirect()->route('alumnis.index');
     }
 
     public function createEvent(){
@@ -97,12 +94,6 @@ class AdminController extends Controller
     }
 
     public function storeEvent(){
-
-        /* START TEST REQUEST DATA */
-
-        dump(request()->get('event_name', null));
-
-        /* END TEST REQUEST DATA */
 
         /* START POST REQUEST DATA */
 
@@ -117,7 +108,7 @@ class AdminController extends Controller
 
         /* END POST REQEST DATA */
 
-        return redirect()->route('event-store');
+        return redirect()->route('events.index');
 
     }
 

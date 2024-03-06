@@ -9,7 +9,7 @@
                 <div class="card-body d-flex justify-content-between align-items-center">
                     <div>
                         <h5 class="card-title">Jumlah Alumni</h5>
-                        <p class="card-text">80</p>
+                        <p class="card-text">{{ $alumnis->count() }}</p>
                     </div>
                     <div>
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
@@ -26,11 +26,16 @@
         <div class="container-fluid px-4">
             <div class="row">
                 <div class="col-2">
-                    <a class="btn btn-primary btn-sm m-1" href="master event.html" role="button">+ Tambah
+                    <a class="btn btn-primary btn-sm m-1" href="{{ route('alumnis.create') }}" role="button">+ Tambah
                         Alumni</a>
                 </div>
                 <div class="col-6">
-                      @include('shared.search-bar')
+                    <div class="container">
+                        <form class="d-flex" action="{{ route('alumnis.index') }}" method="GET" role="search">
+                            <input class="form-control me-2" type="search" placeholder="Search" name="search" aria-label="Search">
+                            <button class="btn btn-outline-secondary" type="submit">Search</button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
@@ -43,47 +48,26 @@
                     <table class="table">
                         <thead>
                             <tr>
-                                <th scope="col">NIS</th>
+                                <th scope="col">THN KELULUSAN</th>
                                 <th scope="col">NAMA</th>
-                                <th scope="col">NO WHATSAPPS</th>
+                                <th scope="col">UNIVERSITAS</th>
                                 <th scope="col">PEKERJAAN</th>
                                 <th scope="col">AKSI</th>
                             </tr>
                         </thead>
                         <tbody>
+                            @foreach ($alumnis as $alumni)
                             <tr>
-                                <td scope="row">1</td>
-                                <td>206</td>
-                                <td>Abel</td>
-                                <td>087700236323</td>
+                                <td>{{ $alumni->graduate }}</td>
+                                <td>{{ $alumni->name }}</td>
+                                <td>{{ $alumni->university }}</td>
+                                <td>{{ $alumni->job }}</td>
                                 <td>
-                                    <button type="button" class="btn" btn-toggle>Lihat</button>
                                     <button type="button" class="btn" btn-toggle>Edit</button>
                                     <button type="button" class="btn btn-toggle text-danger">Hapus</button>
                                 </td>
                             </tr>
-                            <tr>
-                                <th scope="row">2</td>
-                                <td>Jacob</td>
-                                <td>Mark</td>
-                                <td>Mark</td>
-                                <td>
-                                    <button type="button" class="btn" btn-toggle>Lihat</button>
-                                    <button type="button" class="btn" btn-toggle>Edit</button>
-                                    <button type="button" class="btn btn-toggle text-danger">Hapus</button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td scope="row">3</td>
-                                <td>Mark</td>
-                                <td>Mark</td>
-                                <td>Mark</td>
-                                <td>
-                                    <button type="button" class="btn" btn-toggle>Lihat</button>
-                                    <button type="button" class="btn" btn-toggle>Edit</button>
-                                    <button type="button" class="btn btn-toggle text-danger">Hapus</button>
-                                </td>
-                            </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>

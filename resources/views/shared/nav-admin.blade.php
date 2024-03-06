@@ -13,12 +13,12 @@
     <!-- Navbar-->
     <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
         <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown"
+            <a class="nav-link dropdown-toggle" id="navbarDropdown"  role="button" data-bs-toggle="dropdown"
                 aria-expanded="false"><i class="fas fa-user fa-fw"></i></a>
             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
-                    <button class="btn btn-sm btn-outline-secondary ms-2" type="submit">Log Out</button>
+                    <button class="btn btn-sm" type="submit">Log Out</button>
                     {{-- <a type="submit" class="rounded btn btn-light"><i class="bi bi-box-arrow-in-right"></i> Log Out</a> --}}
                 </form>
             </ul>
