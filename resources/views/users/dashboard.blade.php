@@ -11,6 +11,7 @@
         </div>
     </div>
     {{-- Img Banner End --}}
+    @include('shared.sucess-message')
     {{-- Card Start --}}
     @include('shared.card')
     {{-- Card End --}}
