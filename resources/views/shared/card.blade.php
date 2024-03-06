@@ -1,8 +1,8 @@
     <div class="container my-3">
         <div class="row justify-content-center">
             <h3>Event Terdekat</h3>
-            @foreach ($events as $event)
-                <div class="card " style="width: 30rem; margin: 0px 10px">
+            @foreach ($events->where('event_date', '>=', now()->format('Y-m-d'))->sortBy('event_date') as $event)
+                <div class="card " style="margin: 0px 10px">
                     <div class="card-body">
                         <h5 class="card-title py-1">{{ $event->event_name }}</h5>
                         <div class="row text-start">

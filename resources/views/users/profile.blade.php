@@ -14,7 +14,7 @@
     {{-- Form --}}
 
     <div class="container border border-2 rounded my-2 ">
-        <form action=" {{ route('profile-store') }} " method="POST">
+        <form action=" {{ route('store') }} " method="POST">
             @csrf
             {{-- Data diri --}}
             <div class="container mt-3 ">
@@ -31,7 +31,7 @@
                             <textarea class="form-control" id="address" name="address" rows="3" placeholder="Masukan Alamat Lengkap Anda"></textarea>
                             <label for="birth" class="form-label">Tanggal Lahir</label>
                             <input type="date" class="form-control" id="birth" name="birth">
-                            <label for="graduate" class="form-label">Angkatan</label>
+                            <label for="graduate" class="form-label">Tahun Lulus</label>
                             <input type="number" class="form-control" id="graduate" name="graduate" placeholder="2020">
                             <label for="class" class="form-label">Kelas</label>
                             <input type="text" class="form-control" id="class" name="class"
@@ -101,14 +101,14 @@
                             placeholder="Masukan Facebook Anda">
                         <label for="other_account" class="form-label">Sosial Media Lainnya</label>
                         <textarea class="form-control" id="other_account" name="other_account" rows="3"
-                            placeholder="Sosial Media Anda"></textarea>
+                            placeholder="Masukan Sosial Media Anda"></textarea>
                     </div>
                 </div>
             </div>
             {{-- End Data Tambahan --}}
             <!-- Start Button -->
-            <div class="d-grid gap-3 d-md-flex justify-content-md-end my-1">
-                <a class="nav-link" href="{{ route('dashboard') }}">Batal</a>
+            <div class="d-grid gap-3 d-md-flex justify-content-md-end my-2">
+                <a class="nav-link my-2" href="{{ route('dashboard') }}">Batal</a>
                 <button class="btn btn-primary me-md-2" type="submit">Simpan</button>
             </div>
             <p class="text-center text-danger">"Semua Kolom Wajib Diisi!!!."</p>

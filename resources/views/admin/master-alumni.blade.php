@@ -1,42 +1,78 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('layout.admin-dashboard')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
-</head>
-
-<body>
-    <h1>This is Master Data Alumni</h1>
-    <form action="{{ route('alumni-create') }}" method="POST">
-        @csrf
-        <label>Nama :</label><br>
-        <input name="name" type="text" id="event_name"><br>
-        <label>Tempat:</label><br>
-        <input name="location" type="text" id="location"><br>
-        <label>Keterangan:</label><br>
-        <input name="note" type="text" id="note"><br>
-        <label>Tanggal:</label><br>
-        <input name="event_date" type="date" id="event_date"><br>
-        <label>Jam:</label><br>
-        <input name="event_time" type="time" id="event_time">
-        <button type="submit">Submit</button>
-    </form>
-    @foreach ($alumnis as $alumni)
-    <table>
-        <tr>
-            <th>{{ $alumni->name }}</th>
-        </tr>
-        <tr>
-            <td>{{ $alumni->birth }}</td>
-        </tr>
-        <tr>
-            <td>{{ $alumni->phone }}</td>
-        </tr>
-    </table>
-    @endforeach
-</body>
-
-</html>
+@section('content')
+<div id="layoutSidenav_content">
+    <main>
+        <!-- Card Start -->
+        <div class="col-12 col-md-6 col-lg-4 mt-3 p-4">
+            <div class="card">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="card-title">Jumlah Alumni</h5>
+                        <p class="card-text">{{ $alumnis->count() }}</p>
+                    </div>
+                    <div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-check2-circle text-success" viewBox="0 0 16 16">
+                            <path
+                                d="M13.354 4.646a.5.5 0 0 0-.708 0L7 10.293 3.354 6.646a.5.5 0 1 0-.708.708l4 4a.5.5 0 0 0 .708 0l6-6a.5.5 0 0 0 0-.708z" />
+                            <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zM1 8a7 7 0 1 1 14 0A7 7 0 0 1 1 8z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Card End -->
+        <div class="container-fluid px-4">
+            <div class="row">
+                <div class="col-2">
+                    <a class="btn btn-primary btn-sm m-1" href="{{ route('alumnis.create') }}" role="button">+ Tambah
+                        Alumni</a>
+                </div>
+                <div class="col-6">
+                    <div class="container">
+                        <form class="d-flex" action="{{ route('alumnis.index') }}" method="GET" role="search">
+                            <input class="form-control me-2" type="search" placeholder="Search" name="search" aria-label="Search">
+                            <button class="btn btn-outline-secondary" type="submit">Search</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid border rounded m-4">
+            <div class="row align-items-start ">
+                <div class="col">
+                    <div class="container my-2">
+                        @include('shared.filter-bar')
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">THN KELULUSAN</th>
+                                <th scope="col">NAMA</th>
+                                <th scope="col">UNIVERSITAS</th>
+                                <th scope="col">PEKERJAAN</th>
+                                <th scope="col">AKSI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($alumnis as $alumni)
+                            <tr>
+                                <td>{{ $alumni->graduate }}</td>
+                                <td>{{ $alumni->name }}</td>
+                                <td>{{ $alumni->university }}</td>
+                                <td>{{ $alumni->job }}</td>
+                                <td>
+                                    <button type="button" class="btn" btn-toggle>Edit</button>
+                                    <button type="button" class="btn btn-toggle text-danger">Hapus</button>
+                                </td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+@endsection

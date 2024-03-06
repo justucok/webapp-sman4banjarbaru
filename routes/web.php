@@ -19,28 +19,35 @@ use Illuminate\Support\Facades\Route;
 /* Auth Routes */
 
 Route::get('/', [AuthController::class , 'index'] )-> name('login');
+
 Route::post('/', [AuthController::class , 'authenticate'] );
+
 Route::post('/logout', [AuthController::class , 'logout'] )-> name('logout');
 
 Route::get('/register', [AuthController::class , 'register'] )-> name('register');
 Route::post('/register', [AuthController::class , 'store'] );
-Route::get('/auth-confirm', [AuthController::class , 'authConfirm'] )-> name('auth-confirm');
+Route::get('/register/show', [AuthController::class , 'show'] )-> name('register.show');
 
 // End Auth Routes
 
 // Admin Routes
 
-Route::get('/master-alumni', [AdminController::class , 'index'] )-> name('master-alumni');
-Route::post('/post-alumni', [AdminController::class , 'index'] )-> name('alumni-create');
-Route::get('/master-event', [AdminController::class , 'event'] )-> name('master-event');
-Route::post('/post-event', [AdminController::class , 'saveEvent'] )-> name('event-create');
+Route::get('/master-alumni', [AdminController::class , 'indexAlumni'] )-> name('alumnis.index')-> middleware('auth');
+Route::get('/alumni-create', [AdminController::class , 'createAlumni'] )-> name('alumnis.create')-> middleware('auth');
+Route::post('/alumni-create', [AdminController::class , 'storeAlumni'] )-> name('alumnis.store')-> middleware('auth');
 
+Route::get('/master-event', [AdminController::class , 'indexEvent'] )-> name('events.index')-> middleware('auth');
+Route::get('/event-create', [AdminController::class , 'createEvent'] )-> name('events.create')-> middleware('auth');
+Route::post('/event-create', [AdminController::class , 'storeEvent'] )-> name('events.store')-> middleware('auth');
+// Route::get('/dashboard-admin', function () {
+//     return view('layout.admin-dashboard');
+// });
 // End Admin Routes
 
 // User Routes
 
-Route::get('/dashboard', [UserController::class , 'index'] )-> name('dashboard');
-Route::get('/profile', [UserController::class , 'profile'] )-> name('profile');
-Route::post('/profile', [UserController::class , 'store'] )-> name('profile-store');
+Route::get('/dashboard', [UserController::class , 'index'] )-> name('dashboard')-> middleware('auth');
+Route::get('/profile', [UserController::class , 'profile'] )-> name('profile')-> middleware('auth');
+Route::post('/profile', [UserController::class , 'store'] )-> name('store')-> middleware('auth');
 
 // End User Routes
