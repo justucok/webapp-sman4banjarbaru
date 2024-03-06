@@ -3,8 +3,13 @@
 @section('content')
 <div id="layoutSidenav_content">
     <main>
+        {{-- Flash Message --}}
+        <div class="container px-4">
+            @include('shared.flash-message')
+        </div>
+        {{-- End Flash Message --}}
         <!-- Card Start -->
-        <div class="col-12 col-md-6 col-lg-4 mt-3 p-4">
+        <div class="col-12 col-md-6 col-lg-4 mt-3 p-4 ">
             <div class="card">
                 <div class="card-body d-flex justify-content-between align-items-center">
                     <div>
@@ -63,8 +68,12 @@
                                 <td>{{ $alumni->university }}</td>
                                 <td>{{ $alumni->job }}</td>
                                 <td>
-                                    <button type="button" class="btn" btn-toggle>Edit</button>
-                                    <button type="button" class="btn btn-toggle text-danger">Hapus</button>
+                                    <a class="btn" href="{{ route('alumnis.edit', $alumni->id) }}">Edit</a>
+                                    <form action="{{ route('alumnis.destroy', $alumni->id) }}" method="POST">
+                                        @csrf
+                                        @method('delete')
+                                        <button type="submit" class="btn btn-toggle text-danger">Hapus</button>
+                                    </form>
                                 </td>
                             </tr>
                             @endforeach

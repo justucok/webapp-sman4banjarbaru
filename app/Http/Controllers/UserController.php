@@ -29,27 +29,44 @@ class UserController extends Controller
 
     public function store() {
 
+        $validated = request()->validate([
+            'name' => 'required|min:3|max:40',
+            'birth' => 'required|date',
+            'address' => 'required|max:120',
+            'phone' => 'required|numeric',
+            'graduate' => 'required|numeric',
+            'class' => 'required',
+            'university' => 'required|min:3',
+            'major' => 'required|min:3',
+            'job' => 'required|min:3',
+            'office_address' => 'required|max:120',
+            'achievement' => 'required|',
+            'instagram_account' => 'required|',
+            'facebook_account' => 'required|',
+            'other_account' => 'required|',
+        ]);
+
         // dump(request()->get(Alumni::all()));
 
         $alumni = Alumni::create([
-            'name' => request()->get('name', null),
-            'birth' => request()->get('birth', null),
-            'address' => request()->get('address', null),
-            'phone' => request()->get('phone', null),
-            'graduate' => request()->get('graduate', null),
-            'class' => request()->get('class', null),
-            'university' => request()->get('university', ''),
-            'major' => request()->get('major', ''),
-            'job' => request()->get('job', ''),
-            'office_address' => request()->get('office_address', ''),
-            'achievement' => request()->get('achievement', ''),
-            'instagram_account' => request()->get('instagram_account', ''),
-            'facebook_account' => request()->get('facebook_account', ''),
-            'other_account' => request()->get('other_account', ''),
+            'name' => $validated['name'],
+            'birth' => $validated['birth'],
+            'address' => $validated['address'],
+            'phone' => $validated['phone'],
+            'graduate' => $validated['graduate'],
+            'class' => $validated['class'],
+            'university' => $validated['university'],
+            'major' => $validated['major'],
+            'job' => $validated['job'],
+            'office_address' => $validated['office_address'],
+            'achievement' => $validated['achievement'],
+            'instagram_account' => $validated['instagram_account'],
+            'facebook_account' => $validated['facebook_account'],
+            'other_account' => $validated['other_account'],
             'image_url' => request()->get('image_url', ''),
         ]);
         $alumni->save();
 
-        return redirect()->route('profile');
+        return redirect()->route('dashboard')->with('success', 'Data diri berhasil ditambahkan!!');
     }
 }
