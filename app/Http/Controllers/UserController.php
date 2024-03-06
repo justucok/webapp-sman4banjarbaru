@@ -67,6 +67,6 @@ class UserController extends Controller
         ]);
         $alumni->save();
 
-        return redirect()->route('dashboard')->with('success', 'Data Diri Berhasil Ditambahkan!');
+        return redirect()->route('dashboard')->with('success', 'Data diri berhasil ditambahkan!!');
     }
 }

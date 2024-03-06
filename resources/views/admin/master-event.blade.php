@@ -3,6 +3,11 @@
 @section('content')
 <div id="layoutSidenav_content">
     <main>
+        {{-- Flash Message --}}
+        <div class="container px-4">
+            @include('shared.flash-message')
+        </div>
+        {{-- End Flash Message --}}
         <!-- Card Start -->
         <div class="col-12 col-md-6 col-lg-4 mt-3 p-4">
             <div class="card">
@@ -58,8 +63,12 @@
                                 <td>{{ $event->event_name }}</td>
                                 <td>{{ $event->location }}</td>
                                 <td>
-                                    <button type="button" class="btn" btn-toggle>Edit</button>
-                                    <button type="button" class="btn btn-toggle text-danger">Hapus</button>
+                                    <a class="btn" href="{{ route('events.edit', $event->id) }}">Edit</a>
+                                    <form action="{{ route('events.destroy', $event->id) }}" method="POST">
+                                        @csrf
+                                        @method('delete')
+                                        <button type="submit" class="btn btn-toggle text-danger">Hapus</button>
+                                    </form>
                                 </td>
                             </tr>
                             @endforeach

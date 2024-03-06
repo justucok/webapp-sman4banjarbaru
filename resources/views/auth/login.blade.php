@@ -33,7 +33,10 @@
                     <div class="text-center mb-5 text-black fs-6">Belum punya akun ?
                         <a class="register-link" type="submit" href="{{ route('register') }}">Daftar</a>
                     </div>
-                    <!-- End Form -->
+                    {{-- Flash message --}}
+                    @include('shared.flash-message')
+                    {{-- End Flash message --}}
+                </div>
             </form>
             <!-- End Form -->
         </div>

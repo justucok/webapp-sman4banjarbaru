@@ -3,8 +3,13 @@
 @section('content')
 <div id="layoutSidenav_content">
     <main>
+        {{-- Flash Message --}}
+        <div class="container px-4">
+            @include('shared.flash-message')
+        </div>
+        {{-- End Flash Message --}}
         <!-- Card Start -->
-        <div class="col-12 col-md-6 col-lg-4 mt-3 p-4">
+        <div class="col-12 col-md-6 col-lg-4 mt-3 p-4 ">
             <div class="card">
                 <div class="card-body d-flex justify-content-between align-items-center">
                     <div>

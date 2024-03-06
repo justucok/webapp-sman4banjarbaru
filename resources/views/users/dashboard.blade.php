@@ -11,7 +11,9 @@
         </div>
     </div>
     {{-- Img Banner End --}}
+    {{-- Flash Message --}}
     @include('shared.flash-message')
+    {{-- End Flash Message --}}
     {{-- Card Start --}}
     @include('shared.card')
     {{-- Card End --}}

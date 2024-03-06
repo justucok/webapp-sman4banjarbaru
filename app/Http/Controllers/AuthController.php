@@ -26,7 +26,7 @@ class AuthController extends Controller
         }
 
         return redirect()->route('login')->withErrors([
-            'email' => 'Email dan Password tidak ditemukan'
+            'password' => 'Email dan Password tidak ditemukan!!'
         ]);
 
     }

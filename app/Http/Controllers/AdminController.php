@@ -83,7 +83,7 @@ class AdminController extends Controller
 
         /* END POST REQEST DATA */
 
-        return redirect()->route('alumnis.index');
+        return redirect()->route('alumnis.index')->with('success', 'Data alumni berhasil ditambahkan!!');
     }
 
     public function editAlumni(Alumni $alumni){
@@ -94,55 +94,34 @@ class AdminController extends Controller
 
     }
 
-    public function updateAlumni(Alumni $alumni){
-
+    public function updateAlumni(Alumni $alumni) {
         $validated = request()->validate([
             'name' => 'required|min:3|max:40',
             'birth' => 'required|date',
             'address' => 'required|max:120',
-            'phone' => 'required|numeric|min:12|max:13',
-            'graduate' => 'required|numeric|min:2|max:4',
-            'class' => 'required|regex:/^[A-Z]+$/|max:8',
+            'phone' => 'required|numeric',
+            'graduate' => 'required|numeric',
+            'class' => 'required',
             'university' => 'required|min:3',
             'major' => 'required|min:3',
             'job' => 'required|min:3',
             'office_address' => 'required|max:120',
-            'achievement' => 'required|',
-            'instagram_account' => 'required|',
-            'facebook_account' => 'required|',
-            'other_account' => 'required|',
+            'achievement' => 'required',
+            'instagram_account' => 'required',
+            'facebook_account' => 'required',
+            'other_account' => 'required',
         ]);
 
-        // dump(request()->get(Alumni::all()));
+        $alumni->update($validated);
 
-        $alumni = Alumni::create([
-            'name' => $validated['name'],
-            'birth' => $validated['birth'],
-            'address' => $validated['address'],
-            'phone' => $validated['phone'],
-            'graduate' => $validated['graduate'],
-            'class' => $validated['class'],
-            'university' => $validated['university'],
-            'major' => $validated['major'],
-            'job' => $validated['job'],
-            'office_address' => $validated['office_address'],
-            'achievement' => $validated['achievement'],
-            'instagram_account' => $validated['instagram_account'],
-            'facebook_account' => $validated['facebook_account'],
-            'other_account' => $validated['other_account'],
-            'image_url' => request()->get('image_url', ''),
-        ]);
-        $alumni->save();
-
-        return redirect()-route('alumnis.edit', compact('alumni', 'editing'));
-
+        return redirect()->route('alumnis.index')->with('success', 'Data alumni berhasil diubah!!');
     }
 
     public function destroyAlumni(Alumni $alumni){
 
         $alumni->delete();
 
-        return redirect()->route('alumnis.index');
+        return redirect()->route('alumnis.index')->with('success', 'Data alumni berhasil dihapus!!');
     }
 
     // End Alumni Function
@@ -167,21 +146,6 @@ class AdminController extends Controller
 
     }
 
-    // End Event Function
-
-
-
-
-
-    // public function showAlumni(Alumni $alumni){
-
-    //     return view('admin.show-alumni', [
-    //         'alumni' => $alumni
-    //     ]);
-    // }
-
-
-
     public function createEvent(){
         return view('admin.create-event');
     }
@@ -194,8 +158,8 @@ class AdminController extends Controller
             'event_name' => 'required|min:3|max:40',
             'event_date' => 'required|date',
             'location' => 'required|max:120',
-            'event_time' => 'required|',
-            'note' => 'required|min:3|max:40',
+            'event_time' => 'required',
+            'note' => 'required|max:120',
         ]);
 
         $event = Event::create([
@@ -212,5 +176,36 @@ class AdminController extends Controller
         return redirect()->route('events.index');
 
     }
+
+    public function editEvent(Event $event){
+
+        $editing = true;
+
+        return view('admin.create-event', compact('event', 'editing'));
+
+    }
+
+    public function updateEvent(Event $event) {
+        $validated = request()->validate([
+            'event_name' => 'required|min:3|max:40',
+            'event_date' => 'required|date',
+            'location' => 'required|max:120',
+            'event_time' => 'required',
+            'note' => 'required|max:120',
+        ]);
+
+        $event->update($validated);
+
+        return redirect()->route('events.index')->with('success', 'Data event berhasil diubah!!');
+    }
+
+    public function destroyEvent(Event $event){
+
+        $event->delete();
+
+        return redirect()->route('events.index')->with('success', 'Data event berhasil dihapus!!');
+    }
+
+    // End Event Function
 
 }
