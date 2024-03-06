@@ -10,8 +10,8 @@
             <div class="collapse" id="collapseLayouts" aria-labelledby="headingOne"
                 data-bs-parent="#sidenavAccordion">
                 <nav class="sb-sidenav-menu-nested nav">
-                    <a class="nav-link" href="{{ route('alumni-create') }}">Tambah Alumni</a>
-                    <a class="nav-link" href="{{ route('event-create') }}">Tambah Event</a>
+                    <a class="nav-link" href="{{ route('alumnis.create') }}">Tambah Alumni</a>
+                    <a class="nav-link" href="{{ route('events.create') }}">Tambah Event</a>
                 </nav>
             </div>
             <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#pagesCollapseAuth" aria-expanded="false" aria-controls="pagesCollapseAuth">
@@ -21,8 +21,8 @@
             </a>
             <div class="collapse" id="pagesCollapseAuth" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordionPages">
                 <nav class="sb-sidenav-menu-nested nav">
-                    <a class="nav-link" href="{{ route('master-alumni') }}">Alumni</a>
-                    <a class="nav-link" href="{{ route('master-event') }}">Event</a>
+                    <a class="nav-link" href="{{ route('alumnis.index') }}">Alumni</a>
+                    <a class="nav-link" href="{{ route('events.index') }}">Event</a>
                 </nav>
             </div>
         </div>

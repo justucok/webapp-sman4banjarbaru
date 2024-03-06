@@ -31,7 +31,7 @@
                             <textarea class="form-control" id="address" name="address" rows="3" placeholder="Masukan Alamat Lengkap Anda"></textarea>
                             <label for="birth" class="form-label">Tanggal Lahir</label>
                             <input type="date" class="form-control" id="birth" name="birth">
-                            <label for="graduate" class="form-label">Angkatan</label>
+                            <label for="graduate" class="form-label">Tahun Lulus</label>
                             <input type="number" class="form-control" id="graduate" name="graduate" placeholder="2020">
                             <label for="class" class="form-label">Kelas</label>
                             <input type="text" class="form-control" id="class" name="class"

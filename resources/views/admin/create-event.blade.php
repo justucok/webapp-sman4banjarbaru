@@ -4,7 +4,7 @@
 
 <div class="container m-2 ">
     <div class="container border border-2 rounded my-2 ">
-        <form action=" {{ route('event-store') }} " method="POST">
+        <form action=" {{ route('events.store') }} " method="POST">
             @csrf
             {{-- Data event --}}
             <div class="container mt-3 ">
@@ -48,14 +48,14 @@
               </div>
             <!-- Start Button -->
             <div class="d-grid gap-3 d-md-flex justify-content-md-end my-2">
-                <a class="nav-link my-2" href="{{ route('master-event') }}">Batal</a>
+                <a class="nav-link my-2" href="{{ route('events.index') }}">Batal</a>
                 <button class="btn btn-primary me-md-2" type="submit">Simpan</button>
             </div>
             <p class="text-center text-danger">"Semua Kolom Wajib Diisi!!!."</p>
             <!-- End Button -->
         </form>
     </div>
-    
+
 </div>
-    
+
 @endsection
