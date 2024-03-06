@@ -11,6 +11,15 @@
 
 Project ini merupakan website sistem informasi yang digunakan untuk melakukan data kepada para alumni SMAN 4 Banjarbaru. Project ini dibangun menggunakan framework laravel dengan menggunakan css melalui bootstrap dan menggunakan mysql sebagai database.
 
+## Whats You Need To Run This App
+- Download and import database "data_sman4banjarbaru". Download the database in source tab.
+- Composer and PHP version 8.2 or above with Xampp,etc.
+- make new file ".env" and copy from file ".env.example".
+- make sure database connection on file ".env".
+- run command "composer update" in your terminal.
+- also run command "php artisan cache:clear" and "php artisan config:clear".
+- to run web-app via laravel, run command "php artisan serve"
+
 ## Project Progress
 
 https://trello.com/b/Ew5PZ21W/project-sman-4-banjarbaru
