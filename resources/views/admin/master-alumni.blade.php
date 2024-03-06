@@ -64,7 +64,11 @@
                                 <td>{{ $alumni->job }}</td>
                                 <td>
                                     <button type="button" class="btn" btn-toggle>Edit</button>
-                                    <button type="button" class="btn btn-toggle text-danger">Hapus</button>
+                                    <form action="{{ route('alumnis.destroy', $alumni->id) }}" method="POST">
+                                        @csrf
+                                        @method('delete')
+                                        <button type="submit" class="btn btn-toggle text-danger">Hapus</button>
+                                    </form>
                                 </td>
                             </tr>
                             @endforeach
