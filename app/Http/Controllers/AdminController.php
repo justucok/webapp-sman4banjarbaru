@@ -102,6 +102,13 @@ class AdminController extends Controller
         return redirect()->route('alumnis.index');
     }
 
+    public function destroyAlumni(Alumni $alumni){
+
+        $alumni->delete();
+
+        return redirect()->route('alumnis.index');
+    }
+
     public function createEvent(){
         return view('admin.create-event');
     }

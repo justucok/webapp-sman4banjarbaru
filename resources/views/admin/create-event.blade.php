@@ -18,19 +18,19 @@
                             <input type="text" class="form-control" id="event_name" name="event_name"
                                 placeholder="Masukan Nama Event Yang Akan Ditambahkan">
                             @error('event_name')
-                            <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                            <span class="d-block text-danger mt-1"> {{ $message }} </span>
                             @enderror
                             <label for="location" class="form-label">Tempat</label>
                             <input type="text" class="form-control" id="location" name="location"
                                 placeholder="Masukan Lokasi Event">
                             @error('location')
-                            <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                            <span class="d-block text-danger mt-1"> {{ $message }} </span>
                             @enderror
                             <label for="note" class="form-label">Keterangan</label>
                             <textarea class="form-control" id="note" name="note" rows="3"
                                 placeholder="Masukan Alamat Lengkap Anda"></textarea>
                             @error('note')
-                            <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                            <span class="d-block text-danger mt-1"> {{ $message }} </span>
                             @enderror
                         </div>
                     </div>
@@ -49,14 +49,14 @@
                                 <label for="event_date" class="form-label">Tanggal</label>
                                 <input type="date" class="form-control" id="event_date" name="event_date">
                                 @error('event_date')
-                                <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                                <span class="d-block text-danger mt-1"> {{ $message }} </span>
                                 @enderror
                             </div>
                             <div class=" col-5">
                                 <label for="event_time" class="form-label">Jam</label>
                                 <input type="time" class="form-control" id="event_time" name="event_time">
                                 @error('event_time')
-                                <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                                <span class="d-block text-danger mt-1"> {{ $message }} </span>
                                 @enderror
                             </div>
                         </div>

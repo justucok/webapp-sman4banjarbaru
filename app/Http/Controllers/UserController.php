@@ -28,7 +28,7 @@ class UserController extends Controller
     }
 
     public function store() {
-        
+
         $validated = request()->validate([
             'name' => 'required|min:3|max:40',
             'birth' => 'required|date',
@@ -67,6 +67,6 @@ class UserController extends Controller
         ]);
         $alumni->save();
 
-        return redirect()->route('profile');
+        return redirect()->route('dashboard')->with('success', 'Data Diri Berhasil Ditambahkan!');
     }
 }
