@@ -32,7 +32,7 @@
                         @enderror
                         <label for="address" class="form-label">Alamat</label>
                         <textarea class="form-control" id="address" name="address" rows="3"
-                            placeholder="Masukan Alamat Lengkap Anda">aku</textarea>
+                            placeholder="Masukan Alamat Lengkap Anda"></textarea>
                         @error('address')
                         <span class="d-block text-danger mt-1"> {{ $message }} </span>
                         @enderror
