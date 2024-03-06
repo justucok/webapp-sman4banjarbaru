@@ -10,29 +10,6 @@ use Illuminate\Http\Request;
 class AdminController extends Controller
 {
     public function indexAlumni(){
-        /* START TEST POST DATA */
-
-        // $alumni = new Alumni([
-        //     'name' => 'Dewi',
-        //     'birth' => '2002-02-20',
-        //     'address' => 'banjarbaru',
-        //     'phone' => '081544632325',
-        //     'graduate' => 2020,
-        //     'class' => '12 tkj b',
-        //     'university' => 'tidak',
-        //     'major' => '',
-        //     'job' => 'pengangguran',
-        //     'office_address' => 'banjarbaru',
-        //     'achievement' => '',
-        //     'instagram_account' => '@gatau',
-        //     'facebook_account' => 'tidak ada',
-        //     'other_account' => 'tidak ada',
-        //     'image_url' => '',
-        // ]);
-        // $alumni->save();
-
-        /* END TEST POST DATA */
-
         /* START TEST GET ALL DATA */
 
         // dump(Alumni::all());
@@ -86,7 +63,7 @@ class AdminController extends Controller
 
         /* START TEST REQUEST DATA */
 
-        dump(request()->get('name', null));
+        // dump(request()->get('name', null));
 
         /* END TEST REQUEST DATA */
 
@@ -112,13 +89,13 @@ class AdminController extends Controller
 
         /* END POST REQEST DATA */
 
-        return redirect()->route('alumni-store');
+        return redirect()->route('master-alumni');
     }
 
     public function createEvent(){
         return view('admin.create-event');
     }
-    
+
     public function storeEvent(){
 
         /* START TEST REQUEST DATA */
