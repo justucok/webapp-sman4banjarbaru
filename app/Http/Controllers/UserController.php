@@ -29,7 +29,7 @@ class UserController extends Controller
 
     public function store() {
 
-        dump(request()->get(Alumni::all()));
+        // dump(request()->get(Alumni::all()));
 
         $alumni = Alumni::create([
             'name' => request()->get('name', null),
