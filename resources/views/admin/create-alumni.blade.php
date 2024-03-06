@@ -18,33 +18,33 @@
                             <input type="text" class="form-control" id="name" name="name"
                                 placeholder="Masukan Nama Lengkap Anda">
                             @error('name')
-                            <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                            <span class="d-block text-danger mt-1"> {{ $message }} </span>
                             @enderror
                             <label for="address" class="form-label">Alamat</label>
                             <textarea class="form-control" id="address" name="address" rows="3"
                                 placeholder="Masukan Alamat Lengkap Anda"></textarea>
                             @error('address')
-                            <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                            <span class="d-block text-danger mt-1"> {{ $message }} </span>
                             @enderror
                             <label for="birth" class="form-label">Tanggal Lahir</label>
                             <input type="date" class="form-control" id="birth" name="birth">
                             @error('birth')
-                            <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                            <span class="d-block text-danger mt-1"> {{ $message }} </span>
                             @enderror
                             <label for="graduate" class="form-label">Tahun Lulus</label>
                             <input type="number" class="form-control" id="graduate" name="graduate" placeholder="2020">
                             @error('graduate')
-                            <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                            <span class="d-block text-danger mt-1"> {{ $message }} </span>
                             @enderror
                             <label for="class" class="form-label">Kelas</label>
                             <input type="text" class="form-control" id="class" name="class" placeholder="12 MIPA 1">
                             @error('class')
-                            <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                            <span class="d-block text-danger mt-1"> {{ $message }} </span>
                             @enderror
                             <label for="phone" class="form-label">Nomor WhatApps</label>
                             <input type="phone" class="form-control" id="phone" name="phone" placeholder="081234567890">
                             @error('phone')
-                            <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                            <span class="d-block text-danger mt-1"> {{ $message }} </span>
                             @enderror
                         </div>
                     </div>
