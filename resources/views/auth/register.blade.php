@@ -12,7 +12,7 @@
                         <input type="email" class="form-control" name="email" id="email"
                             placeholder="Masukan Email Anda">
                         @error('email')
-                            <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                            <span class="d-block text-danger mt-1"> {{ $message }} </span>
                         @enderror
                     </div>
                 </div>
@@ -21,7 +21,7 @@
                     <input type="text" class="form-control" name="name" id="name"
                         placeholder="Masukan Password Anda">
                     @error('name')
-                        <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                        <span class="d-block text-danger mt-1"> {{ $message }} </span>
                     @enderror
                 </div>
                 <div class="mb-3">
@@ -29,7 +29,7 @@
                     <input type="password" class="form-control" name="password" id="password"
                         placeholder="Masukan Password Anda">
                     @error('password')
-                        <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                        <span class="d-block text-danger mt-1"> {{ $message }} </span>
                     @enderror
                 </div>
                 <div class="mb-3">
@@ -37,7 +37,7 @@
                     <input type="password" class="form-control" name="password_confirmation" id="password_confirmation"
                         placeholder="Konfirmasi Password Anda">
                     @error('password_confirmation')
-                        <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                        <span class="d-block text-danger mt-1"> {{ $message }} </span>
                     @enderror
                 </div>
                 <!-- start Button -->

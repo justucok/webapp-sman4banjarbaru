@@ -13,7 +13,7 @@
                         <input type="email" class="form-control" name="email" id="email"
                             placeholder="Masukan Email Anda">
                         @error('email')
-                            <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                            <span class="d-block text-danger mt-1"> {{ $message }} </span>
                         @enderror
                     </div>
                 </div>
@@ -22,7 +22,7 @@
                     <input type="password" class="form-control" name="password" id="password"
                         placeholder="Masukan Password">
                     @error('password')
-                        <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                        <span class="d-block text-danger mt-1"> {{ $message }} </span>
                     @enderror
                 </div>
                 <!-- start Button -->
