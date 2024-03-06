@@ -62,9 +62,15 @@
                             <label for="university" class="form-label">Universitas</label>
                             <input type="text" class="form-control" id="university" name="university"
                                 placeholder="Masukan Universitas Anda">
+                                @error('university')
+                                <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                                @enderror
                             <label for="major" class="form-label">Jurusan</label>
                             <input type="text" class="form-control" id="major" name="major"
                                 placeholder="Masukan Jurusan Anda">
+                                @error('major')
+                                <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                                @enderror
                             <p>"Jika tidak berkuliah, silahkan isi TIDAK."</p>
                         </div>
                     </div>
@@ -81,9 +87,15 @@
                         <label for="job" class="form-label">Pekerjaan</label>
                         <input type="text" class="form-control" id="job" name="job"
                             placeholder="Masukan Pekerjaan Anda">
+                            @error('job')
+                            <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                            @enderror
                         <label for="office_address" class="form-label">Alamat Kantor</label>
                         <textarea class="form-control" id="office_address" name="office_address" rows="3"
                             placeholder="Masukan Alamat Kantor Anda"></textarea>
+                            @error('office_address')
+                            <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                            @enderror
                         <p>"Jika tidak bekerja, silahkan isi TIDAK."</p>
                     </div>
                 </div>
@@ -99,16 +111,28 @@
                         <label for="achievement" class="form-label">Prestasi</label>
                         <input type="text" class="form-control" id="achievement" name="achievement"
                             placeholder="Masukan Prestasi Anda">
+                            @error('achievement')
+                            <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                            @enderror
                         <p>"Jika tidak memiliki prestasi, silahkan isi TIDAK."</p>
                         <label for="instagram_account" class="form-label">Instagram</label>
                         <input type="text" class="form-control" id="instagram_account" name="instagram_account"
                             placeholder="Masukan Instagram Anda">
+                            @error('instagram_account')
+                            <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                            @enderror
                         <label for="facebook_account" class="form-label">Facebook</label>
                         <input type="text" class="form-control" id="facebook_account" name="facebook_account"
                             placeholder="Masukan Facebook Anda">
+                            @error('facebook_account')
+                            <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                            @enderror
                         <label for="other_account" class="form-label">Sosial Media Lainnya</label>
                         <textarea class="form-control" id="other_account" name="other_account" rows="3"
                             placeholder="Masukan Sosial Media Anda"></textarea>
+                            @error('other_account')
+                            <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                            @enderror
                     </div>
                 </div>
             </div>
