@@ -4,7 +4,7 @@
     <div class="col-md-7 " style="padding: 10% 0%;">
         <div class="form-left h-100 py-5 px-5">
             <!-- Start Form -->
-            <form action="{{ route("login") }}" method="POST" class="row g-4 justify-content-end">
+            <form action="{{ route('login') }}" method="POST" class="row g-4 justify-content-end">
                 @csrf
                 <div class="col-12">
                     <h3 class="mb-3 fw-bold">Masuk</h3>
@@ -12,8 +12,8 @@
                         <label for="email" class="form-label">Email</label>
                         <input type="email" class="form-control" name="email" id="email"
                             placeholder="Masukan Email Anda">
-                            @error('record')
-                            <span class="d-block fs-5 text-danger mt-1"> {{}} </span>
+                        @error('email')
+                            <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
                         @enderror
                     </div>
                 </div>
@@ -21,9 +21,9 @@
                     <label for="password" class="form-label">Password</label>
                     <input type="password" class="form-control" name="password" id="password"
                         placeholder="Masukan Password">
-                        @error('record')
-                            <span class="d-block fs-5 text-danger mt-1"> {{}} </span>
-                        @enderror
+                    @error('password')
+                        <span class="d-block fs-5 text-danger mt-1"> {{ $message }} </span>
+                    @enderror
                 </div>
                 <!-- start Button -->
                 <div class="col-12">
