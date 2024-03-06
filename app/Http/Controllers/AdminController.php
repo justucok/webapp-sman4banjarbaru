@@ -41,7 +41,7 @@ class AdminController extends Controller
         return view('admin.master-event', [
             'events' => $events->get()
         ]);
-    
+
     }
 
     public function createAlumni(){
