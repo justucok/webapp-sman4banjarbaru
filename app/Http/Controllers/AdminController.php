@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
+    // Alumni Function
+
     public function indexAlumni(){
 
         if (!auth()->user()->is_admin) {
@@ -33,24 +35,6 @@ class AdminController extends Controller
         ]);
     }
 
-    public function indexEvent(){
-
-        if (!auth()->user()->is_admin) {
-            abort(403);
-        }
-
-        $events = Event::orderBy('created_at', 'asc');
-
-        if (request()->has('search')) {
-            $events = $events->where('event_name', 'like', '%' . request()->get('search', '') . '%');
-        }
-
-        return view('admin.master-event', [
-            'events' => $events->get()
-        ]);
-
-    }
-
     public function createAlumni(){
         return view('admin.create-alumni');
     }
@@ -58,6 +42,59 @@ class AdminController extends Controller
     public function storeAlumni(){
 
         /* START POST REQUEST DATA */
+
+        $validated = request()->validate([
+            'name' => 'required|min:3|max:40',
+            'birth' => 'required|date',
+            'address' => 'required|max:120',
+            'phone' => 'required|numeric',
+            'graduate' => 'required|numeric',
+            'class' => 'required',
+            'university' => 'required|min:3',
+            'major' => 'required|min:3',
+            'job' => 'required|min:3',
+            'office_address' => 'required|max:120',
+            'achievement' => 'required',
+            'instagram_account' => 'required',
+            'facebook_account' => 'required',
+            'other_account' => 'required',
+        ]);
+
+        // dump(request()->get(Alumni::all()));
+
+        $alumni = Alumni::create([
+            'name' => $validated['name'],
+            'birth' => $validated['birth'],
+            'address' => $validated['address'],
+            'phone' => $validated['phone'],
+            'graduate' => $validated['graduate'],
+            'class' => $validated['class'],
+            'university' => $validated['university'],
+            'major' => $validated['major'],
+            'job' => $validated['job'],
+            'office_address' => $validated['office_address'],
+            'achievement' => $validated['achievement'],
+            'instagram_account' => $validated['instagram_account'],
+            'facebook_account' => $validated['facebook_account'],
+            'other_account' => $validated['other_account'],
+            'image_url' => request()->get('image_url', ''),
+        ]);
+        $alumni->save();
+
+        /* END POST REQEST DATA */
+
+        return redirect()->route('alumnis.index');
+    }
+
+    public function editAlumni(Alumni $alumni){
+
+        $editing = true;
+
+        return view('admin.create-alumni', compact('alumni', 'editing'));
+
+    }
+
+    public function updateAlumni(Alumni $alumni){
 
         $validated = request()->validate([
             'name' => 'required|min:3|max:40',
@@ -97,9 +134,8 @@ class AdminController extends Controller
         ]);
         $alumni->save();
 
-        /* END POST REQEST DATA */
+        return redirect()-route('alumnis.edit', compact('alumni', 'editing'));
 
-        return redirect()->route('alumnis.index');
     }
 
     public function destroyAlumni(Alumni $alumni){
@@ -108,6 +144,43 @@ class AdminController extends Controller
 
         return redirect()->route('alumnis.index');
     }
+
+    // End Alumni Function
+
+    // Event Function
+
+    public function indexEvent(){
+
+        if (!auth()->user()->is_admin) {
+            abort(403);
+        }
+
+        $events = Event::orderBy('created_at', 'asc');
+
+        if (request()->has('search')) {
+            $events = $events->where('event_name', 'like', '%' . request()->get('search', '') . '%');
+        }
+
+        return view('admin.master-event', [
+            'events' => $events->get()
+        ]);
+
+    }
+
+    // End Event Function
+
+
+
+
+
+    // public function showAlumni(Alumni $alumni){
+
+    //     return view('admin.show-alumni', [
+    //         'alumni' => $alumni
+    //     ]);
+    // }
+
+
 
     public function createEvent(){
         return view('admin.create-event');
