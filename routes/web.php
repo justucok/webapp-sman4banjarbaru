@@ -33,12 +33,12 @@ Route::get('/register/show', [AuthController::class , 'show'] )-> name('register
 // Admin Routes
 
 Route::get('/master-alumni', [AdminController::class , 'indexAlumni'] )-> name('master-alumni');
-Route::get('/master-alumni/alumni-create', [AdminController::class , 'createAlumni'] )-> name('alumni-create');
-Route::post('/master-alumni/alumni-create', [AdminController::class , 'storeAlumni'] )-> name('alumni-store');
+Route::get('/alumni-create', [AdminController::class , 'createAlumni'] )-> name('alumni-create');
+Route::post('/alumni-create', [AdminController::class , 'storeAlumni'] )-> name('alumni-store');
 
 Route::get('/master-event', [AdminController::class , 'indexEvent'] )-> name('master-event');
-Route::get('/master-event/event-create', [AdminController::class , 'createEvent'] )-> name('event-create');
-Route::post('/master-event/event-create', [AdminController::class , 'storeEvent'] )-> name('event-store');
+Route::get('/event-create', [AdminController::class , 'createEvent'] )-> name('event-create');
+Route::post('/event-create', [AdminController::class , 'storeEvent'] )-> name('event-store');
 // Route::get('/dashboard-admin', function () {
 //     return view('layout.admin-dashboard');
 // });
