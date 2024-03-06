@@ -33,9 +33,10 @@ Route::get('/register/show', [AuthController::class , 'show'] )-> name('register
 // Admin Routes
 
 Route::get('/master-alumni', [AdminController::class , 'indexAlumni'] )-> name('alumnis.index')-> middleware('auth');
-Route::delete('/master-alumni/{alumni}', [AdminController::class , 'destroyAlumni'] )-> name('alumnis.destroy')-> middleware('auth');
-Route::delete('/master-alumni/{alumni}/edit', [AdminController::class , 'editAlumni'] )-> name('alumnis.edit')-> middleware('auth');
+// Route::get('/master-alumni/{alumni}', [AdminController::class , 'showAlumni'] )-> name('alumnis.show')-> middleware('auth');
+Route::get('/master-alumni/{alumni}/edit', [AdminController::class , 'editAlumni'] )-> name('alumnis.edit')-> middleware('auth');
 Route::put('/master-alumni/{alumni}/', [AdminController::class , 'updateAlumni'] )-> name('alumnis.update')-> middleware('auth');
+Route::delete('/master-alumni/{alumni}', [AdminController::class , 'destroyAlumni'] )-> name('alumnis.destroy')-> middleware('auth');
 Route::get('/alumni-create', [AdminController::class , 'createAlumni'] )-> name('alumnis.create')-> middleware('auth');
 Route::post('/alumni-create', [AdminController::class , 'storeAlumni'] )-> name('alumnis.store')-> middleware('auth');
 

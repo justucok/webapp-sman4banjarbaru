@@ -63,7 +63,7 @@
                                 <td>{{ $alumni->university }}</td>
                                 <td>{{ $alumni->job }}</td>
                                 <td>
-                                    <button type="button" class="btn" btn-toggle>Edit</button>
+                                    <a class="btn" href="{{ route('alumnis.edit', $alumni->id) }}">Edit</a>
                                     <form action="{{ route('alumnis.destroy', $alumni->id) }}" method="POST">
                                         @csrf
                                         @method('delete')
