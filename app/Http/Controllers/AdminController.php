@@ -11,6 +11,10 @@ class AdminController extends Controller
 {
     public function indexAlumni(){
 
+        if (!auth()->user()->is_admin) {
+            abort(403);
+        }
+
         $alumnis = Alumni::query();
 
         if (request()->has('search')) {
@@ -29,8 +33,11 @@ class AdminController extends Controller
         ]);
     }
 
-
     public function indexEvent(){
+
+        if (!auth()->user()->is_admin) {
+            abort(403);
+        }
 
         $events = Event::orderBy('created_at', 'asc');
 
