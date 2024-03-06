@@ -12,12 +12,18 @@
                         <label for="email" class="form-label">Email</label>
                         <input type="email" class="form-control" name="email" id="email"
                             placeholder="Masukan Email Anda">
+                            @error('record')
+                            <span class="d-block fs-5 text-danger mt-1"> {{}} </span>
+                        @enderror
                     </div>
                 </div>
                 <div class="mb-3">
                     <label for="password" class="form-label">Password</label>
                     <input type="password" class="form-control" name="password" id="password"
                         placeholder="Masukan Password">
+                        @error('record')
+                            <span class="d-block fs-5 text-danger mt-1"> {{}} </span>
+                        @enderror
                 </div>
                 <!-- start Button -->
                 <div class="col-12">
