@@ -48,7 +48,7 @@ class AdminController extends Controller
         /* END SEND ALL DATA */
     }
 
-    public function indexEvent() {
+    public function indexEvent(){
 
         /* START TEST POST DATA */
 
@@ -76,6 +76,10 @@ class AdminController extends Controller
         ]);
 
         /* END SEND ALL DATA */
+    }
+
+    public function createAlumni(){
+        return view('admin.create-alumni');
     }
 
     public function storeAlumni(){
@@ -111,6 +115,10 @@ class AdminController extends Controller
         return redirect()->route('alumni-store');
     }
 
+    public function createEvent(){
+        return view('admin.create-event');
+    }
+    
     public function storeEvent(){
 
         /* START TEST REQUEST DATA */

@@ -33,10 +33,12 @@ Route::get('/auth-show', [AuthController::class , 'show'] )-> name('auth-show');
 // Admin Routes
 
 Route::get('/master-alumni', [AdminController::class , 'indexAlumni'] )-> name('master-alumni');
-Route::post('/alumni-store', [AdminController::class , 'storeAlumni'] )-> name('alumni-store');
+Route::get('/alumni-create', [AdminController::class , 'createAlumni'] )-> name('alumni-create');
+Route::post('/alumni-store', [AdminController::class , 'storeAlumni'] );
 
 Route::get('/master-event', [AdminController::class , 'indexEvent'] )-> name('master-event');
-Route::post('/event-store', [AdminController::class , 'storeEvent'] )-> name('event-store');
+Route::get('/event-create', [AdminController::class , 'createEvent'] )-> name('event-create');
+Route::post('/event-store', [AdminController::class , 'storeEvent'] );
 // Route::get('/dashboard-admin', function () {
 //     return view('layout.admin-dashboard');
 // });
