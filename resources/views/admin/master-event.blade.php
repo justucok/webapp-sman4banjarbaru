@@ -27,6 +27,7 @@
                 </div>
             </div>
         </div>
+
         <!-- Card End -->
         <div class="container-fluid px-4">
             <div class="row">
@@ -36,15 +37,32 @@
                 </div>
                 <div class="col-6">
                     <form class="d-flex" action="{{ route('events.index') }}" method="GET" role="search">
-                        <input class="form-control me-2" type="search" placeholder="Search" name="search" aria-label="Search">
+                        <input class="form-control me-2" type="search" placeholder="Search" name="search"
+                            aria-label="Search">
                         <button class="btn btn-outline-secondary" type="submit">Search</button>
                     </form>
                 </div>
             </div>
         </div>
+        {{-- <div class="container-fluid text-end my-2 pe-4">
+            <div class="row">
+                <div class="col">
+
+                </div>
+                <div class="col">
+
+                </div>
+                <div class="col">
+                    <button type="button" class="btn btn-primary btn-sm">Download</button>
+                </div>
+            </div>
+        </div> --}}
         <div class="container-fluid">
             <div class="row align-items-start p-4">
-                <div class=" border rounded col">
+                {{-- <div class=" border rounded col">
+                     <div class="container my-2">
+                    @include('shared.filter-button')
+                </div> --}}
                     <table class="table">
                         <thead>
                             <tr>
