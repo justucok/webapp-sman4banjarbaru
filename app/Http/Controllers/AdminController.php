@@ -27,6 +27,17 @@ class AdminController extends Controller
             $alumnis->where('graduate', request()->get('filter'));
         }
 
+        if (request()->has('filter-button')) {
+            $filter = request()->get('filter-button');
+            if ($filter === 'minggu_ini') {
+                $alumnis->whereBetween('created_at', [now()->startOfWeek(), now()->endOfWeek()]);
+            } elseif ($filter === 'bulan_ini') {
+                $alumnis->whereMonth('created_at', [now()->startOfMonth(), now()->endOfMonth()]);
+            } elseif ($filter === 'tahun_ini') {
+                $alumnis->whereMonth('created_at', [now()->startOfYear(), now()->endOfYear()]);
+            }
+        }
+
         // Fetch the results after applying search and filter
         $alumnis = $alumnis->get();
 
