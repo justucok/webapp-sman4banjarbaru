@@ -37,10 +37,25 @@
                 <div class="col-6">
                     <div class="container">
                         <form class="d-flex" action="{{ route('alumnis.index') }}" method="GET" role="search">
-                            <input class="form-control me-2" type="search" placeholder="Search" name="search" aria-label="Search">
+                            <input class="form-control me-2" type="search" placeholder="Search" name="search"
+                                aria-label="Search">
                             <button class="btn btn-outline-secondary" type="submit">Search</button>
                         </form>
                     </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fluid text-end my-2 pe-4">
+            <div class="row">
+                <div class="col">
+
+                </div>
+                <div class="col">
+
+                </div>
+                <div class="col">
+                    <button type="button" class="btn btn-primary btn-sm">Download</button>
                 </div>
             </div>
         </div>
@@ -49,6 +64,9 @@
                 <div class="col">
                     <div class="container my-2">
                         @include('shared.filter-bar')
+                    </div>
+                    <div class="container my-2 mt-3">
+                        @include('shared.filter-button')
                     </div>
                     <table class="table">
                         <thead>
