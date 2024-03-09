@@ -59,10 +59,10 @@
         </div> --}}
         <div class="container-fluid">
             <div class="row align-items-start p-4">
-                <div class=" border rounded col">
+                {{-- <div class=" border rounded col">
                      <div class="container my-2">
                     @include('shared.filter-button')
-                </div>
+                </div> --}}
                     <table class="table">
                         <thead>
                             <tr>
