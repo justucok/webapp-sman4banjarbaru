@@ -130,6 +130,14 @@ class AdminController extends Controller
         return redirect()->route('alumnis.index')->with('success', 'Data alumni berhasil dihapus!!');
     }
 
+    public function showAlumni(){
+        $alumnis = Alumni::latest()->get();
+
+        return view('print-out.alumni', [
+            'alumnis' => $alumnis,
+        ]);
+    }
+
     // End Alumni Function
 
     // Event Function
