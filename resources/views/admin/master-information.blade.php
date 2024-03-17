@@ -60,6 +60,7 @@
             </div>
         </div>
         {{-- end download button --}}
+        {{-- start table --}}
         <div class="container-fluid border rounded m-4">
             <div class="row align-items-start ">
                 <div class="col">
@@ -102,6 +103,7 @@
                 </div>
             </div>
         </div>
+        {{-- end table --}}
     </main>
 </div>
 @endsection
