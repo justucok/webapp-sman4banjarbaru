@@ -16,6 +16,10 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+// Route::get('/editing', function () {
+//     return view('admin.editing');
+// });
+
 /* Auth Routes */
 
 Route::get('/', [AuthController::class , 'index'] )-> name('login');
@@ -52,9 +56,19 @@ Route::get('/event-create', [AdminController::class , 'createEvent'] )-> name('e
 Route::post('/event-create', [AdminController::class , 'storeEvent'] )-> name('events.store')-> middleware('auth');
 // End Event Routes
 
-// Route::get('/editing', function () {
-//     return view('admin.editing');
-// });
+// University Routes
+
+Route::get('/master-university', [AdminController::class , 'indexUniversity'] )-> name('university.index')-> middleware('auth');
+
+
+// End University Routes
+
+// Data Tambahan Routes
+
+Route::get('/master-information', [AdminController::class , 'indexInformation'] )-> name('information.index')-> middleware('auth');
+
+
+// End Data Tambahan Routes
 
 // End Admin Routes
 

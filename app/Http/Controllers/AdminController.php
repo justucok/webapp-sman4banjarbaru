@@ -219,4 +219,82 @@ class AdminController extends Controller
 
     // End Event Function
 
+    // University Function
+
+    public function indexUniversity(){
+
+        if (!auth()->user()->is_admin) {
+            abort(403);
+        }
+
+        $alumnis = Alumni::query();
+
+        if (request()->has('search')) {
+            $alumnis->where('name', 'like', '%' . request()->get('search') . '%');
+        }
+
+        if (request()->has('filter')) {
+            $alumnis->where('graduate', request()->get('filter'));
+        }
+
+        if (request()->has('filter-button')) {
+            $filter = request()->get('filter-button');
+            if ($filter === 'minggu_ini') {
+                $alumnis->whereBetween('created_at', [now()->startOfWeek(), now()->endOfWeek()]);
+            } elseif ($filter === 'bulan_ini') {
+                $alumnis->whereMonth('created_at', [now()->startOfMonth(), now()->endOfMonth()]);
+            } elseif ($filter === 'tahun_ini') {
+                $alumnis->whereMonth('created_at', [now()->startOfYear(), now()->endOfYear()]);
+            }
+        }
+
+        // Fetch the results after applying search and filter
+        $alumnis = $alumnis->get();
+
+        return view('admin.master-university', [
+            'alumnis' => $alumnis
+        ]);
+    }
+
+    // End University Function
+
+    // Data Tambahan Function
+
+    public function indexInformation(){
+
+        if (!auth()->user()->is_admin) {
+            abort(403);
+        }
+
+        $alumnis = Alumni::query();
+
+        if (request()->has('search')) {
+            $alumnis->where('name', 'like', '%' . request()->get('search') . '%');
+        }
+
+        if (request()->has('filter')) {
+            $alumnis->where('graduate', request()->get('filter'));
+        }
+
+        if (request()->has('filter-button')) {
+            $filter = request()->get('filter-button');
+            if ($filter === 'minggu_ini') {
+                $alumnis->whereBetween('created_at', [now()->startOfWeek(), now()->endOfWeek()]);
+            } elseif ($filter === 'bulan_ini') {
+                $alumnis->whereMonth('created_at', [now()->startOfMonth(), now()->endOfMonth()]);
+            } elseif ($filter === 'tahun_ini') {
+                $alumnis->whereMonth('created_at', [now()->startOfYear(), now()->endOfYear()]);
+            }
+        }
+
+        // Fetch the results after applying search and filter
+        $alumnis = $alumnis->get();
+
+        return view('admin.master-information', [
+            'alumnis' => $alumnis
+        ]);
+    }
+
+    // End Data Tambahan Function
+
 }

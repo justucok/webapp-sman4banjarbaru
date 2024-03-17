@@ -73,8 +73,8 @@
                             <tr>
                                 <th scope="col">THN KELULUSAN</th>
                                 <th scope="col">NAMA</th>
-                                <th scope="col">UNIVERSITAS</th>
-                                <th scope="col">PEKERJAAN</th>
+                                <th scope="col">ALAMAT</th>
+                                <th scope="col">NO WHATSAPP</th>
                                 <th scope="col">AKSI</th>
                             </tr>
                         </thead>
@@ -83,8 +83,8 @@
                             <tr>
                                 <td>{{ $alumni->graduate }}</td>
                                 <td>{{ $alumni->name }}</td>
-                                <td>{{ $alumni->university }}</td>
-                                <td>{{ $alumni->job }}</td>
+                                <td>{{ $alumni->address }}</td>
+                                <td>{{ $alumni->phone }}</td>
                                 <td>
                                     <a class="btn" href="{{ route('alumnis.edit', $alumni->id) }}">Edit</a>
                                     <form action="{{ route('alumnis.destroy', $alumni->id) }}" method="POST">

@@ -30,10 +30,10 @@
         <!-- Card End -->
         <div class="container-fluid px-4">
             <div class="row">
-                <div class="col-2">
+                {{-- <div class="col-2">
                     <a class="btn btn-primary btn-sm m-1" href="{{ route('alumnis.create') }}" role="button">+ Tambah
                         Alumni</a>
-                </div>
+                </div> --}}
                 <div class="col-6">
                     <div class="container">
                         <form class="d-flex" action="{{ route('alumnis.index') }}" method="GET" role="search">
@@ -71,10 +71,10 @@
                     <table class="table">
                         <thead>
                             <tr>
-                                <th scope="col">PRESTASI</th>
-                                <th scope="col">INSTAGRAM</th>
-                                <th scope="col">FACEBOOK</th>
-                                <th scope="col">SOSIAL MEDIA LAINNYA</th>
+                                <th scope="col">THN KELULUSAN</th>
+                                <th scope="col">NAMA</th>
+                                <th scope="col">UNIVERSITAS</th>
+                                <th scope="col">PROGRAM STUDI</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -83,7 +83,7 @@
                                 <td>{{ $alumni->graduate }}</td>
                                 <td>{{ $alumni->name }}</td>
                                 <td>{{ $alumni->university }}</td>
-                                <td>{{ $alumni->job }}</td>
+                                <td>{{ $alumni->major }}</td>
                                 <td>
                                     <a class="btn" href="{{ route('alumnis.edit', $alumni->id) }}">Edit</a>
                                     <form action="{{ route('alumnis.destroy', $alumni->id) }}" method="POST">
