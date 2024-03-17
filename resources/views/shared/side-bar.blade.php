@@ -24,6 +24,7 @@
                     <a class="nav-link" href="{{ route('alumnis.index') }}">Alumni</a>
                     <a class="nav-link" href="{{ route('events.index') }}">Event</a>
                     <a class="nav-link" href="{{ route('university.index') }}">Universitas</a>
+                    <a class="nav-link" href="{{ route('job.index') }}">Pekerjaan</a>
                     <a class="nav-link" href="{{ route('information.index') }}">Data Tambahan</a>
 
                 </nav>

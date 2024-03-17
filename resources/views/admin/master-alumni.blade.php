@@ -30,11 +30,14 @@
         <!-- Card End -->
         <div class="container-fluid px-4">
             <div class="row">
+                {{-- add button --}}
                 <div class="col-2">
                     <a class="btn btn-primary btn-sm m-1" href="{{ route('alumnis.create') }}" role="button">+ Tambah
                         Alumni</a>
                 </div>
+                {{-- end add button --}}
                 <div class="col-6">
+                    {{-- search bar --}}
                     <div class="container">
                         <form class="d-flex" action="{{ route('alumnis.index') }}" method="GET" role="search">
                             <input class="form-control me-2" type="search" placeholder="Search" name="search"
@@ -42,10 +45,12 @@
                             <button class="btn btn-outline-secondary" type="submit">Search</button>
                         </form>
                     </div>
+                    {{-- end search bar --}}
                 </div>
             </div>
         </div>
 
+        {{-- download button --}}
         <div class="container-fluid text-end my-2 pe-4">
             <div class="row">
                 <div class="col">
@@ -55,19 +60,23 @@
 
                 </div>
                 <div class="col">
-                    <a class="btn btn-primary btn-sm" href="">Download</a>
+                    <a class="btn btn-primary btn-sm" target="blank" href="{{ route('alumnis.show') }}">Download</a>
                 </div>
             </div>
         </div>
+        {{-- end download button --}}
         <div class="container-fluid border rounded m-4">
             <div class="row align-items-start ">
                 <div class="col">
+                    {{-- filter --}}
                     <div class="container my-2">
                         @include('shared.filter-bar')
                     </div>
                     <div class="container my-2 mt-3">
                         @include('shared.filter-button')
                     </div>
+                    {{-- end filter --}}
+                    {{-- start table --}}
                     <table class="table">
                         <thead>
                             <tr>
@@ -97,9 +106,11 @@
                             @endforeach
                         </tbody>
                     </table>
+                    {{-- end table --}}
                 </div>
             </div>
         </div>
+
     </main>
 </div>
 @endsection
