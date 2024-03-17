@@ -59,14 +59,21 @@ Route::post('/event-create', [AdminController::class , 'storeEvent'] )-> name('e
 // University Routes
 
 Route::get('/master-university', [AdminController::class , 'indexUniversity'] )-> name('university.index')-> middleware('auth');
-
+Route::get('/master-university/show', [AdminController::class , 'showUniversity'] )-> name('university.show')-> middleware('auth');
 
 // End University Routes
+
+// Job Routes
+
+Route::get('/master-job', [AdminController::class , 'indexJob'] )-> name('job.index')-> middleware('auth');
+Route::get('/master-job/show', [AdminController::class , 'showJob'] )-> name('job.show')-> middleware('auth');
+
+// End Job Routes
 
 // Data Tambahan Routes
 
 Route::get('/master-information', [AdminController::class , 'indexInformation'] )-> name('information.index')-> middleware('auth');
-
+Route::get('/master-information/show', [AdminController::class , 'showInformation'] )-> name('information.show')-> middleware('auth');
 
 // End Data Tambahan Routes
 
