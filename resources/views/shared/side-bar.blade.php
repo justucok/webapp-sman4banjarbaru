@@ -23,6 +23,9 @@
                 <nav class="sb-sidenav-menu-nested nav">
                     <a class="nav-link" href="{{ route('alumnis.index') }}">Alumni</a>
                     <a class="nav-link" href="{{ route('events.index') }}">Event</a>
+                    <a class="nav-link" href="{{ route('events.index') }}">Universitas</a>
+                    <a class="nav-link" href="{{ route('events.index') }}">Data Tambahan</a>
+
                 </nav>
             </div>
         </div>
