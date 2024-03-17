@@ -12,7 +12,6 @@ class AdminController extends Controller
     // Alumni Function
 
     public function indexAlumni(){
-
         if (!auth()->user()->is_admin) {
             abort(403);
         }
@@ -42,7 +41,7 @@ class AdminController extends Controller
         $alumnis = $alumnis->get();
 
         return view('admin.master-alumni', [
-            'alumnis' => $alumnis
+            'alumnis' => $alumnis,
         ]);
     }
 
@@ -51,7 +50,6 @@ class AdminController extends Controller
     }
 
     public function storeAlumni(){
-
         /* START POST REQUEST DATA */
 
         $validated = request()->validate([
@@ -98,14 +96,12 @@ class AdminController extends Controller
     }
 
     public function editAlumni(Alumni $alumni){
-
         $editing = true;
 
         return view('admin.create-alumni', compact('alumni', 'editing'));
-
     }
 
-    public function updateAlumni(Alumni $alumni) {
+    public function updateAlumni(Alumni $alumni){
         $validated = request()->validate([
             'name' => 'required|min:3|max:40',
             'birth' => 'required|date',
@@ -129,7 +125,6 @@ class AdminController extends Controller
     }
 
     public function destroyAlumni(Alumni $alumni){
-
         $alumni->delete();
 
         return redirect()->route('alumnis.index')->with('success', 'Data alumni berhasil dihapus!!');
@@ -140,7 +135,6 @@ class AdminController extends Controller
     // Event Function
 
     public function indexEvent(){
-
         if (!auth()->user()->is_admin) {
             abort(403);
         }
@@ -152,9 +146,8 @@ class AdminController extends Controller
         }
 
         return view('admin.master-event', [
-            'events' => $events->get()
+            'events' => $events->get(),
         ]);
-
     }
 
     public function createEvent(){
@@ -162,7 +155,6 @@ class AdminController extends Controller
     }
 
     public function storeEvent(){
-
         /* START POST REQUEST DATA */
 
         $validated = request()->validate([
@@ -185,18 +177,15 @@ class AdminController extends Controller
         /* END POST REQEST DATA */
 
         return redirect()->route('events.index');
-
     }
 
     public function editEvent(Event $event){
-
         $editing = true;
 
         return view('admin.create-event', compact('event', 'editing'));
-
     }
 
-    public function updateEvent(Event $event) {
+    public function updateEvent(Event $event){
         $validated = request()->validate([
             'event_name' => 'required|min:3|max:40',
             'event_date' => 'required|date',
@@ -211,7 +200,6 @@ class AdminController extends Controller
     }
 
     public function destroyEvent(Event $event){
-
         $event->delete();
 
         return redirect()->route('events.index')->with('success', 'Data event berhasil dihapus!!');
@@ -222,7 +210,6 @@ class AdminController extends Controller
     // University Function
 
     public function indexUniversity(){
-
         if (!auth()->user()->is_admin) {
             abort(403);
         }
@@ -252,16 +239,68 @@ class AdminController extends Controller
         $alumnis = $alumnis->get();
 
         return view('admin.master-university', [
-            'alumnis' => $alumnis
+            'alumnis' => $alumnis,
+        ]);
+    }
+
+    public function showUniversity(){
+        $alumnis = Alumni::latest()->get();
+
+        return view('print-out.alumni', [
+            'alumnis' => $alumnis,
         ]);
     }
 
     // End University Function
 
+    // Job Function
+    public function indexJob(){
+        if (!auth()->user()->is_admin) {
+            abort(403);
+        }
+
+        $alumnis = Alumni::query();
+
+        if (request()->has('search')) {
+            $alumnis->where('name', 'like', '%' . request()->get('search') . '%');
+        }
+
+        if (request()->has('filter')) {
+            $alumnis->where('graduate', request()->get('filter'));
+        }
+
+        if (request()->has('filter-button')) {
+            $filter = request()->get('filter-button');
+            if ($filter === 'minggu_ini') {
+                $alumnis->whereBetween('created_at', [now()->startOfWeek(), now()->endOfWeek()]);
+            } elseif ($filter === 'bulan_ini') {
+                $alumnis->whereMonth('created_at', [now()->startOfMonth(), now()->endOfMonth()]);
+            } elseif ($filter === 'tahun_ini') {
+                $alumnis->whereMonth('created_at', [now()->startOfYear(), now()->endOfYear()]);
+            }
+        }
+
+        // Fetch the results after applying search and filter
+        $alumnis = $alumnis->get();
+
+        return view('admin.master-Job', [
+            'alumnis' => $alumnis,
+        ]);
+    }
+
+    public function showJob(){
+        $alumnis = Alumni::latest()->get();
+
+        return view('print-out.job', [
+            'alumnis' => $alumnis,
+        ]);
+    }
+
+    // End Job Function
+
     // Data Tambahan Function
 
     public function indexInformation(){
-
         if (!auth()->user()->is_admin) {
             abort(403);
         }
@@ -291,10 +330,17 @@ class AdminController extends Controller
         $alumnis = $alumnis->get();
 
         return view('admin.master-information', [
-            'alumnis' => $alumnis
+            'alumnis' => $alumnis,
+        ]);
+    }
+
+    public function showInformation(){
+        $alumnis = Alumni::latest()->get();
+
+        return view('print-out.information', [
+            'alumnis' => $alumnis,
         ]);
     }
 
     // End Data Tambahan Function
-
 }
