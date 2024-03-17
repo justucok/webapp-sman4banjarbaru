@@ -44,8 +44,8 @@
     </style>
 </head>
 
-<body>
-
+<header>
+    {{-- print header start --}}
     <div class="container-fluid text-center">
         <div class="row m-2">
             <div class="col-2 m-2 text-end">
@@ -59,12 +59,30 @@
         </div>
     </div>
     <div class="garis"></div>
+    {{-- print header end --}}
+</header>
+
+<body>
+
 
     @yield('content')
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-        crossorigin="anonymous"></script>
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
+    </script>
 </body>
+
+<footer>
+    <div class="container text-start">
+        <div class="row m-4 ">
+            <div class="col-sm-7"></div>
+            <div class="col-sm-5 my-4">Mengetahui, <br>Kepala Sekolah <br>SMA Negeri 4 BanjarBaru</div>
+        </div>
+        <div class="row m-4 ">
+            <div class="col-sm-7"></div>
+            <div class="col-sm-5 mt-4 fw-bold">Dra. Sumimi, M. Pd.</div>
+        </div>
+    </div>
+</footer>
 
 </html>
