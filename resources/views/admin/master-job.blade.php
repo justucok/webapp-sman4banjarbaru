@@ -28,6 +28,7 @@
             </div>
         </div>
         <!-- Card End -->
+        {{-- search bar --}}
         <div class="container-fluid px-4">
             <div class="row">
                 {{-- <div class="col-2">
@@ -36,7 +37,7 @@
                 </div> --}}
                 <div class="col-6">
                     <div class="container">
-                        <form class="d-flex" action="{{ route('alumnis.index') }}" method="GET" role="search">
+                        <form class="d-flex" action="{{ route('job.index') }}" method="GET" role="search">
                             <input class="form-control me-2" type="search" placeholder="Search" name="search"
                                 aria-label="Search">
                             <button class="btn btn-outline-secondary" type="submit">Search</button>
@@ -45,8 +46,9 @@
                 </div>
             </div>
         </div>
-
-        {{-- <div class="container-fluid text-end my-2 pe-4">
+        {{-- end search bar --}}
+        {{-- download button --}}
+        <div class="container-fluid text-end my-2 pe-4">
             <div class="row">
                 <div class="col">
 
@@ -55,34 +57,38 @@
 
                 </div>
                 <div class="col">
-                    <button type="button" class="btn btn-primary btn-sm">Download</button>
+                    <a class="btn btn-primary btn-sm" href="">Download</a>
                 </div>
             </div>
-        </div> --}}
+        </div>
+        {{-- end download button --}}
         <div class="container-fluid border rounded m-4">
             <div class="row align-items-start ">
                 <div class="col">
-                    <div class="container my-2">
+                    {{-- filter --}}
+                    {{-- <div class="container my-2">
                         @include('shared.filter-bar')
-                    </div>
+                    </div> --}}
                     <div class="container my-2 mt-3">
                         @include('shared.filter-button')
                     </div>
+                    {{-- end filter --}}
+                    {{-- table --}}
                     <table class="table">
                         <thead>
                             <tr>
-                                <th scope="col">Nama</th>
-                                <th scope="col">Pekerjaan</th>
-                                <th scope="col">Alamat Pekerjaan</th>
+                                <th scope="col">NAMA</th>
+                                <th scope="col">PEKERJAAN</th>
+                                <th scope="col">ALAMAT KANTOR</th>
+                                <th scope="col">AKSI</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($alumnis as $alumni)
                             <tr>
-                                <td>{{ $alumni->graduate }}</td>
                                 <td>{{ $alumni->name }}</td>
-                                <td>{{ $alumni->university }}</td>
-                                <td>{{ $alumni->major }}</td>
+                                <td>{{ $alumni->job }}</td>
+                                <td>{{ $alumni->office_address }}</td>
                                 <td>
                                     <a class="btn" href="{{ route('alumnis.edit', $alumni->id) }}">Edit</a>
                                     <form action="{{ route('alumnis.destroy', $alumni->id) }}" method="POST">
@@ -95,6 +101,7 @@
                             @endforeach
                         </tbody>
                     </table>
+                    {{-- end table --}}
                 </div>
             </div>
         </div>

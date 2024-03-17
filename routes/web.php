@@ -38,6 +38,7 @@ Route::get('/register/show', [AuthController::class , 'show'] )-> name('register
 
 // Alumni Routes
 Route::get('/master-alumni', [AdminController::class , 'indexAlumni'] )-> name('alumnis.index')-> middleware('auth');
+Route::get('/master-alumni/show', [AdminController::class , 'showAlumni'] )-> name('alumnis.show')-> middleware('auth');
 Route::get('/master-alumni/{alumni}/edit', [AdminController::class , 'editAlumni'] )-> name('alumnis.edit')-> middleware('auth');
 Route::put('/master-alumni/{alumni}', [AdminController::class , 'updateAlumni'] )-> name('alumnis.update')-> middleware('auth');
 Route::delete('/master-alumni/{alumni}', [AdminController::class , 'destroyAlumni'] )-> name('alumnis.destroy')-> middleware('auth');
@@ -48,6 +49,7 @@ Route::post('/alumni-create', [AdminController::class , 'storeAlumni'] )-> name(
 
 // Events Routes
 Route::get('/master-event', [AdminController::class , 'indexEvent'] )-> name('events.index')-> middleware('auth');
+Route::get('/master-event/show', [AdminController::class , 'showAlumni'] )-> name('events.show')-> middleware('auth');
 Route::get('/master-event/{event}/edit', [AdminController::class , 'editEvent'] )-> name('events.edit')-> middleware('auth');
 Route::put('/master-event/{event}', [AdminController::class , 'updateEvent'] )-> name('events.update')-> middleware('auth');
 Route::delete('/master-event/{event}', [AdminController::class , 'destroyEvent'] )-> name('events.destroy')-> middleware('auth');

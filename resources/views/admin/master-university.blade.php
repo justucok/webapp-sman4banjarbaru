@@ -45,7 +45,7 @@
                 </div>
             </div>
         </div>
-
+        {{-- Download Button --}}
         <div class="container-fluid text-end my-2 pe-4">
             <div class="row">
                 <div class="col">
@@ -59,6 +59,7 @@
                 </div>
             </div>
         </div>
+        {{-- End Download Button --}}
         <div class="container-fluid border rounded m-4">
             <div class="row align-items-start ">
                 <div class="col">

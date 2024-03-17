@@ -46,6 +46,7 @@
             </div>
         </div>
 
+        {{-- download button --}}
         <div class="container-fluid text-end my-2 pe-4">
             <div class="row">
                 <div class="col">
@@ -55,10 +56,12 @@
 
                 </div>
                 <div class="col">
-                    <a class="btn btn-primary btn-sm" href="">Download</a>
+                    <a class="btn btn-primary btn-sm" target="blank" href="{{ route('alumnis.show') }}">Download</a>
                 </div>
             </div>
         </div>
+        {{-- end download button --}}
+
         <div class="container-fluid border rounded m-4">
             <div class="row align-items-start ">
                 <div class="col">
