@@ -35,13 +35,15 @@
                         Alumni</a>
                 </div> --}}
                 <div class="col-6">
+                    {{-- search bar --}}
                     <div class="container">
-                        <form class="d-flex" action="{{ route('alumnis.index') }}" method="GET" role="search">
+                        <form class="d-flex" action="{{ route('university.index') }}" method="GET" role="search">
                             <input class="form-control me-2" type="search" placeholder="Search" name="search"
                                 aria-label="Search">
                             <button class="btn btn-outline-secondary" type="submit">Search</button>
                         </form>
                     </div>
+                    {{-- end search bar --}}
                 </div>
             </div>
         </div>
@@ -55,21 +57,40 @@
 
                 </div>
                 <div class="col">
-                    <a class="btn btn-primary btn-sm" href="">Download</a>
+                    <a class="btn btn-primary btn-sm" target="blank" href="{{ route('university.show') }}">Download</a>
                 </div>
             </div>
         </div>
         {{-- End Download Button --}}
-        {{-- start table --}}
         <div class="container-fluid border rounded m-4">
             <div class="row align-items-start ">
                 <div class="col">
+                    {{-- filter bar --}}
                     <div class="container my-2">
-                        @include('shared.filter-bar')
+                        <form class="col-6 d-flex" action="{{ route('university.index') }}" method="GET" role="filter">
+                            <input class="form-control me-2" type="search" name="filter" placeholder="--- Pilih Tahun Angkatan ---" aria-label="Search">
+                            <button class="btn btn-outline-primary" type="submit">Lihat</button>
+                        </form>
                     </div>
+                    {{-- end filter bar --}}
+                    {{-- filter button --}}
                     <div class="container my-2 mt-3">
-                        @include('shared.filter-button')
+                        <form class="col-6 d-flex" action="{{ route('university.index') }}" method="GET">
+                            <div class="btn-group" role="group" aria-label="Basic radio toggle button group p-2">
+                                <input type="radio" class="btn-check" name="filter" id="btnradio1" value="minggu_ini" autocomplete="off">
+                                <label class="btn btn-outline-primary" for="btnradio1">Minggu Ini</label>
+
+                                <input type="radio" class="btn-check" name="filter" id="btnradio2" value="bulan_ini" autocomplete="off">
+                                <label class="btn btn-outline-primary" for="btnradio2">Bulan Ini</label>
+
+                                <input type="radio" class="btn-check" name="filter" id="btnradio3" value="tahun_ini" autocomplete="off">
+                                <label class="btn btn-outline-primary" for="btnradio3">Tahun Ini</label>
+                            </div>
+                            <button type="submit" class="btn btn-primary mx-2">Cari..</button>
+                        </form>
                     </div>
+                    {{-- filter button --}}
+                    {{-- table --}}
                     <table class="table">
                         <thead>
                             <tr>
@@ -98,10 +119,11 @@
                             @endforeach
                         </tbody>
                     </table>
+                    {{-- end table --}}
                 </div>
             </div>
         </div>
-        {{-- end table --}}
+
     </main>
 </div>
 @endsection

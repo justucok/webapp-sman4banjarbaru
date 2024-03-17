@@ -27,14 +27,16 @@
                 </div>
             </div>
         </div>
-
         <!-- Card End -->
         <div class="container-fluid px-4">
             <div class="row">
+                {{-- add button --}}
                 <div class="col-2">
                     <a class="btn btn-primary btn-sm m-1" href="{{ route('events.create') }}" role="button">+ Tambah
                         Event</a>
                 </div>
+                {{-- end add button --}}
+                {{-- search bar --}}
                 <div class="col-6">
                     <form class="d-flex" action="{{ route('events.index') }}" method="GET" role="search">
                         <input class="form-control me-2" type="search" placeholder="Search" name="search"
@@ -42,6 +44,7 @@
                         <button class="btn btn-outline-secondary" type="submit">Search</button>
                     </form>
                 </div>
+                {{-- end search bar --}}
             </div>
         </div>
         {{-- download button --}}
@@ -54,7 +57,7 @@
 
                 </div>
                 <div class="col">
-                    <a class="btn btn-primary btn-sm" href="">Download</a>
+                    <a class="btn btn-primary btn-sm" target="blank" href="{{ route('events.show') }}">Download</a>
                 </div>
             </div>
         </div>

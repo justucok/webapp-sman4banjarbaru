@@ -213,6 +213,14 @@ class AdminController extends Controller
         return redirect()->route('events.index')->with('success', 'Data event berhasil dihapus!!');
     }
 
+    public function showEvent(){
+        $events = Event::latest()->get();
+
+        return view('print-out.event', [
+            'events' => $events,
+        ]);
+    }
+
     // End Event Function
 
     // University Function
@@ -254,7 +262,7 @@ class AdminController extends Controller
     public function showUniversity(){
         $alumnis = Alumni::latest()->get();
 
-        return view('print-out.alumni', [
+        return view('print-out.university', [
             'alumnis' => $alumnis,
         ]);
     }

@@ -49,7 +49,7 @@ Route::post('/alumni-create', [AdminController::class , 'storeAlumni'] )-> name(
 
 // Events Routes
 Route::get('/master-event', [AdminController::class , 'indexEvent'] )-> name('events.index')-> middleware('auth');
-Route::get('/master-event/show', [AdminController::class , 'showAlumni'] )-> name('events.show')-> middleware('auth');
+Route::get('/master-event/show', [AdminController::class , 'showEvent'] )-> name('events.show')-> middleware('auth');
 Route::get('/master-event/{event}/edit', [AdminController::class , 'editEvent'] )-> name('events.edit')-> middleware('auth');
 Route::put('/master-event/{event}', [AdminController::class , 'updateEvent'] )-> name('events.update')-> middleware('auth');
 Route::delete('/master-event/{event}', [AdminController::class , 'destroyEvent'] )-> name('events.destroy')-> middleware('auth');

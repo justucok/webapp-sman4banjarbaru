@@ -57,7 +57,7 @@
 
                 </div>
                 <div class="col">
-                    <a class="btn btn-primary btn-sm" href="">Download</a>
+                    <a class="btn btn-primary btn-sm" target="blank" href="{{ route('job.show') }}">Download</a>
                 </div>
             </div>
         </div>
@@ -70,7 +70,19 @@
                         @include('shared.filter-bar')
                     </div> --}}
                     <div class="container my-2 mt-3">
-                        @include('shared.filter-button')
+                        <form class="col-6 d-flex" action="{{ route('job.index') }}" method="GET">
+                            <div class="btn-group" role="group" aria-label="Basic radio toggle button group p-2">
+                                <input type="radio" class="btn-check" name="filter" id="btnradio1" value="minggu_ini" autocomplete="off">
+                                <label class="btn btn-outline-primary" for="btnradio1">Minggu Ini</label>
+
+                                <input type="radio" class="btn-check" name="filter" id="btnradio2" value="bulan_ini" autocomplete="off">
+                                <label class="btn btn-outline-primary" for="btnradio2">Bulan Ini</label>
+
+                                <input type="radio" class="btn-check" name="filter" id="btnradio3" value="tahun_ini" autocomplete="off">
+                                <label class="btn btn-outline-primary" for="btnradio3">Tahun Ini</label>
+                            </div>
+                            <button type="submit" class="btn btn-primary mx-2">Cari..</button>
+                        </form>
                     </div>
                     {{-- end filter --}}
                     {{-- table --}}

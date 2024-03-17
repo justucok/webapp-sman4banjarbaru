@@ -3,38 +3,29 @@
 @section('content')
     <!-- print title -->
     <div>
-        <h4 class=" m-3 text-center">Laporan Data Event</h4>
+        <h4 class="m-3 text-center fw-bold">Laporan Data Event</h4>
     </div>
     <!-- end print title -->
-        <table>
-            <thead>
+    {{-- table --}}
+    <table>
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Tanggal</th>
+                <th>Nama Event</th>
+                <th>Lokasi</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach ($events as $event)
                 <tr>
-                    <th>No.</th>
-                    <th>Tanggal</th>
-                    <th>Nama Event</th>
-                    <th>Lokasi</th>
+                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $event->event_date }}</td>
+                    <td>{{ $event->event_name }}</td>
+                    <td>{{ $event->location }}</td>
                 </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>1</td>
-                    <td>Baris 1, Kolom 1</td>
-                    <td>Baris 1, Kolom 2</td>
-                    <td>Baris 1, Kolom 3</td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Baris 2, Kolom 1</td>
-                    <td>Baris 2, Kolom 2</td>
-                    <td>Baris 2, Kolom 3</td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td>Baris 3, Kolom 1</td>
-                    <td>Baris 3, Kolom 2</td>
-                    <td>Baris 3, Kolom 3</td>
-                </tr>
-            </tbody>
-        </table>
+            @endforeach
+        </tbody>
+    </table>
     <!-- table end -->
 @endsection
