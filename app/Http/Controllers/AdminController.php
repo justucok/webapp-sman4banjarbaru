@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\alumni;
 use App\Models\Alumni as ModelsAlumni;
+use App\Models\Beasiswa;
 use App\Models\Event;
 use App\Models\Jobfair;
 use Illuminate\Http\Request;
@@ -223,21 +224,29 @@ class AdminController extends Controller
     }
 
     // End Event Function
-    public function testingIndex () {
-        $jobfairs = Jobfair::all();
-        return view('admin.test', ['jobfairs' => $jobfairs]);
-    }
 
     // Jobfair Function
+
+    public function indexJobfair(){
+        $jobfairs = Jobfair::all();
+        return view('admin.master-jobfair', ['jobfairs' => $jobfairs]);
+    }
 
     public function createJobfair(){
         return view('admin.create-jobfair');
     }
 
 
+
     // end Jobfair Function
 
     // Beasiswa Function
+
+    public function indexBeasiswa(){
+        $beasiswas = Beasiswa::all();
+        return view('admin.master-beasiswa', ['beasiswas' => $beasiswas]);
+    }
+
     public function createBeasiswa(){
         return view('admin.create-beasiswa');
     }

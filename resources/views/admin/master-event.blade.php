@@ -29,42 +29,6 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-12 col-md-6 col-lg-4 mt-3 p-4">
-                        <div class="card">
-                            <div class="card-body d-flex justify-content-between">
-                                <div>
-                                    <h5 class="card-title">Job Fair Tersedia</h5>
-                                    <p class="card-text">{{ $events->count() }}</p>
-                                </div>
-                                <div>
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                        class="bi bi-check2-circle text-success" viewBox="0 0 16 16">
-                                        <path
-                                            d="M13.354 4.646a.5.5 0 0 0-.708 0L7 10.293 3.354 6.646a.5.5 0 1 0-.708.708l4 4a.5.5 0 0 0 .708 0l6-6a.5.5 0 0 0 0-.708z" />
-                                        <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zM1 8a7 7 0 1 1 14 0A7 7 0 0 1 1 8z" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6 col-lg-4 mt-3 p-4">
-                        <div class="card">
-                            <div class="card-body d-flex justify-content-between">
-                                <div>
-                                    <h5 class="card-title">Beasiswa Tersedia</h5>
-                                    <p class="card-text">{{ $events->count() }}</p>
-                                </div>
-                                <div>
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                        fill="currentColor" class="bi bi-check2-circle text-success" viewBox="0 0 16 16">
-                                        <path
-                                            d="M13.354 4.646a.5.5 0 0 0-.708 0L7 10.293 3.354 6.646a.5.5 0 1 0-.708.708l4 4a.5.5 0 0 0 .708 0l6-6a.5.5 0 0 0 0-.708z" />
-                                        <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zM1 8a7 7 0 1 1 14 0A7 7 0 0 1 1 8z" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
             <!-- Card End -->
@@ -91,16 +55,7 @@
             <div class="container-fluid my-2">
                 <div class="row">
                     <div class="col ps-4">
-                        <div class="btn-group" role="group" aria-label="Basic checkbox toggle button group">
-                            <input type="checkbox-event" class="btn-check" id="btncheck1" autocomplete="off">
-                            <label class="btn btn-outline-primary btn-sm" for="btncheck1">Event</label>
 
-                            <input type="checkbox-jobfair" class="btn-check" id="btncheck2" autocomplete="off">
-                            <label class="btn btn-outline-primary btn-sm" for="btncheck2">Jobfair</label>
-
-                            <input type="checkbox-beasiswa" class="btn-check" id="btncheck3" autocomplete="off">
-                            <label class="btn btn-outline-primary btn-sm" for="btncheck3">Beasiswa</label>
-                          </div>
                     </div>
                     <div class="col">
 
@@ -118,11 +73,6 @@
                      <div class="container my-2">
                     @include('shared.filter-button')
                 </div> --}}
-                @if ()
-
-                @else
-
-                @endif
                 {{-- table event --}}
                     <table class="table">
                         <thead>

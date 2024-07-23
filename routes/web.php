@@ -59,12 +59,18 @@ Route::post('/event-create', [AdminController::class , 'storeEvent'] )-> name('e
 // End Event Routes
 
 // Jobfair routes
+Route::get('/master-jobfair', [AdminController::class, 'indexJobfair'])-> name('jobfair.index');
+
+
 Route::get('/jobfair-create', [AdminController::class, 'createJobfair'])-> name('jobfair.create');
 
 
 // end Jobfair routes
 
 // Beasiswa routes
+Route::get('/master-beasiswa', [AdminController::class, 'indexBeasiswa'])-> name('beasiswa.index');
+
+
 Route::get('/beasiswa-create', [AdminController::class, 'createBeasiswa'])-> name('beasiswa.create');
 
 
