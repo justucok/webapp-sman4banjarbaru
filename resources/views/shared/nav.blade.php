@@ -17,6 +17,9 @@
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('profile') }}">Profile</a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="">Survey Kepuasan</a>
+                </li>
             </ul>
             <div class="d-flex">
                 <form action="{{ route('logout') }}" method="POST">

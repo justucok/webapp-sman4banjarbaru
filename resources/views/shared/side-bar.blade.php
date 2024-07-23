@@ -12,6 +12,8 @@
                 <nav class="sb-sidenav-menu-nested nav">
                     <a class="nav-link" href="{{ route('alumnis.create') }}">Tambah Alumni</a>
                     <a class="nav-link" href="{{ route('events.create') }}">Tambah Event</a>
+                    <a class="nav-link" href="{{ route('jobfair.create') }}">Tambah Job Fair</a>
+                    <a class="nav-link" href="{{ route('beasiswa.create') }}">Tambah Beasiswa</a>
                 </nav>
             </div>
             <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#pagesCollapseAuth" aria-expanded="false" aria-controls="pagesCollapseAuth">
@@ -21,12 +23,12 @@
             </a>
             <div class="collapse" id="pagesCollapseAuth" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordionPages">
                 <nav class="sb-sidenav-menu-nested nav">
-                    <a class="nav-link" href="{{ route('alumnis.index') }}">Alumni</a>
-                    <a class="nav-link" href="{{ route('events.index') }}">Event</a>
-                    <a class="nav-link" href="{{ route('university.index') }}">Universitas</a>
-                    <a class="nav-link" href="{{ route('job.index') }}">Pekerjaan</a>
+                    <a class="nav-link" href="{{ route('alumnis.index') }}">Rekapitulasi Informasi Lulusan</a>
+                    <a class="nav-link" href="{{ route('university.index') }}">Rekapitulasi Pendidikan Lanjutan</a>
+                    <a class="nav-link" href="{{ route('job.index') }}">Rekapitulasi Informasi Ketenagakerjaan</a>
+                    <a class="nav-link" href="{{ route('events.index') }}">Informasi Event</a>
+                    <a class="nav-link" href="">Laporan Survey Kepuasan</a>
                     <a class="nav-link" href="{{ route('information.index') }}">Data Tambahan</a>
-
                 </nav>
             </div>
         </div>

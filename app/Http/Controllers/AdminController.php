@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\alumni;
 use App\Models\Alumni as ModelsAlumni;
 use App\Models\Event;
+use App\Models\Jobfair;
 use Illuminate\Http\Request;
 
 class AdminController extends Controller
@@ -222,6 +223,26 @@ class AdminController extends Controller
     }
 
     // End Event Function
+    public function testingIndex () {
+        $jobfairs = Jobfair::all();
+        return view('admin.test', ['jobfairs' => $jobfairs]);
+    }
+
+    // Jobfair Function
+
+    public function createJobfair(){
+        return view('admin.create-jobfair');
+    }
+
+
+    // end Jobfair Function
+
+    // Beasiswa Function
+    public function createBeasiswa(){
+        return view('admin.create-beasiswa');
+    }
+
+    // end Beasiswa Function
 
     // University Function
 

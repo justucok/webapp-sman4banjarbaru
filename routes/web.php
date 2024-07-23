@@ -58,6 +58,18 @@ Route::get('/event-create', [AdminController::class , 'createEvent'] )-> name('e
 Route::post('/event-create', [AdminController::class , 'storeEvent'] )-> name('events.store')-> middleware('auth');
 // End Event Routes
 
+// Jobfair routes
+Route::get('/jobfair-create', [AdminController::class, 'createJobfair'])-> name('jobfair.create');
+
+
+// end Jobfair routes
+
+// Beasiswa routes
+Route::get('/beasiswa-create', [AdminController::class, 'createBeasiswa'])-> name('beasiswa.create');
+
+
+// end Beasiswa routes
+
 // University Routes
 
 Route::get('/master-university', [AdminController::class , 'indexUniversity'] )-> name('university.index')-> middleware('auth');
