@@ -13,7 +13,8 @@ class AdminController extends Controller
 {
     // Alumni Function
 
-    public function indexAlumni(){
+    public function indexAlumni()
+    {
         if (!auth()->user()->is_admin) {
             abort(403);
         }
@@ -47,11 +48,13 @@ class AdminController extends Controller
         ]);
     }
 
-    public function createAlumni(){
+    public function createAlumni()
+    {
         return view('admin.create-alumni');
     }
 
-    public function storeAlumni(){
+    public function storeAlumni()
+    {
         /* START POST REQUEST DATA */
 
         $validated = request()->validate([
@@ -97,13 +100,15 @@ class AdminController extends Controller
         return redirect()->route('alumnis.index')->with('success', 'Data alumni berhasil ditambahkan!!');
     }
 
-    public function editAlumni(Alumni $alumni){
+    public function editAlumni(Alumni $alumni)
+    {
         $editing = true;
 
         return view('admin.create-alumni', compact('alumni', 'editing'));
     }
 
-    public function updateAlumni(Alumni $alumni){
+    public function updateAlumni(Alumni $alumni)
+    {
         $validated = request()->validate([
             'name' => 'required|min:3|max:40',
             'birth' => 'required|date',
@@ -126,13 +131,15 @@ class AdminController extends Controller
         return redirect()->route('alumnis.index')->with('success', 'Data alumni berhasil diubah!!');
     }
 
-    public function destroyAlumni(Alumni $alumni){
+    public function destroyAlumni(Alumni $alumni)
+    {
         $alumni->delete();
 
         return redirect()->route('alumnis.index')->with('success', 'Data alumni berhasil dihapus!!');
     }
 
-    public function showAlumni(){
+    public function showAlumni()
+    {
         $alumnis = Alumni::latest()->get();
 
         return view('print-out.alumni', [
@@ -144,14 +151,13 @@ class AdminController extends Controller
 
     // Event Function
 
-    public function indexEvent(){
+    public function indexEvent()
+    {
         if (!auth()->user()->is_admin) {
             abort(403);
         }
 
         $events = Event::orderBy('created_at', 'asc');
-        $jobfairs = Jobfair::all();
-        $beasiswas = Beasiswa::all();
 
         if (request()->has('search')) {
             $events = $events->where('event_name', 'like', '%' . request()->get('search', '') . '%');
@@ -160,15 +166,17 @@ class AdminController extends Controller
         // dump($jobfairs);
 
         return view('admin.master-event', [
-            'events' => $events->get(), 'jobs' => $jobfairs, 'beasiswas' => $beasiswas,
+            'events' => $events->get(),
         ]);
     }
 
-    public function createEvent(){
+    public function createEvent()
+    {
         return view('admin.create-event');
     }
 
-    public function storeEvent(){
+    public function storeEvent()
+    {
         /* START POST REQUEST DATA */
 
         $validated = request()->validate([
@@ -193,13 +201,15 @@ class AdminController extends Controller
         return redirect()->route('events.index');
     }
 
-    public function editEvent(Event $event){
+    public function editEvent(Event $event)
+    {
         $editing = true;
 
         return view('admin.create-event', compact('event', 'editing'));
     }
 
-    public function updateEvent(Event $event){
+    public function updateEvent(Event $event)
+    {
         $validated = request()->validate([
             'event_name' => 'required|min:3|max:40',
             'event_date' => 'required|date',
@@ -213,13 +223,15 @@ class AdminController extends Controller
         return redirect()->route('events.index')->with('success', 'Data event berhasil diubah!!');
     }
 
-    public function destroyEvent(Event $event){
+    public function destroyEvent(Event $event)
+    {
         $event->delete();
 
         return redirect()->route('events.index')->with('success', 'Data event berhasil dihapus!!');
     }
 
-    public function showEvent(){
+    public function showEvent()
+    {
         $events = Event::latest()->get();
 
         return view('print-out.event', [
@@ -228,30 +240,190 @@ class AdminController extends Controller
     }
 
     // End Event Function
-    public function testingIndex () {
-        $jobfairs = Jobfair::all();
-        return view('admin.test', ['jobfairs' => $jobfairs]);
-    }
 
     // Jobfair Function
+    public function indexJobfair()
+    {
+        if (!auth()->user()->is_admin) {
+            abort(403);
+        }
 
-    public function createJobfair(){
+        $jobfairs = Jobfair::orderBy('created_at', 'asc');
+
+        if (request()->has('search')) {
+            $jobfairs = $jobfairs->where('nama_jobfair', 'like', '%' . request()->get('search', '') . '%');
+        }
+
+        // dump($jobfairs);
+
+        return view('admin.master-jobfair', [
+            'jobs' => $jobfairs->get(),
+        ]);
+    }
+    public function createJobfair()
+    {
         return view('admin.create-jobfair');
     }
 
+    public function storeJobfair()
+    {
+        /* START POST REQUEST DATA */
+
+        $validated = request()->validate([
+            'nama_jobfair' => 'required|min:3|max:40',
+            'ket_jobfair' => 'required|max:120',
+            'url_jobfair' => 'required|url',
+            'tanggal_mulai' => 'required|date',
+            'tanggal_selesai' => 'required|date',
+        ]);
+
+        $jobfair = Jobfair::create([
+            'nama_jobfair' => request()->get('nama_jobfair', null),
+            'ket_jobfair' => request()->get('ket_jobfair', null),
+            'url_jobfair' => request()->get('url_jobfair', null),
+            'tanggal_mulai' => request()->get('tanggal_mulai', null),
+            'tanggal_selesai' => request()->get('tanggal_selesai', null),
+        ]);
+        $jobfair->save();
+
+        /* END POST REQEST DATA */
+
+        return redirect()->route('jobfair.index');
+    }
+
+    public function editJobfair(Jobfair $jobfair)
+    {
+        $editing = true;
+
+        return view('admin.create-jobfair', compact('jobfair', 'editing'));
+    }
+
+    public function updateJobfair(Jobfair $jobfair)
+    {
+        $validated = request()->validate([
+            'nama_jobfair' => 'required|min:3|max:40',
+            'ket_jobfair' => 'required|max:120',
+            'url_jobfair' => 'required|url',
+            'tanggal_mulai' => 'required|date',
+            'tanggal_selesai' => 'required|date',
+        ]);
+
+        $jobfair->update($validated);
+
+        return redirect()->route('jobfair.index')->with('success', 'Data jobfair berhasil diubah!!');
+    }
+
+    public function destroyJobfair(Jobfair $jobfair)
+    {
+        $jobfair->delete();
+
+        return redirect()->route('jobfair.index')->with('success', 'Data jobfair berhasil dihapus!!');
+    }
+
+    public function showJobfair() {
+        $jobfairs = Jobfair::latest()->get();
+
+        return view('print-out.jobfair', [
+            'jobfairs' => $jobfairs,
+        ]);
+    }
 
     // end Jobfair Function
 
     // Beasiswa Function
-    public function createBeasiswa(){
+    public function indexBeasiswa()
+    {
+        if (!auth()->user()->is_admin) {
+            abort(403);
+        }
+
+        $schollarships = Beasiswa::orderBy('created_at', 'asc');
+
+        if (request()->has('search')) {
+            $schollarships = $schollarships->where('nama_beasiswa', 'like', '%' . request()->get('search', '') . '%');
+        }
+
+        // dump($jobfairs);
+
+        return view('admin.master-beasiswa', [
+            'beasiswa' => $schollarships->get(),
+        ]);
+    }
+
+    public function createBeasiswa()
+    {
         return view('admin.create-beasiswa');
+    }
+
+    public function storeBeasiswa()
+    {
+        /* START POST REQUEST DATA */
+
+        $validated = request()->validate([
+            'nama_beasiswa' => 'required|min:3|max:40',
+            'ket_beasiswa' => 'required|max:120',
+            'url_beasiswa' => 'required|url',
+            'tanggal_mulai' => 'required|date',
+            'tanggal_selesai' => 'required|date',
+        ]);
+
+        $beasiswa = beasiswa::create([
+            'nama_beasiswa' => request()->get('nama_beasiswa', null),
+            'ket_beasiswa' => request()->get('ket_beasiswa', null),
+            'url_beasiswa' => request()->get('url_beasiswa', null),
+            'tanggal_mulai' => request()->get('tanggal_mulai', null),
+            'tanggal_selesai' => request()->get('tanggal_selesai', null),
+        ]);
+        $beasiswa->save();
+
+        /* END POST REQEST DATA */
+
+        return redirect()->route('beasiswa.index');
+    }
+
+    public function editBeasiswa(Beasiswa $beasiswa)
+    {
+        $editing = true;
+
+        return view('admin.create-beasiswa', compact('beasiswa', 'editing'));
+    }
+
+    public function updateBeasiswa(Beasiswa $beasiswa)
+    {
+        $validated = request()->validate([
+            'nama_beasiswa' => 'required|min:3|max:40',
+            'ket_beasiswa' => 'required|max:120',
+            'url_beasiswa' => 'required|url',
+            'tanggal_mulai' => 'required|date',
+            'tanggal_selesai' => 'required|date',
+        ]);
+
+        $beasiswa->update($validated);
+
+        return redirect()->route('beasiswa.index')->with('success', 'Data beasiswa berhasil diubah!!');
+    }
+
+    public function destroyBeasiswa(Beasiswa $beasiswa)
+    {
+        $beasiswa->delete();
+
+        return redirect()->route('beasiswa.index')->with('success', 'Data beasiswa berhasil dihapus!!');
+    }
+
+    public function showBeasiswa() {
+        $schollarships = Beasiswa::latest()->get();
+
+        return view('print-out.beasiswa', [
+            'beasiswa' => $schollarships,
+        ]);
     }
 
     // end Beasiswa Function
 
     // University Function
 
-    public function indexUniversity(){
+    public function indexUniversity()
+    {
         if (!auth()->user()->is_admin) {
             abort(403);
         }
@@ -285,7 +457,8 @@ class AdminController extends Controller
         ]);
     }
 
-    public function showUniversity(){
+    public function showUniversity()
+    {
         $alumnis = Alumni::latest()->get();
 
         return view('print-out.university', [
@@ -296,7 +469,8 @@ class AdminController extends Controller
     // End University Function
 
     // Job Function
-    public function indexJob(){
+    public function indexJob()
+    {
         if (!auth()->user()->is_admin) {
             abort(403);
         }
@@ -330,7 +504,8 @@ class AdminController extends Controller
         ]);
     }
 
-    public function showJob(){
+    public function showJob()
+    {
         $alumnis = Alumni::latest()->get();
 
         return view('print-out.job', [
@@ -342,7 +517,8 @@ class AdminController extends Controller
 
     // Data Tambahan Function
 
-    public function indexInformation(){
+    public function indexInformation()
+    {
         if (!auth()->user()->is_admin) {
             abort(403);
         }
@@ -376,7 +552,8 @@ class AdminController extends Controller
         ]);
     }
 
-    public function showInformation(){
+    public function showInformation()
+    {
         $alumnis = Alumni::latest()->get();
 
         return view('print-out.information', [
