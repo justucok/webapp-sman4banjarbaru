@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\alumni;
 use App\Models\Alumni as ModelsAlumni;
+use App\Models\Beasiswa;
 use App\Models\Event;
 use App\Models\Jobfair;
 use Illuminate\Http\Request;
@@ -149,13 +150,17 @@ class AdminController extends Controller
         }
 
         $events = Event::orderBy('created_at', 'asc');
+        $jobfairs = Jobfair::all();
+        $beasiswas = Beasiswa::all();
 
         if (request()->has('search')) {
             $events = $events->where('event_name', 'like', '%' . request()->get('search', '') . '%');
         }
 
+        // dump($jobfairs);
+
         return view('admin.master-event', [
-            'events' => $events->get(),
+            'events' => $events->get(), 'jobs' => $jobfairs, 'beasiswas' => $beasiswas,
         ]);
     }
 
