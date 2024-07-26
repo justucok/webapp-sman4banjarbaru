@@ -103,7 +103,7 @@
                             @endforeach
                         </tbody>
                     </table>
-                    <table class="table">
+                    {{-- <table class="table">
                         <thead>
                             <tr>
                                 <th scope="col">#</th>
@@ -114,12 +114,12 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($jobs as $jobfair)
+                            @foreach ($events as $event)
                                 <tr>
-                                    <th scope="row">{{ $jobfair->id }}</th>
-                                    <td>{{ $jobfair->nama_jobfair }}</td>
-                                    <td>{{ $jobfair->url_jobfair }}</td>
-                                    <td>{{ $jobfair->ket_jobfair }}</td>
+                                    <th scope="row">{{ $event->id }}</th>
+                                    <td>{{ $event->nama_jobfair }}</td>
+                                    <td>{{ $event->url_jobfair }}</td>
+                                    <td>{{ $event->ket_jobfair }}</td>
                                     <td>
                                         <a class="btn" href="{{ route('events.edit', $event->id) }}">Edit</a>
                                         <form action="{{ route('events.destroy', $event->id) }}" method="POST">
@@ -131,7 +131,7 @@
                                 </tr>
                             @endforeach
                         </tbody>
-                    </table>
+                    </table> --}}
                     {{-- <table class="table">
                         <thead>
                             <tr>

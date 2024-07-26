@@ -8,6 +8,9 @@ use App\Models\Beasiswa;
 use App\Models\Event;
 use App\Models\Jobfair;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage; // Include this line
+
 
 class AdminController extends Controller
 {
@@ -251,44 +254,61 @@ class AdminController extends Controller
         $jobfairs = Jobfair::orderBy('created_at', 'asc');
 
         if (request()->has('search')) {
-            $jobfairs = $jobfairs->where('nama_jobfair', 'like', '%' . request()->get('search', '') . '%');
+            $jobfairs = $jobfairs->where('jobfair_name', 'like', '%' . request()->get('search', '') . '%');
         }
 
-        // dump($jobfairs);
+        // dump($jobfair);
 
         return view('admin.master-jobfair', [
-            'jobs' => $jobfairs->get(),
+            'jobfairs' => $jobfairs->get(),
         ]);
     }
+
     public function createJobfair()
     {
         return view('admin.create-jobfair');
     }
 
-    public function storeJobfair()
+    public function storeJobfair(Request $request)
     {
-        /* START POST REQUEST DATA */
-
-        $validated = request()->validate([
+        // Validate the request data
+        $validated = $request->validate([
             'nama_jobfair' => 'required|min:3|max:40',
             'ket_jobfair' => 'required|max:120',
             'url_jobfair' => 'required|url',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'tanggal_mulai' => 'required|date',
             'tanggal_selesai' => 'required|date',
         ]);
 
-        $jobfair = Jobfair::create([
-            'nama_jobfair' => request()->get('nama_jobfair', null),
-            'ket_jobfair' => request()->get('ket_jobfair', null),
-            'url_jobfair' => request()->get('url_jobfair', null),
-            'tanggal_mulai' => request()->get('tanggal_mulai', null),
-            'tanggal_selesai' => request()->get('tanggal_selesai', null),
-        ]);
-        $jobfair->save();
+        // Check if the image is uploaded
+        if ($request->hasFile('image')) {
+            // Debugging: Check file details
+            $file = $request->file('image');
+            // dd($file->getClientMimeType(), $file->getClientOriginalExtension(), $file->isValid());
 
-        /* END POST REQEST DATA */
+            // Store the image and get the path
+            $imagePath = $file->store('images', 'public');
 
-        return redirect()->route('jobfair.index');
+            // Debugging: Check the stored path
+            // dd($imagePath);
+
+            // Create the jobfair record
+            Jobfair::create([
+                'nama_jobfair' => $validated['nama_jobfair'],
+                'ket_jobfair' => $validated['ket_jobfair'],
+                'url_jobfair' => $validated['url_jobfair'],
+                'image' => $imagePath,
+                'tanggal_mulai' => $validated['tanggal_mulai'],
+                'tanggal_selesai' => $validated['tanggal_selesai'],
+            ]);
+
+            // Redirect to the jobfair index with success message
+            return redirect()->route('jobfair.index')->with('success', 'Jobfair created successfully.');
+        }
+
+        // Redirect back with an error message if the image upload fails
+        return redirect()->back()->withErrors(['image' => 'The image upload failed.']);
     }
 
     public function editJobfair(Jobfair $jobfair)
@@ -304,27 +324,29 @@ class AdminController extends Controller
             'nama_jobfair' => 'required|min:3|max:40',
             'ket_jobfair' => 'required|max:120',
             'url_jobfair' => 'required|url',
+            'image' => 'image',
             'tanggal_mulai' => 'required|date',
             'tanggal_selesai' => 'required|date',
         ]);
 
         $jobfair->update($validated);
 
-        return redirect()->route('jobfair.index')->with('success', 'Data jobfair berhasil diubah!!');
+        return redirect()->route('jobfair.index')->with('success', 'Data Jobfair berhasil diubah!!');
     }
 
     public function destroyJobfair(Jobfair $jobfair)
     {
         $jobfair->delete();
 
-        return redirect()->route('jobfair.index')->with('success', 'Data jobfair berhasil dihapus!!');
+        return redirect()->route('jobfair.index')->with('success', 'Data Jobfair berhasil dihapus!!');
     }
 
-    public function showJobfair() {
-        $jobfairs = Jobfair::latest()->get();
+    public function showJobfair()
+    {
+        $jobfair = Jobfair::latest()->get();
 
         return view('print-out.jobfair', [
-            'jobfairs' => $jobfairs,
+            'jobfair' => $jobfair,
         ]);
     }
 
@@ -337,16 +359,16 @@ class AdminController extends Controller
             abort(403);
         }
 
-        $schollarships = Beasiswa::orderBy('created_at', 'asc');
+        $beasiswas = Beasiswa::orderBy('created_at', 'asc');
 
         if (request()->has('search')) {
-            $schollarships = $schollarships->where('nama_beasiswa', 'like', '%' . request()->get('search', '') . '%');
+            $beasiswas = $beasiswas->where('beasiswa_name', 'like', '%' . request()->get('search', '') . '%');
         }
 
-        // dump($jobfairs);
+        // dump($beasiswas);
 
         return view('admin.master-beasiswa', [
-            'beasiswa' => $schollarships->get(),
+            'beasiswas' => $beasiswas->get(),
         ]);
     }
 
@@ -355,31 +377,48 @@ class AdminController extends Controller
         return view('admin.create-beasiswa');
     }
 
-    public function storeBeasiswa()
+    public function storeBeasiswa(Request $request)
     {
-        /* START POST REQUEST DATA */
-
-        $validated = request()->validate([
+        // Validate the request data
+        $validated = $request->validate([
             'nama_beasiswa' => 'required|min:3|max:40',
             'ket_beasiswa' => 'required|max:120',
             'url_beasiswa' => 'required|url',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'tanggal_mulai' => 'required|date',
             'tanggal_selesai' => 'required|date',
         ]);
 
-        $beasiswa = beasiswa::create([
-            'nama_beasiswa' => request()->get('nama_beasiswa', null),
-            'ket_beasiswa' => request()->get('ket_beasiswa', null),
-            'url_beasiswa' => request()->get('url_beasiswa', null),
-            'tanggal_mulai' => request()->get('tanggal_mulai', null),
-            'tanggal_selesai' => request()->get('tanggal_selesai', null),
-        ]);
-        $beasiswa->save();
+        // Check if the image is uploaded
+        if ($request->hasFile('image')) {
+            // Debugging: Check file details
+            $file = $request->file('image');
+            // dd($file->getClientMimeType(), $file->getClientOriginalExtension(), $file->isValid());
 
-        /* END POST REQEST DATA */
+            // Store the image and get the path
+            $imagePath = $file->store('images', 'public');
 
-        return redirect()->route('beasiswa.index');
+            // Debugging: Check the stored path
+            // dd($imagePath);
+
+            // Create the beasiswa record
+            Beasiswa::create([
+                'nama_beasiswa' => $validated['nama_beasiswa'],
+                'ket_beasiswa' => $validated['ket_beasiswa'],
+                'url_beasiswa' => $validated['url_beasiswa'],
+                'image' => $imagePath,
+                'tanggal_mulai' => $validated['tanggal_mulai'],
+                'tanggal_selesai' => $validated['tanggal_selesai'],
+            ]);
+
+            // Redirect to the beasiswa index with success message
+            return redirect()->route('beasiswa.index')->with('success', 'Beasiswa created successfully.');
+        }
+
+        // Redirect back with an error message if the image upload fails
+        return redirect()->back()->withErrors(['image' => 'The image upload failed.']);
     }
+
 
     public function editBeasiswa(Beasiswa $beasiswa)
     {
@@ -388,20 +427,40 @@ class AdminController extends Controller
         return view('admin.create-beasiswa', compact('beasiswa', 'editing'));
     }
 
-    public function updateBeasiswa(Beasiswa $beasiswa)
-    {
-        $validated = request()->validate([
-            'nama_beasiswa' => 'required|min:3|max:40',
-            'ket_beasiswa' => 'required|max:120',
-            'url_beasiswa' => 'required|url',
-            'tanggal_mulai' => 'required|date',
-            'tanggal_selesai' => 'required|date',
-        ]);
+    public function updateBeasiswa(Request $request, $id)
+{
+    $validated = $request->validate([
+        'nama_beasiswa' => 'required|min:3|max:40',
+        'ket_beasiswa' => 'required|max:120',
+        'url_beasiswa' => 'required|url',
+        'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        'tanggal_mulai' => 'required|date',
+        'tanggal_selesai' => 'required|date',
+    ]);
 
-        $beasiswa->update($validated);
+    $beasiswa = Beasiswa::findOrFail($id);
 
-        return redirect()->route('beasiswa.index')->with('success', 'Data beasiswa berhasil diubah!!');
+    if ($request->hasFile('image')) {
+        // Delete the old image if it exists
+        if ($beasiswa->image) {
+            Storage::delete('public/' . $beasiswa->image);
+        }
+        // Store the new image and get the path
+        $imagePath = $request->file('image')->store('images', 'public');
+        $beasiswa->image = $imagePath;
     }
+
+    $beasiswa->update([
+        'nama_beasiswa' => $validated['nama_beasiswa'],
+        'ket_beasiswa' => $validated['ket_beasiswa'],
+        'url_beasiswa' => $validated['url_beasiswa'],
+        'tanggal_mulai' => $validated['tanggal_mulai'],
+        'tanggal_selesai' => $validated['tanggal_selesai'],
+    ]);
+
+    return redirect()->route('beasiswa.index')->with('success', 'Beasiswa updated successfully.');
+}
+
 
     public function destroyBeasiswa(Beasiswa $beasiswa)
     {
@@ -410,7 +469,8 @@ class AdminController extends Controller
         return redirect()->route('beasiswa.index')->with('success', 'Data beasiswa berhasil dihapus!!');
     }
 
-    public function showBeasiswa() {
+    public function showBeasiswa()
+    {
         $schollarships = Beasiswa::latest()->get();
 
         return view('print-out.beasiswa', [

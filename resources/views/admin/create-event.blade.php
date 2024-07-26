@@ -62,6 +62,7 @@
                                 </div>
                             </div>
                         </div>
+                        {{-- Tanggal Event End --}}
                         <!-- Start Button -->
                         <div class="d-grid gap-3 d-md-flex justify-content-md-end my-2">
                             <a class="nav-link my-2" href="{{ route('events.index') }}">Batal</a>
@@ -130,6 +131,7 @@
                                 </div>
                             </div>
                         </div>
+                        {{-- Tanggal Event End --}}
                         <!-- Start Button -->
                         <div class="d-grid gap-3 d-md-flex justify-content-md-end my-2">
                             <a class="nav-link my-2" href="{{ route('events.index') }}">Batal</a>

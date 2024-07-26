@@ -42,7 +42,7 @@
                     {{-- end add button --}}
                     {{-- search bar --}}
                     <div class="col-6">
-                        <form class="d-flex" action="" method="GET" role="search">
+                        <form class="d-flex" action="{{ route('beasiswa.index') }}" method="GET" role="search">
                             <input class="form-control me-2" type="search" placeholder="Search" name="search"
                                 aria-label="Search">
                             <button class="btn btn-outline-secondary" type="submit">Search</button>
@@ -61,7 +61,7 @@
 
                     </div>
                     <div class="col pe-4 text-end ">
-                        <a class="btn btn-primary btn-sm" target="blank" href="">Download</a>
+                        <a class="btn btn-primary btn-sm" target="blank" href="{{ route('beasiswa.show') }}">Download</a>
                     </div>
                 </div>
             </div>
@@ -92,8 +92,8 @@
                                 <td>{{ $beasiswa->url_beasiswa }}</td>
                                 <td>{{ $beasiswa->ket_beasiswa }}</td>
                                 <td>
-                                    <a class="btn" href="">Edit</a>
-                                    <form action="" method="POST">
+                                    <a class="btn" href="{{ route('beasiswa.edit', $beasiswa->id) }}">Edit</a>
+                                    <form action="{{ route('beasiswa.destroy', $beasiswa->id) }}" method="POST">
                                         @csrf
                                         @method('delete')
                                         <button type="submit" class="btn btn-toggle text-danger">Hapus</button>
