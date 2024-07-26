@@ -103,6 +103,64 @@
                             @endforeach
                         </tbody>
                     </table>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">NAMA JOBFAIR</th>
+                                <th scope="col">URL JOBFAIR</th>
+                                <th scope="col">KETERANGAN</th>
+                                <th scope="col">AKSI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($jobs as $jobfair)
+                                <tr>
+                                    <th scope="row">{{ $jobfair->id }}</th>
+                                    <td>{{ $jobfair->nama_jobfair }}</td>
+                                    <td>{{ $jobfair->url_jobfair }}</td>
+                                    <td>{{ $jobfair->ket_jobfair }}</td>
+                                    <td>
+                                        <a class="btn" href="{{ route('events.edit', $event->id) }}">Edit</a>
+                                        <form action="{{ route('events.destroy', $event->id) }}" method="POST">
+                                            @csrf
+                                            @method('delete')
+                                            <button type="submit" class="btn btn-toggle text-danger">Hapus</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                    {{-- <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">NAMA BEASISWA</th>
+                                <th scope="col">URL BEASISWA</th>
+                                <th scope="col">KETERANGAN</th>
+                                <th scope="col">AKSI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($beasiswas as $beasiswa)
+                                <tr>
+                                    <th scope="row">{{ $beasiswa->id }}</th>
+                                    <td>{{ $beasiswa->nama_beasiswa }}</td>
+                                    <td>{{ $beasiswa->url_beasiswa }}</td>
+                                    <td>{{ $beasiswa->ket_beasiswa }}</td>
+                                    <td>
+                                        <a class="btn" href="{{ route('events.edit', $event->id) }}">Edit</a>
+                                        <form action="{{ route('events.destroy', $event->id) }}" method="POST">
+                                            @csrf
+                                            @method('delete')
+                                            <button type="submit" class="btn btn-toggle text-danger">Hapus</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table> --}}
                 </div>
             </div>
     </div>

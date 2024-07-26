@@ -60,18 +60,27 @@ Route::post('/event-create', [AdminController::class , 'storeEvent'] )-> name('e
 
 // Jobfair routes
 Route::get('/master-jobfair', [AdminController::class, 'indexJobfair'])-> name('jobfair.index');
-
+Route::get('/master-jobfair/show', [AdminController::class, 'showJobfair'])-> name('jobfair.show');
+Route::get('/master-jobfair/{jobfair}/edit', [AdminController::class, 'editJobfair'])-> name('jobfair.edit');
+Route::put('/master-jobfair/{jobfair}', [AdminController::class, 'updateJobfair'])-> name('jobfair.update');
+Route::delete('/master-jobfair/{jobfair}', [AdminController::class, 'destroyJobfair'])-> name('jobfair.destroy');
 
 Route::get('/jobfair-create', [AdminController::class, 'createJobfair'])-> name('jobfair.create');
+Route::get('/jobfair-create', [AdminController::class, 'storeJobfair'])-> name('jobfair.store');
 
 
 // end Jobfair routes
 
 // Beasiswa routes
-Route::get('/master-beasiswa', [AdminController::class, 'indexBeasiswa'])-> name('beasiswa.index');
+Route::get('/master-beasiswa', [AdminController::class, 'indexbeasiswa'])-> name('beasiswa.index');
+Route::get('/master-beasiswa/show', [AdminController::class, 'showbeasiswa'])-> name('beasiswa.show');
+Route::get('/master-beasiswa/{beasiswa}/edit', [AdminController::class, 'editbeasiswa'])-> name('beasiswa.edit');
+Route::put('/master-beasiswa/{beasiswa}', [AdminController::class, 'updatebeasiswa'])-> name('beasiswa.update');
+Route::delete('/master-beasiswa/{beasiswa}', [AdminController::class, 'destroybeasiswa'])-> name('beasiswa.destroy');
 
+Route::get('/beasiswa-create', [AdminController::class, 'createbeasiswa'])-> name('beasiswa.create');
+Route::get('/beasiswa-create', [AdminController::class, 'storebeasiswa'])-> name('beasiswa.store');
 
-Route::get('/beasiswa-create', [AdminController::class, 'createBeasiswa'])-> name('beasiswa.create');
 
 
 // end Beasiswa routes

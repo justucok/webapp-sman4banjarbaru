@@ -2,8 +2,7 @@
     <!-- Navbar Brand-->
     <a class="navbar-brand fw-bold d-none d-sm-block p-2 text-light" href="#">
         <img src="https://static.schoolmedia.id/assets/socmed/NI/photo/sman4banjarbaru.png" alt="" width="auto"
-            height="30" class="d-inline-block align-text-top me-2">
-        SISTEM TRACER STUDY
+            height="30" class="d-inline-block align-text-top me-2">TRACER STUDY SMAN 4 BANJARBARU
     </a>
     <!-- Navbar Search-->
     <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0 mt-1">
