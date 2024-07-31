@@ -123,7 +123,13 @@ Route::get('/master-information/show', [AdminController::class , 'showInformatio
 // User Routes
 
 Route::get('/dashboard', [UserController::class , 'index'] )-> name('dashboard')-> middleware('auth');
-Route::get('/profile', [UserController::class , 'profile'] )-> name('profile')-> middleware('auth');
-Route::post('/profile', [UserController::class , 'store'] )-> name('store')-> middleware('auth');
+// Route::get('/profile', [UserController::class , 'profile'] )-> name('profile')-> middleware('auth');
+// Route::post('/profile', [UserController::class , 'store'] )-> name('store')-> middleware('auth');
+
+// Survey Routes
+Route::get('/survey', [UserController::class , 'survey'] )-> name('survey')-> middleware('auth');
+Route::post('/survey', [UserController::class, 'store'])-> name('store')->middleware('auth');
+
+// end survey routes
 
 // End User Routes

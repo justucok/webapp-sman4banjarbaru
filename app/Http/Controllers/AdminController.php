@@ -288,7 +288,7 @@ class AdminController extends Controller
             // dd($file->getClientMimeType(), $file->getClientOriginalExtension(), $file->isValid());
 
             // Store the image and get the path
-            $imagePath = $file->store('images', 'public');
+            $imagePath = $request->file('image')->store('images', 'public');
 
             // Debugging: Check the stored path
             // dd($imagePath);
@@ -411,7 +411,8 @@ class AdminController extends Controller
             // dd($file->getClientMimeType(), $file->getClientOriginalExtension(), $file->isValid());
 
             // Store the image and get the path
-            $imagePath = $file->store('images', 'public');
+            // $imagePath = $file->store('images', 'public');
+            $imagePath = $request->file('image')->store('images', 'public');
 
             // Debugging: Check the stored path
             // dd($imagePath);
@@ -443,7 +444,7 @@ class AdminController extends Controller
         return view('admin.create-beasiswa', compact('beasiswa', 'editing'));
     }
 
-    public function updateBeasiswa( Request $request, $id)
+    public function updateBeasiswa(Request $request, $id)
     {
         $validated = request()->validate([
             'nama_beasiswa' => 'required|min:3|max:40',
