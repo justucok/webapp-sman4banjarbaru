@@ -85,8 +85,9 @@ Route::post('/beasiswa-create', [AdminController::class, 'storebeasiswa'])-> nam
 
 Route::post('/beasiswa/store', [AdminController::class, 'storeBeasiswa'])->name('beasiswa.store');
 
-Route::get('/beasiswa/{id}/edit', [AdminController::class, 'editBeasiswa'])->name('beasiswa.edit');
-Route::put('/beasiswa/{id}', [AdminController::class, 'updateBeasiswa'])->name('beasiswa.update');
+// Route::get('/beasiswa/{id}/edit', [AdminController::class, 'editBeasiswa'])->name('beasiswa.edit');
+// Route::put('/beasiswa/{id}', [AdminController::class, 'updateBeasiswa'])->name('beasiswa.update');
+
 
 // web.php
 Route::put('/beasiswa/{id}', [AdminController::class, 'updateBeasiswa'])->name('beasiswa.update');

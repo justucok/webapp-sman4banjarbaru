@@ -318,7 +318,7 @@ class AdminController extends Controller
         return view('admin.create-jobfair', compact('jobfair', 'editing'));
     }
 
-    public function updateJobfair(Jobfair $jobfair)
+    public function updateJobfair(Request $request, $id)
     {
         $validated = request()->validate([
             'nama_jobfair' => 'required|min:3|max:40',
@@ -328,6 +328,21 @@ class AdminController extends Controller
             'tanggal_mulai' => 'required|date',
             'tanggal_selesai' => 'required|date',
         ]);
+
+        $jobfair = Jobfair::findOrFail($id);
+
+        if ($request->hasFile('image')) {
+            // Delete old image if exists
+            if ($jobfair->image && Storage::exists('public/' . $jobfair->image)) {
+                Storage::delete('public/' . $jobfair->image);
+            }
+
+            // Store new image
+            $imagePath = $request->file('image')->store('image', 'public');
+            $validated['image'] = $imagePath;
+        } else {
+            $validated['image'] = $jobfair->image;
+        }
 
         $jobfair->update($validated);
 
@@ -423,43 +438,42 @@ class AdminController extends Controller
     public function editBeasiswa(Beasiswa $beasiswa)
     {
         $editing = true;
+        // dd($item);
 
         return view('admin.create-beasiswa', compact('beasiswa', 'editing'));
     }
 
-    public function updateBeasiswa(Request $request, $id)
-{
-    $validated = $request->validate([
-        'nama_beasiswa' => 'required|min:3|max:40',
-        'ket_beasiswa' => 'required|max:120',
-        'url_beasiswa' => 'required|url',
-        'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-        'tanggal_mulai' => 'required|date',
-        'tanggal_selesai' => 'required|date',
-    ]);
+    public function updateBeasiswa( Request $request, $id)
+    {
+        $validated = request()->validate([
+            'nama_beasiswa' => 'required|min:3|max:40',
+            'ket_beasiswa' => 'required|max:120',
+            'url_beasiswa' => 'required|url',
+            'image' => 'image',
+            'tanggal_mulai' => 'required|date',
+            'tanggal_selesai' => 'required|date',
+        ]);
 
-    $beasiswa = Beasiswa::findOrFail($id);
+        $beasiswa = Beasiswa::findOrFail($id);
 
-    if ($request->hasFile('image')) {
-        // Delete the old image if it exists
-        if ($beasiswa->image) {
-            Storage::delete('public/' . $beasiswa->image);
+        if ($request->hasFile('image')) {
+            // Delete old image if exists
+            if ($beasiswa->image && Storage::exists('public/' . $beasiswa->image)) {
+                Storage::delete('public/' . $beasiswa->image);
+            }
+
+            // Store new image
+            $imagePath = $request->file('image')->store('image', 'public');
+            $validated['image'] = $imagePath;
+        } else {
+            $validated['image'] = $beasiswa->image;
         }
-        // Store the new image and get the path
-        $imagePath = $request->file('image')->store('images', 'public');
-        $beasiswa->image = $imagePath;
+
+        $beasiswa->update($validated);
+
+        return redirect()->route('beasiswa.index')->with('success', 'Data Beasiswa berhasil diubah!!');
     }
 
-    $beasiswa->update([
-        'nama_beasiswa' => $validated['nama_beasiswa'],
-        'ket_beasiswa' => $validated['ket_beasiswa'],
-        'url_beasiswa' => $validated['url_beasiswa'],
-        'tanggal_mulai' => $validated['tanggal_mulai'],
-        'tanggal_selesai' => $validated['tanggal_selesai'],
-    ]);
-
-    return redirect()->route('beasiswa.index')->with('success', 'Beasiswa updated successfully.');
-}
 
 
     public function destroyBeasiswa(Beasiswa $beasiswa)

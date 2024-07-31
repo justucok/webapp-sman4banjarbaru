@@ -4,8 +4,8 @@
     <div class="container m-2 ">
         @if ($editing ?? false)
             <div class="container border border-2 rounded my-2 ">
-                <form action="{{ route('jobfair.update', $jobfair->id) }}" method="POST">
-                    @method('put')
+                <form action="{{ route('jobfair.update', $jobfair->id) }}" method="POST" enctype="multipart/form-data">
+                    @method('PUT')
                     @csrf
                     {{-- Data jobfair --}}
                     <div class="container mt-3 ">
@@ -77,9 +77,16 @@
                                     <div class="row">
                                         <div class="col-5">
                                             <label for="image" class="form-label">Image</label>
-                                            <input type="file" class="form-control" id="image" name="image">
+                                            @if ($jobfair->image)
+                                                <div>
+                                                    <p>Current File: {{ basename($jobfair->image) }}</p>
+                                                </div>
+                                            @else
+                                                <p>No image uploaded</p>
+                                            @endif
+                                            <input name="image" class="form-control" type="file">
                                             @error('image')
-                                                <span class="d-block text-danger mt-1"> {{ $message }} </span>
+                                                <span class="d-block text-danger mt-1">{{ $message }}</span>
                                             @enderror
                                         </div>
                                     </div>

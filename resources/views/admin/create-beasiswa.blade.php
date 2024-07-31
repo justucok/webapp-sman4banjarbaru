@@ -5,7 +5,7 @@
         @if ($editing ?? false)
             <div class="container border border-2 rounded my-2 ">
                 <form action="{{ route('beasiswa.update', $beasiswa->id) }}" method="POST" enctype="multipart/form-data">
-                    @method('put')
+                    @method('PUT')
                     @csrf
                     {{-- Data beasiswa --}}
                     <div class="container mt-3 ">
@@ -78,9 +78,17 @@
                                     <div class="row">
                                         <div class="col-5">
                                             <label for="image" class="form-label">Image</label>
-                                            <input type="file" class="form-control" id="image" name="image">
+                                            @if ($beasiswa->image)
+                                                <div>
+                                                    <img src="{{ asset('storage/' . $beasiswa->image) }}" alt="Current Image">
+                                                    <p>Current File: {{ basename($beasiswa->image) }}</p>
+                                                </div>
+                                            @else
+                                                <p>No image uploaded</p>
+                                            @endif
+                                            <input name="image" class="form-control" type="file">
                                             @error('image')
-                                                <span class="d-block text-danger mt-1"> {{ $message }} </span>
+                                                <span class="d-block text-danger mt-1">{{ $message }}</span>
                                             @enderror
                                         </div>
                                     </div>
