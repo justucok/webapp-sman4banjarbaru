@@ -9,29 +9,26 @@
             </div>
             {{-- End Flash Message --}}
             <!-- Card Start -->
-            <div class="container mx-auto align-item-center justify-center">
-                <div class="row py-2">
-                    <div class="col-12 col-md-6 col-lg-4 mt-3 p-4">
-                        <div class="card">
-                            <div class="card-body d-flex justify-content-between">
-                                <div>
-                                    <h5 class="card-title">Jobfair Tersedia</h5>
-                                    <p class="card-text">{{ $jobfairs->count() }}</p>
-                                </div>
-                                <div>
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                        class="bi bi-check2-circle text-success" viewBox="0 0 16 16">
-                                        <path
-                                            d="M13.354 4.646a.5.5 0 0 0-.708 0L7 10.293 3.354 6.646a.5.5 0 1 0-.708.708l4 4a.5.5 0 0 0 .708 0l6-6a.5.5 0 0 0 0-.708z" />
-                                        <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zM1 8a7 7 0 1 1 14 0A7 7 0 0 1 1 8z" />
-                                    </svg>
-                                </div>
-                            </div>
+            <div class="col-12 col-md-6 col-lg-4 mt-3 p-4 ">
+                <div class="card">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="card-title">Jumlah Jobfair</h5>
+                            <p class="card-text">{{ $jobfairs->count() }}</p>
+                        </div>
+                        <div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-check2-circle text-success" viewBox="0 0 16 16">
+                                <path
+                                    d="M13.354 4.646a.5.5 0 0 0-.708 0L7 10.293 3.354 6.646a.5.5 0 1 0-.708.708l4 4a.5.5 0 0 0 .708 0l6-6a.5.5 0 0 0 0-.708z" />
+                                <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zM1 8a7 7 0 1 1 14 0A7 7 0 0 1 1 8z" />
+                            </svg>
                         </div>
                     </div>
                 </div>
             </div>
             <!-- Card End -->
+            {{-- search bar --}}
             <div class="container-fluid px-4">
                 <div class="row">
                     {{-- add button --}}
@@ -40,17 +37,16 @@
                             Event</a>
                     </div> --}}
                     {{-- end add button --}}
-                    {{-- search bar --}}
                     <div class="col-6">
                         <form class="d-flex" action="{{ route('jobfair.index') }}" method="GET" role="search">
-                            <input class="form-control me-2" type="search" placeholder="Search" name="search"
+                            <input class="form-control me-2" type="search" placeholder="Cari jobfair" name="search"
                                 aria-label="Search">
                             <button class="btn btn-outline-secondary" type="submit">Search</button>
                         </form>
                     </div>
-                    {{-- end search bar --}}
                 </div>
             </div>
+            {{-- end search bar --}}
             {{-- download button --}}
             <div class="container-fluid my-2">
                 <div class="row">
@@ -78,9 +74,9 @@
                         <thead>
                             <tr>
                                 <th scope="col">#</th>
-                                <th scope="col">NAMA</th>
+                                <th scope="col">NAMA JOBFAIR</th>
                                 <th scope="col">URL</th>
-                                <th scope="col">JOBFAIR</th>
+                                <th scope="col">KETERANGAN</th>
                                 <th scope="col">AKSI</th>
                             </tr>
                         </thead>

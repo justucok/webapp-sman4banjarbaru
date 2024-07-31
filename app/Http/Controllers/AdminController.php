@@ -254,7 +254,7 @@ class AdminController extends Controller
         $jobfairs = Jobfair::orderBy('created_at', 'asc');
 
         if (request()->has('search')) {
-            $jobfairs = $jobfairs->where('jobfair_name', 'like', '%' . request()->get('search', '') . '%');
+            $jobfairs = $jobfairs->where('nama_jobfair', 'like', '%' . request()->get('search', '') . '%');
         }
 
         // dump($jobfair);
@@ -361,7 +361,7 @@ class AdminController extends Controller
         $jobfair = Jobfair::latest()->get();
 
         return view('print-out.jobfair', [
-            'jobfair' => $jobfair,
+            'jobfairs' => $jobfair,
         ]);
     }
 
@@ -377,7 +377,7 @@ class AdminController extends Controller
         $beasiswas = Beasiswa::orderBy('created_at', 'asc');
 
         if (request()->has('search')) {
-            $beasiswas = $beasiswas->where('beasiswa_name', 'like', '%' . request()->get('search', '') . '%');
+            $beasiswas = $beasiswas->where('nama_beasiswa', 'like', '%' . request()->get('search', '') . '%');
         }
 
         // dump($beasiswas);

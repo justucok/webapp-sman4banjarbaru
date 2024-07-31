@@ -30,21 +30,21 @@
         <!-- Card End -->
         <div class="container-fluid px-4">
             <div class="row">
+                {{-- add button --}}
                 {{-- <div class="col-2">
-                    <a class="btn btn-primary btn-sm m-1" href="{{ route('alumnis.create') }}" role="button">+ Tambah
-                        Alumni</a>
+                    <a class="btn btn-primary btn-sm m-1" href="{{ route('events.create') }}" role="button">+ Tambah
+                        Event</a>
                 </div> --}}
+                {{-- end add button --}}
+                {{-- search bar --}}
                 <div class="col-6">
-                    {{-- search bar --}}
-                    <div class="container">
-                        <form class="d-flex" action="{{ route('information.index') }}" method="GET" role="search">
-                            <input class="form-control me-2" type="search" placeholder="Search" name="search"
-                                aria-label="Search">
-                            <button class="btn btn-outline-secondary" type="submit">Search</button>
-                        </form>
-                    </div>
-                    {{-- end search bar --}}
+                    <form class="d-flex" action="{{ route('information.index') }}" method="GET" role="search">
+                        <input class="form-control me-2" type="search" placeholder="Cari nama" name="search"
+                            aria-label="Search">
+                        <button class="btn btn-outline-secondary" type="submit">Search</button>
+                    </form>
                 </div>
+                {{-- end search bar --}}
             </div>
         </div>
         {{-- download button --}}
@@ -69,7 +69,7 @@
                         @include('shared.filter-bar')
                     </div> --}}
                     {{-- filter button --}}
-                    <div class="container my-2 mt-3">
+                    {{-- <div class="container my-2 mt-3">
                         <form class="col-6 d-flex" action="{{ route('information.index') }}" method="GET">
                             <div class="btn-group" role="group" aria-label="Basic radio toggle button group p-2">
                                 <input type="radio" class="btn-check" name="filter" id="btnradio1" value="minggu_ini" autocomplete="off">
@@ -83,7 +83,7 @@
                             </div>
                             <button type="submit" class="btn btn-primary mx-2">Cari..</button>
                         </form>
-                    </div>
+                    </div> --}}
                     {{-- end filter button --}}
                     {{-- start table --}}
                     <table class="table">
