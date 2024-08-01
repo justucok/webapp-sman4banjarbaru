@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
+use Database\Factories\UserFactory;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -19,6 +20,12 @@ use Illuminate\Support\Facades\Route;
 // Route::get('/editing', function () {
 //     return view('admin.editing');
 // });
+
+// TESTING PURPOSES COMMAND THIS LINE AFTER TESTING
+
+Route::get('/testing', [UserController::class, 'testing']);
+Route::post('/submit-radio', [UserController::class, 'submitRadio'])->name('submit.radio');
+
 
 /* Auth Routes */
 
@@ -88,12 +95,7 @@ Route::post('/beasiswa/store', [AdminController::class, 'storeBeasiswa'])->name(
 // Route::get('/beasiswa/{id}/edit', [AdminController::class, 'editBeasiswa'])->name('beasiswa.edit');
 // Route::put('/beasiswa/{id}', [AdminController::class, 'updateBeasiswa'])->name('beasiswa.update');
 
-
-// web.php
 Route::put('/beasiswa/{id}', [AdminController::class, 'updateBeasiswa'])->name('beasiswa.update');
-
-
-
 
 // end Beasiswa routes
 
@@ -123,7 +125,20 @@ Route::get('/master-information/show', [AdminController::class , 'showInformatio
 // User Routes
 
 Route::get('/dashboard', [UserController::class , 'index'] )-> name('dashboard')-> middleware('auth');
+
+// Profile Routes
+
 Route::get('/profile', [UserController::class , 'profile'] )-> name('profile')-> middleware('auth');
-Route::post('/profile', [UserController::class , 'store'] )-> name('store')-> middleware('auth');
+// Route::post('/profile', [UserController::class , 'store'] )-> name('store')-> middleware('auth');
+
+// End Profile Routes
+
+// Survey Routes
+
+Route::get('/survey', [UserController::class, 'survey'])-> name('survey');
+Route::post('/survey', [UserController::class, 'store'])-> name('store');
+
+
+// End Survey Routes
 
 // End User Routes
