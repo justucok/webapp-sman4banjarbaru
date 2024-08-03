@@ -8,6 +8,7 @@ use App\Models\Event;
 use App\Models\Jobfair;
 use App\Models\Survey;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class UserController extends Controller
 {
@@ -32,57 +33,74 @@ class UserController extends Controller
         ]);
     }
 
-    // public function profile()
-    // {
-    //     return view('users.profile');
-    // }
-
-    public function store()
+    public function profile()
     {
-
-        $validated = request()->validate([
-            'nama' => 'required|min:3|max:40',
-            'angkatan' => 'required|max:120',
-            'kelas' => 'required|max:120',
-            'phone' => 'required|numeric',
-            'pengalaman_keseluruhan'=>'required|exists:values,id',
-            'kegiatan_ekstrakulikuler'=>'required|exists:values,id',
-            'prestasi_akademik'=>'required|exists:values,id',
-            'kesejahteraan_siswa'=>'required|exists:values,id',
-            'keterlibatan_orangtua'=>'required|exists:values,id',
-            'komunikasi'=>'required|exists:values,id',
-            'dukungan_administrasi'=>'required|exists:values,id',
-            'lingkungan_sekolah'=>'required|exists:values,id',
-            'fasilitas_sekolah'=>'required|exists:values,id',
-            'kualitas_pengajaran'=>'required|exists:values,id',
-        ]);
-
-        // dump(request()->get(Alumni::all()));
-
-        $survey = Survey::create([
-            'nama' => $validated['nama'],
-            'angkatan' => $validated['angkatan'],
-            'kelas' => $validated['kelas'],
-            'phone' => $validated['phone'],
-            'id_pengalaman_keseluruhan' => $validated['pengalaman_keseluruhan'],
-            'id_kegiatan_ekstrakulikuler' => $validated['kegiatan_ekstrakulikuler'],
-            'id_prestasi_akademik' => $validated['prestasi_akademik'],
-            'id_kesejahteraan_siswa' => $validated['kesejahteraan_siswa'],
-            'id_keterlibatan_orangtua' => $validated['keterlibatan_orangtua'],
-            'id_komunikasi' => $validated['komunikasi'],
-            'id_dukungan_administrasi' => $validated['dukungan_administrasi'],
-            'id_lingkungan_sekolah' => $validated['lingkungan_sekolah'],
-            'id_fasilitas_sekolah' => $validated['fasilitas_sekolah'],
-            'id_kualitas_pengajaran' => $validated['kualitas_pengajaran'],
-        ]);
-        // $survey->save();
-        dd($validated);
-
-        return redirect()->route('dashboard')->with('success', 'Data survey berhasil ditambahkan!!');
+        return view('users.profile');
     }
 
     public function survey()
     {
         return view('users.survey');
+    }
+
+    public function store()
+    {
+        try {
+            $validated = request()->validate([
+                'nama' => 'required|min:3|max:40',
+                'angkatan' => 'required|numeric',
+                'thn_lulus' => 'required|numeric',
+                'phone' => 'required|numeric',
+            ]);
+
+            Log::info('Validasi berhasil', $validated);
+
+            $survey = Survey::create([
+                'nama' => $validated['nama'],
+                'angkatan' => $validated['angkatan'],
+                'thn_lulus' => $validated['thn_lulus'],
+                'phone' => $validated['phone'],
+                'kualitas_pengajaran' => request()->input('kualitas_pengajaran', 'tidak_diketahui'),
+                'fasilitas_sekolah' => request()->input('fasilitas_sekolah', 'tidak_diketahui'),
+                'lingkungan_sekolah' => request()->input('lingkungan_sekolah', 'tidak_diketahui'),
+                'dukungan_administrasi' => request()->input('dukungan_administrasi', 'tidak_diketahui'),
+                'komunikasi' => request()->input('komunikasi', 'tidak_diketahui'),
+                'keterlibatan_ortu' => request()->input('keterlibatan_orangtua', 'tidak_diketahui'),
+                'kesejahteraan_siswa' => request()->input('kesejahteraan_siswa', 'tidak_diketahui'),
+                'prestasi_akademik' => request()->input('prestasi_akademik', 'tidak_diketahui'),
+                'kegiatan_ekskul' => request()->input('kegiatan_ekstrakulikuler', 'tidak_diketahui'),
+                'pengalaman_keseluruhan' => request()->input('pengalaman_keseluruhan', 'tidak_diketahui'),
+            ]);
+
+            // Log::info('Data survey berhasil ditangkap', $survey);
+
+            // dd($survey);
+            $survey->save();
+            Log::info('Data berhasil dikirim');
+
+            return redirect()->route('dashboard')->with('success', 'Data survey berhasil ditambahkan!!');
+        } catch (\Exception $e) {
+            Log::error('Terjadi kesalahan pada saat menyimpan data survey: ' . $e->getMessage());
+        }
+    }
+
+
+
+    public function testing()
+    {
+        return view('testing');
+    }
+
+    public function submitRadio(Request $request)
+    {
+        // Menangkap nilai dari radio button
+        $selectedOption = $request->input('option');
+
+        // Lakukan sesuatu dengan nilai yang diterima
+        // Misalnya, simpan ke database atau tampilkan kembali ke view
+
+        dd($selectedOption);
+
+        return view('testing', ['option' => $selectedOption]);
     }
 }

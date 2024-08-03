@@ -29,7 +29,7 @@
                     <a class="nav-link" href="{{ route('events.index') }}">Rekapitulasi Informasi Event</a>
                     <a class="nav-link" href="{{ route('jobfair.index')}}">Rekapitulasi Informasi Jobfair</a>
                     <a class="nav-link" href="{{ route('beasiswa.index') }}">Rekapitulasi Informasi Beasiswa</a>
-                    <a class="nav-link" href="">Laporan Survey Kepuasan</a>
+                    <a class="nav-link" href="{{ route('survey.index')}}">Laporan Survey Kepuasan</a>
                     <a class="nav-link" href="{{ route('information.index') }}">Data Tambahan</a>
                 </nav>
             </div>

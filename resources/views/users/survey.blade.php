@@ -25,22 +25,22 @@
                         <div class="mb-3 ">
                             <label for="nama" class="form-label">Nama</label>
                             <input type="text" class="form-control" id="nama" name="nama"
-                                placeholder="Masukan Nama Lengkap Anda" value="">
+                                placeholder="Masukan nama lengkap Anda" value="">
                             @error('nama')
                                 <span class="d-block text-danger mt-1"> {{ $message }} </span>
                             @enderror
                             <label for="angkatan" class="form-label">Angkatan</label>
                             <input type="text" inputmode="numeric" class="form-control" id="angkatan" name="angkatan"
-                                placeholder="2020" value="">
+                                placeholder="contoh '2020'" value="">
                             @error('angkatan')
                                 <span class="d-block text-danger mt-1"> {{ $message }} </span>
                             @enderror
-                            <label for="kelas" class="form-label">Kelas</label>
-                            <input type="text" class="form-control" id="kelas" name="kelas" placeholder="12 MIPA 1"
+                            <label for="thn_lulus" class="form-label">Tahun Kelulusan</label>
+                            <input type="text" inputmode="numeric" class="form-control" id="thn_lulus" name="thn_lulus" placeholder="contoh '2023'"
                                 value="">
                             <label for="phone" class="form-label">Nomor WhatApps</label>
                             <input type="phone" class="form-control" id="phone" name="phone"
-                                placeholder="081234567890" value="">
+                                placeholder="Masukan nomor Anda" value="">
                             @error('phone')
                                 <span class="d-block text-danger mt-1"> {{ $message }} </span>
                             @enderror

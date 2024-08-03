@@ -7,6 +7,7 @@ use App\Models\Alumni as ModelsAlumni;
 use App\Models\Beasiswa;
 use App\Models\Event;
 use App\Models\Jobfair;
+use App\Models\Survey;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage; // Include this line
@@ -637,4 +638,33 @@ class AdminController extends Controller
     }
 
     // End Data Tambahan Function
+
+    // Survey Function
+
+    public function indexSurvey()
+    {
+        if (!auth()->user()->is_admin) {
+            abort(403);
+        }
+
+        $surveys = Survey::orderBy('created_at', 'asc');
+
+        if (request()->has('search')) {
+            $surveys = $surveys->where('nama', 'like', '%' . request()->get('search', '') . '%');
+        }
+
+        // dump($survey);
+
+        return view('admin.master-survey', [
+            'surveys' => $surveys->get(),
+        ]);
+    }
+
+
+    public function showSurvey(Survey $survey)
+    {
+
+        return view('shared.modal', compact('survey'));
+    }
+    // End Survey Function
 }
