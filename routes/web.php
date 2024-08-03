@@ -66,38 +66,37 @@ Route::post('/event-create', [AdminController::class , 'storeEvent'] )-> name('e
 // End Event Routes
 
 // Jobfair routes
-Route::get('/master-jobfair', [AdminController::class, 'indexjobfair'])-> name('jobfair.index');
-Route::get('/master-jobfair/show', [AdminController::class, 'showjobfair'])-> name('jobfair.show');
-Route::get('/master-jobfair/{jobfair}/edit', [AdminController::class, 'editjobfair'])-> name('jobfair.edit');
-Route::put('/master-jobfair/{jobfair}', [AdminController::class, 'updatejobfair'])-> name('jobfair.update');
-Route::delete('/master-jobfair/{jobfair}', [AdminController::class, 'destroyjobfair'])-> name('jobfair.destroy');
+Route::get('/master-jobfair', [AdminController::class, 'indexjobfair'])-> name('jobfair.index')->middleware('auth');
+Route::get('/master-jobfair/show', [AdminController::class, 'showjobfair'])-> name('jobfair.show')->middleware('auth');
+Route::get('/master-jobfair/{jobfair}/edit', [AdminController::class, 'editjobfair'])-> name('jobfair.edit')->middleware('auth');
+Route::put('/master-jobfair/{jobfair}', [AdminController::class, 'updatejobfair'])-> name('jobfair.update')->middleware('auth');
+Route::delete('/master-jobfair/{jobfair}', [AdminController::class, 'destroyjobfair'])-> name('jobfair.destroy')->middleware('auth');
 
-Route::get('/jobfair-create', [AdminController::class, 'createjobfair'])-> name('jobfair.create');
-Route::post('/jobfair-create', [AdminController::class, 'storejobfair'])-> name('jobfair.store');
-
-Route::post('/jobfair/store', [AdminController::class, 'storejobfair'])->name('jobfair.store');
+Route::get('/jobfair-create', [AdminController::class, 'createjobfair'])-> name('jobfair.create')->middleware('auth');
+Route::post('/jobfair-create', [AdminController::class, 'storejobfair'])-> name('jobfair.store')->middleware('auth');
 
 
 // end Jobfair routes
 
 // Beasiswa routes
-Route::get('/master-beasiswa', [AdminController::class, 'indexbeasiswa'])-> name('beasiswa.index');
-Route::get('/master-beasiswa/show', [AdminController::class, 'showbeasiswa'])-> name('beasiswa.show');
-Route::get('/master-beasiswa/{beasiswa}/edit', [AdminController::class, 'editbeasiswa'])-> name('beasiswa.edit');
-Route::put('/master-beasiswa/{beasiswa}', [AdminController::class, 'updatebeasiswa'])-> name('beasiswa.update');
-Route::delete('/master-beasiswa/{beasiswa}', [AdminController::class, 'destroybeasiswa'])-> name('beasiswa.destroy');
+Route::get('/master-beasiswa', [AdminController::class, 'indexbeasiswa'])-> name('beasiswa.index')->middleware('auth');
+Route::get('/master-beasiswa/show', [AdminController::class, 'showbeasiswa'])-> name('beasiswa.show')->middleware('auth');
+Route::get('/master-beasiswa/{beasiswa}/edit', [AdminController::class, 'editbeasiswa'])-> name('beasiswa.edit')->middleware('auth');
+Route::put('/master-beasiswa/{beasiswa}', [AdminController::class, 'updatebeasiswa'])-> name('beasiswa.update')->middleware('auth');
+Route::delete('/master-beasiswa/{beasiswa}', [AdminController::class, 'destroybeasiswa'])-> name('beasiswa.destroy')->middleware('auth');
 
-Route::get('/beasiswa-create', [AdminController::class, 'createbeasiswa'])-> name('beasiswa.create');
-Route::post('/beasiswa-create', [AdminController::class, 'storebeasiswa'])-> name('beasiswa.store');
-
-Route::post('/beasiswa/store', [AdminController::class, 'storeBeasiswa'])->name('beasiswa.store');
-
-// Route::get('/beasiswa/{id}/edit', [AdminController::class, 'editBeasiswa'])->name('beasiswa.edit');
-// Route::put('/beasiswa/{id}', [AdminController::class, 'updateBeasiswa'])->name('beasiswa.update');
-
-Route::put('/beasiswa/{id}', [AdminController::class, 'updateBeasiswa'])->name('beasiswa.update');
+Route::get('/beasiswa-create', [AdminController::class, 'createbeasiswa'])-> name('beasiswa.create')->middleware('auth');
+Route::post('/beasiswa-create', [AdminController::class, 'storebeasiswa'])-> name('beasiswa.store')->middleware('auth');
+Route::put('/beasiswa/{id}', [AdminController::class, 'updateBeasiswa'])->name('beasiswa.update')->middleware('auth');
 
 // end Beasiswa routes
+
+// Survey Route Start
+Route::get('/master-survey', [AdminController::class, 'indexSurvey'])-> name('survey.index');
+Route::get('/master-survey/{survey}/edit', [AdminController::class, 'editSurvey'])-> name('survey.edit');
+Route::get('/master-survey/show', [AdminController::class, 'showSurvey'])->name('survey.show');
+
+// End Survey Route
 
 // University Routes
 
@@ -136,9 +135,14 @@ Route::get('/profile', [UserController::class , 'profile'] )-> name('profile')->
 // Survey Routes
 
 Route::get('/survey', [UserController::class, 'survey'])-> name('survey');
-Route::post('/survey', [UserController::class, 'store'])-> name('store');
-
+Route::post('/survey', [UserController::class, 'store'])-> name('survey.store');
 
 // End Survey Routes
+
+// Loker Routes
+
+Route::get('/master-loker', [AdminController::class, 'indexloker'])-> name('loker.index');
+
+// End Loker Routes
 
 // End User Routes

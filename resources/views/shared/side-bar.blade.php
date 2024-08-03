@@ -14,6 +14,7 @@
                     <a class="nav-link" href="{{ route('events.create') }}">Tambah Event</a>
                     <a class="nav-link" href="{{ route('jobfair.create') }}">Tambah Job Fair</a>
                     <a class="nav-link" href="{{ route('beasiswa.create') }}">Tambah Beasiswa</a>
+                    <a class="nav-link" href="">Tambah Lowongan Pekerjaan</a>
                 </nav>
             </div>
             <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#pagesCollapseAuth" aria-expanded="false" aria-controls="pagesCollapseAuth">
@@ -29,7 +30,8 @@
                     <a class="nav-link" href="{{ route('events.index') }}">Rekapitulasi Informasi Event</a>
                     <a class="nav-link" href="{{ route('jobfair.index')}}">Rekapitulasi Informasi Jobfair</a>
                     <a class="nav-link" href="{{ route('beasiswa.index') }}">Rekapitulasi Informasi Beasiswa</a>
-                    <a class="nav-link" href="">Laporan Survey Kepuasan</a>
+                    <a class="nav-link" href="">Rekapitulasi Lowongan Pekerjaan</a>
+                    <a class="nav-link" href="{{ route('survey.index')}}">Laporan Survey Kepuasan</a>
                     <a class="nav-link" href="{{ route('information.index') }}">Data Tambahan</a>
                 </nav>
             </div>

@@ -13,7 +13,7 @@
     {{-- Form --}}
 
     <div class="container border border-2 rounded my-2 ">
-        <form action=" {{ route('store') }} " method="POST">
+        <form action=" {{ route('survey.store') }} " method="POST">
             @csrf
             {{-- Data diri --}}
             <div class="container mt-3 ">
