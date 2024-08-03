@@ -64,44 +64,45 @@
                                 </div>
                             </div>
                         </div>
-                        {{-- Tanggal Beasiswa End --}}
-                        {{-- Image Beasiswa Start --}}
+                    </div>
+                    {{-- Tanggal Beasiswa End --}}
+                    {{-- Image Beasiswa Start --}}
 
-                        {{-- Image Beasiswa End --}}
-                        {{-- Lampiran Beasiswa Start --}}
-                        <div class="container mt-3">
-                            <div class="row align-items-start">
-                                <div class=" text-primary fw-bold col">
-                                    Lampiran File
-                                </div>
-                                <div class="col">
-                                    <div class="row">
-                                        <div class="col-5">
-                                            <label for="image" class="form-label">Image</label>
-                                            @if ($beasiswa->image)
-                                                <div>
-                                                    <img src="{{ asset('storage/' . $beasiswa->image) }}" alt="Current Image">
-                                                    <p>Current File: {{ basename($beasiswa->image) }}</p>
-                                                </div>
-                                            @else
-                                                <p>No image uploaded</p>
-                                            @endif
-                                            <input name="image" class="form-control" type="file">
-                                            @error('image')
-                                                <span class="d-block text-danger mt-1">{{ $message }}</span>
-                                            @enderror
-                                        </div>
+                    {{-- Image Beasiswa End --}}
+                    {{-- Lampiran Beasiswa Start --}}
+                    <div class="container mt-3">
+                        <div class="row align-items-start">
+                            <div class=" text-primary fw-bold col">
+                                Lampiran File
+                            </div>
+                            <div class="col">
+                                <div class="row">
+                                    <div class="col-5">
+                                        <label for="image" class="form-label">Image</label>
+                                        @if ($beasiswa->image)
+                                            <div>
+                                                <img src="{{ asset('storage/' . $beasiswa->image) }}" alt="Current Image">
+                                                <p>Current File: {{ basename($beasiswa->image) }}</p>
+                                            </div>
+                                        @else
+                                            <p>No image uploaded</p>
+                                        @endif
+                                        <input name="image" class="form-control" type="file">
+                                        @error('image')
+                                            <span class="d-block text-danger mt-1">{{ $message }}</span>
+                                        @enderror
                                     </div>
                                 </div>
                             </div>
-                            {{-- Lampiran Beasiswa End --}}
-                            <!-- Start Button -->
-                            <div class="d-grid gap-3 d-md-flex justify-content-md-end my-2">
-                                <a class="nav-link my-2" href="{{ route('beasiswa.index') }}">Batal</a>
-                                <button class="btn btn-primary me-md-2" type="submit">Simpan</button>
-                            </div>
-                            <p class="text-center text-danger">"Semua Kolom Wajib Diisi!!!."</p>
-                            <!-- End Button -->
+                        </div>
+                        {{-- Lampiran Beasiswa End --}}
+                        <!-- Start Button -->
+                        <div class="d-grid gap-3 d-md-flex justify-content-md-end my-2">
+                            <a class="nav-link my-2" href="{{ route('beasiswa.index') }}">Batal</a>
+                            <button class="btn btn-primary me-md-2" type="submit">Simpan</button>
+                        </div>
+                        <p class="text-center text-danger">"Semua Kolom Wajib Diisi!!!."</p>
+                        <!-- End Button -->
                 </form>
             </div>
         @else
@@ -109,7 +110,7 @@
                 <form action=" {{ route('beasiswa.store') }} " method="POST" enctype="multipart/form-data">
                     @csrf
                     {{-- Data beasiswa --}}
-                    <div class="container mt-3 ">
+                    <div class="container mt-3">
                         <div class="row align-items-start">
                             <div class=" text-primary fw-bold col">
                                 Data Beasiswa
@@ -124,7 +125,7 @@
                                     @enderror
                                     <label for="url_beasiswa" class="form-label">URL Beasiswa</label>
                                     <input type="text" class="form-control" id="url_beasiswa" name="url_beasiswa"
-                                        placeholder="Masukan Lokasi URL Beasiswa">
+                                        placeholder="Masukan Lokasi URL Beasiswa (contoh:http://beasiswa.com)">
                                     @error('url_beasiswa')
                                         <span class="d-block text-danger mt-1"> {{ $message }} </span>
                                     @enderror
@@ -140,7 +141,7 @@
                     </div>
                     {{-- End Data Beasiswa --}}
                     {{-- Tanggal Beasiswa --}}
-                    <div class="container mt-3">
+                    <div class="container mt-3 ">
                         <div class="row align-items-start">
                             <div class=" text-primary fw-bold col">
                                 Tanggal Mulai & Selesai
@@ -166,33 +167,34 @@
                                 </div>
                             </div>
                         </div>
-                        {{-- Tanggal Beasiswa End --}}
-                        {{-- Lampiran Beasiswa Start --}}
-                        <div class="container mt-3">
-                            <div class="row align-items-start">
-                                <div class=" text-primary fw-bold col">
-                                    Lampiran File
-                                </div>
-                                <div class="col">
-                                    <div class="row">
-                                        <div class="col-5">
-                                            <label for="image" class="form-label">Image</label>
-                                            <input type="file" class="form-control" id="image" name="image">
-                                            @error('image')
-                                                <span class="d-block text-danger mt-1"> {{ $message }} </span>
-                                            @enderror
-                                        </div>
+                    </div>
+                    {{-- Tanggal Beasiswa End --}}
+                    {{-- Lampiran Beasiswa Start --}}
+                    <div class="container mt-3 ">
+                        <div class="row align-items-start">
+                            <div class=" text-primary fw-bold col">
+                                Lampiran File
+                            </div>
+                            <div class="col">
+                                <div class="row">
+                                    <div class="col-5">
+                                        <label for="image" class="form-label">Image</label>
+                                        <input type="file" class="form-control" id="image" name="image">
+                                        @error('image')
+                                            <span class="d-block text-danger mt-1"> {{ $message }} </span>
+                                        @enderror
                                     </div>
                                 </div>
                             </div>
-                            {{-- Lampiran Beasiswa End --}}
-                            <!-- Start Button -->
-                            <div class="d-grid gap-3 d-md-flex justify-content-md-end my-2">
-                                <a class="nav-link my-2" href="{{ route('beasiswa.index') }}">Batal</a>
-                                <button class="btn btn-primary me-md-2" type="submit">Simpan</button>
-                            </div>
-                            <p class="text-center text-danger">"Semua Kolom Wajib Diisi!!!."</p>
-                            <!-- End Button -->
+                        </div>
+                        {{-- Lampiran Beasiswa End --}}
+                        <!-- Start Button -->
+                        <div class="d-grid gap-3 d-md-flex justify-content-md-end my-2">
+                            <a class="nav-link my-2" href="{{ route('beasiswa.index') }}">Batal</a>
+                            <button class="btn btn-primary me-md-2" type="submit">Simpan</button>
+                        </div>
+                        <p class="text-center text-danger">"Semua Kolom Wajib Diisi!!!."</p>
+                        <!-- End Button -->
                 </form>
             </div>
         @endif

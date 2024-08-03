@@ -67,39 +67,42 @@
                         {{-- Tanggal Jobfair End --}}
                         {{-- Image Jobfair Start --}}
                         {{-- Image Jobfair End --}}
-                        {{-- Lampiran Jobfair Start --}}
-                        <div class="container mt-3">
-                            <div class="row align-items-start">
-                                <div class=" text-primary fw-bold col">
-                                    Lampiran File
-                                </div>
-                                <div class="col">
-                                    <div class="row">
-                                        <div class="col-5">
-                                            <label for="image" class="form-label">Image</label>
-                                            @if ($jobfair->image)
-                                                <div>
-                                                    <p>Current File: {{ basename($jobfair->image) }}</p>
-                                                </div>
-                                            @else
-                                                <p>No image uploaded</p>
-                                            @endif
-                                            <input name="image" class="form-control" type="file">
-                                            @error('image')
-                                                <span class="d-block text-danger mt-1">{{ $message }}</span>
-                                            @enderror
-                                        </div>
+
+                    </div>
+                    {{-- Lampiran Jobfair Start --}}
+                    <div class="container mt-3">
+                        <div class="row align-items-start">
+                            <div class="text-primary fw-bold col">
+                                Lampiran File
+                            </div>
+                            <div class="col">
+                                <div class="row">
+                                    <div class="col-5">
+                                        <label for="image" class="form-label">Image</label>
+                                        @if ($jobfair->image)
+                                            <div>
+                                                <p>Current File: {{ basename($jobfair->image) }}</p>
+                                            </div>
+                                        @else
+                                            <p>No image uploaded</p>
+                                        @endif
+                                        <input name="image" class="form-control" type="file">
+                                        @error('image')
+                                            <span class="d-block text-danger mt-1">{{ $message }}</span>
+                                        @enderror
                                     </div>
                                 </div>
                             </div>
-                            {{-- Lampiran Jobfair End --}}
-                            <!-- Start Button -->
-                            <div class="d-grid gap-3 d-md-flex justify-content-md-end my-2">
-                                <a class="nav-link my-2" href="{{ route('jobfair.index') }}">Batal</a>
-                                <button class="btn btn-primary me-md-2" type="submit">Simpan</button>
-                            </div>
-                            <p class="text-center text-danger">"Semua Kolom Wajib Diisi!!!."</p>
-                            <!-- End Button -->
+                        </div>
+                    </div>
+                    {{-- Lampiran Jobfair End --}}
+                    <!-- Start Button -->
+                    <div class="d-grid gap-3 d-md-flex justify-content-md-end my-2">
+                        <a class="nav-link my-2" href="{{ route('jobfair.index') }}">Batal</a>
+                        <button class="btn btn-primary me-md-2" type="submit">Simpan</button>
+                    </div>
+                    <p class="text-center text-danger">"Semua Kolom Wajib Diisi!!!."</p>
+                    <!-- End Button -->
                 </form>
             </div>
         @else
@@ -122,7 +125,7 @@
                                     @enderror
                                     <label for="url_jobfair" class="form-label">URL Jobfair</label>
                                     <input type="text" class="form-control" id="url_jobfair" name="url_jobfair"
-                                        placeholder="Masukan Lokasi URL Jobfair">
+                                        placeholder="Masukan Lokasi URL Jobfair (contoh: http://jobfair.com)">
                                     @error('url_jobfair')
                                         <span class="d-block text-danger mt-1"> {{ $message }} </span>
                                     @enderror
@@ -165,34 +168,35 @@
                                 </div>
                             </div>
                         </div>
-                        {{-- Tanggal Jobfair End --}}
-                        {{-- Lampiran Jobfair Start --}}
-                        <div class="container mt-3">
-                            <div class="row align-items-start">
-                                <div class=" text-primary fw-bold col">
-                                    Lampiran File
-                                </div>
-                                <div class="col">
-                                    <div class="row">
-                                        <div class="col-5">
-                                            <label for="image" class="form-label">Image</label>
-                                            <input type="file" class="form-control" id="image" name="image">
-                                            @error('image')
-                                                <span class="d-block text-danger mt-1"> {{ $message }} </span>
-                                            @enderror
-                                        </div>
+                    </div>
+                    {{-- Tanggal Jobfair End --}}
+                    {{-- Lampiran Jobfair Start --}}
+                    <div class="container mt-3">
+                        <div class="row align-items-start">
+                            <div class=" text-primary fw-bold col">
+                                Lampiran File
+                            </div>
+                            <div class="col">
+                                <div class="row">
+                                    <div class="col-5">
+                                        <label for="image" class="form-label">Image</label>
+                                        <input type="file" class="form-control" id="image" name="image">
+                                        @error('image')
+                                            <span class="d-block text-danger mt-1"> {{ $message }} </span>
+                                        @enderror
                                     </div>
                                 </div>
                             </div>
-                            {{-- Lampiran Jobfair End --}}
-                            <!-- Start Button -->
-                            <div class="d-grid gap-3 d-md-flex justify-content-md-end my-2">
-                                <a class="nav-link my-2" href="{{ route('jobfair.index') }}">Batal</a>
-                                <button class="btn btn-primary me-md-2" type="submit">Simpan</button>
-                            </div>
-                            <p class="text-center text-danger">"Semua Kolom Wajib Diisi!!!."</p>
-                            <!-- End Button -->
                         </div>
+                        {{-- Lampiran Jobfair End --}}
+                        <!-- Start Button -->
+                        <div class="d-grid gap-3 d-md-flex justify-content-md-end my-2">
+                            <a class="nav-link my-2" href="{{ route('jobfair.index') }}">Batal</a>
+                            <button class="btn btn-primary me-md-2" type="submit">Simpan</button>
+                        </div>
+                        <p class="text-center text-danger">"Semua Kolom Wajib Diisi!!!."</p>
+                        <!-- End Button -->
+                    </div>
                 </form>
             </div>
         @endif

@@ -45,6 +45,9 @@
 </head>
 
 <header>
+    {{-- banner print --}}
+    @include('shared.print-banner')
+    {{-- end banner print --}}
     {{-- print header start --}}
     <div class="container-fluid text-center">
         <div class="row m-2">

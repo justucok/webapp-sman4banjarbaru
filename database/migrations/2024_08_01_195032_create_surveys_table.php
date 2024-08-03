@@ -15,9 +15,18 @@ return new class extends Migration
             $table->id();
             $table->string('nama');
             $table->integer('angkatan');
-            $table->string('kelas');
+            $table->integer('thn_lulus');
             $table->string('phone');
-            $table->enum('value',['sangat_buruk','buruk','cukup','baik','sangat_baik']);
+            $table->string('kualitas_pengajaran');
+            $table->string('fasilitas_sekolah');
+            $table->string('lingkungan_sekolah');
+            $table->string('dukungan_administrasi');
+            $table->string('komunikasi');
+            $table->string('keterlibatan_ortu');
+            $table->string('kesejahteraan_siswa');
+            $table->string('prestasi_akademik');
+            $table->string('kegiatan_ekskul');
+            $table->string('pengalaman_keseluruhan');
             $table->timestamps();
         });
     }

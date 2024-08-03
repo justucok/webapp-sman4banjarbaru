@@ -28,23 +28,24 @@
             </div>
         </div>
         <!-- Card End -->
+
         <div class="container-fluid px-4">
             <div class="row">
+                {{-- add button --}}
                 {{-- <div class="col-2">
-                    <a class="btn btn-primary btn-sm m-1" href="{{ route('alumnis.create') }}" role="button">+ Tambah
-                        Alumni</a>
+                    <a class="btn btn-primary btn-sm m-1" href="{{ route('events.create') }}" role="button">+ Tambah
+                        Event</a>
                 </div> --}}
+                {{-- end add button --}}
+                {{-- search bar --}}
                 <div class="col-6">
-                    {{-- search bar --}}
-                    <div class="container">
-                        <form class="d-flex" action="{{ route('university.index') }}" method="GET" role="search">
-                            <input class="form-control me-2" type="search" placeholder="Search" name="search"
-                                aria-label="Search">
-                            <button class="btn btn-outline-secondary" type="submit">Search</button>
-                        </form>
-                    </div>
-                    {{-- end search bar --}}
+                    <form class="d-flex" action="{{ route('university.index') }}" method="GET" role="search">
+                        <input class="form-control me-2" type="search" placeholder="Cari nama" name="search"
+                            aria-label="Search">
+                        <button class="btn btn-outline-secondary" type="submit">Search</button>
+                    </form>
                 </div>
+                {{-- end search bar --}}
             </div>
         </div>
         {{-- Download Button --}}
@@ -68,7 +69,7 @@
                     {{-- filter bar --}}
                     <div class="container my-2">
                         <form class="col-6 d-flex" action="{{ route('university.index') }}" method="GET" role="filter">
-                            <input class="form-control me-2" type="search" name="filter" placeholder="--- Pilih Tahun Angkatan ---" aria-label="Search">
+                            <input class="form-control me-2" type="search" name="filter" placeholder="--- Masukan Tahun Angkatan ---" aria-label="Search">
                             <button class="btn btn-outline-primary" type="submit">Lihat</button>
                         </form>
                     </div>

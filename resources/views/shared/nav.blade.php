@@ -1,9 +1,8 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-light">
     <div class="container-fluid">
-        <a class="navbar-brand fw-bold d-none d-sm-block" href="#">
+        <a class="navbar-brand fw-bold d-none d-sm-block" href="{{ route('dashboard') }}">
             <img src="https://static.schoolmedia.id/assets/socmed/NI/photo/sman4banjarbaru.png" alt=""
-                width="auto" height="30" class="d-inline-block align-text-top me-2">
-            SISTEM INFORMASI ALUMNI
+                width="auto" height="30" class="d-inline-block align-text-top me-2">SISTEM TRACER STUDY <br><span class="fs-6 fw-light mx-2">SMA Negeri 4 Banjarbaru</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
             aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">

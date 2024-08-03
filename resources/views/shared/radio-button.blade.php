@@ -3,23 +3,23 @@
     {{-- radio button kualitas pengajaran --}}
     <div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="kualitas_pengajaran" id="inlineRadio1" value="sangat_buruk">
+            <input class="form-check-input" type="radio" name="kualitas_pengajaran" value="sangat_buruk">
             <label class="form-check-label text-danger" for="inlineRadio1">Sangat Buruk</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="kualitas_pengajaran" id="inlineRadio2" value="buruk">
+            <input class="form-check-input" type="radio" name="kualitas_pengajaran" value="buruk">
             <label class="form-check-label" for="inlineRadio2">Buruk</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="kualitas_pengajaran" id="inlineRadio3" value="cukup">
+            <input class="form-check-input" type="radio" name="kualitas_pengajaran" value="cukup">
             <label class="form-check-label" for="inlineRadio3">Cukup</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="kualitas_pengajaran" id="inlineRadio4" value="baik">
+            <input class="form-check-input" type="radio" name="kualitas_pengajaran" value="baik">
             <label class="form-check-label" for="inlineRadio4">Baik</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="kualitas_pengajaran" id="inlineRadio5" value="sangat_baik">
+            <input class="form-check-input" type="radio" name="kualitas_pengajaran" value="sangat_baik">
             <label class="form-check-label text-success" for="inlineRadio5">Sangat Baik</label>
         </div>
     </div>
@@ -27,23 +27,23 @@
     {{-- radio button fasilitas sekolah --}}
     <div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="fasilitas_sekolah" id="inlineRadio1" value="sangat_buruk">
+            <input class="form-check-input" type="radio" name="fasilitas_sekolah" value="sangat_buruk">
             <label class="form-check-label text-danger" for="inlineRadio1">Sangat Buruk</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="fasilitas_sekolah" id="inlineRadio2" value="buruk">
+            <input class="form-check-input" type="radio" name="fasilitas_sekolah" value="buruk">
             <label class="form-check-label" for="inlineRadio2">Buruk</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="fasilitas_sekolah" id="inlineRadio3" value="cukup">
+            <input class="form-check-input" type="radio" name="fasilitas_sekolah" value="cukup">
             <label class="form-check-label" for="inlineRadio3">Cukup</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="fasilitas_sekolah" id="inlineRadio4" value="baik">
+            <input class="form-check-input" type="radio" name="fasilitas_sekolah" value="baik">
             <label class="form-check-label" for="inlineRadio4">Baik</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="fasilitas_sekolah" id="inlineRadio5" value="sangat_baik">
+            <input class="form-check-input" type="radio" name="fasilitas_sekolah" value="sangat_baik">
             <label class="form-check-label text-success" for="inlineRadio5">Sangat Baik</label>
         </div>
     </div>
@@ -51,23 +51,23 @@
     {{-- radio button lingkungan sekolah --}}
     <div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="lingkungan_sekolah" id="inlineRadio1" value="sangat_buruk">
+            <input class="form-check-input" type="radio" name="lingkungan_sekolah" value="sangat_buruk">
             <label class="form-check-label text-danger" for="inlineRadio1">Sangat Buruk</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="lingkungan_sekolah" id="inlineRadio2" value="buruk">
+            <input class="form-check-input" type="radio" name="lingkungan_sekolah" value="buruk">
             <label class="form-check-label" for="inlineRadio2">Buruk</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="lingkungan_sekolah" id="inlineRadio3" value="cukup">
+            <input class="form-check-input" type="radio" name="lingkungan_sekolah" value="cukup">
             <label class="form-check-label" for="inlineRadio3">Cukup</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="lingkungan_sekolah" id="inlineRadio4" value="baik">
+            <input class="form-check-input" type="radio" name="lingkungan_sekolah" value="baik">
             <label class="form-check-label" for="inlineRadio4">Baik</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="lingkungan_sekolah" id="inlineRadio5" value="sangat_baik">
+            <input class="form-check-input" type="radio" name="lingkungan_sekolah" value="sangat_baik">
             <label class="form-check-label text-success" for="inlineRadio5">Sangat Baik</label>
         </div>
     </div>
@@ -75,23 +75,23 @@
     {{-- radio button dukungan administrasi --}}
     <div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="dukungan_administrasi" id="inlineRadio1" value="sangat_buruk">
+            <input class="form-check-input" type="radio" name="dukungan_administrasi" value="sangat_buruk">
             <label class="form-check-label text-danger" for="inlineRadio1">Sangat Buruk</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="dukungan_administrasi" id="inlineRadio2" value="buruk">
+            <input class="form-check-input" type="radio" name="dukungan_administrasi" value="buruk">
             <label class="form-check-label" for="inlineRadio2">Buruk</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="dukungan_administrasi" id="inlineRadio3" value="cukup">
+            <input class="form-check-input" type="radio" name="dukungan_administrasi" value="cukup">
             <label class="form-check-label" for="inlineRadio3">Cukup</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="dukungan_administrasi" id="inlineRadio4" value="baik">
+            <input class="form-check-input" type="radio" name="dukungan_administrasi" value="baik">
             <label class="form-check-label" for="inlineRadio4">Baik</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="dukungan_administrasi" id="inlineRadio5" value="sangat_baik">
+            <input class="form-check-input" type="radio" name="dukungan_administrasi" value="sangat_baik">
             <label class="form-check-label text-success" for="inlineRadio5">Sangat Baik</label>
         </div>
     </div>
@@ -99,23 +99,23 @@
     {{-- radio button komunikasi --}}
     <div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="komunikasi" id="inlineRadio1" value="sangat_buruk">
+            <input class="form-check-input" type="radio" name="komunikasi" value="sangat_buruk">
             <label class="form-check-label text-danger" for="inlineRadio1">Sangat Buruk</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="komunikasi" id="inlineRadio2" value="buruk">
+            <input class="form-check-input" type="radio" name="komunikasi" value="buruk">
             <label class="form-check-label" for="inlineRadio2">Buruk</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="komunikasi" id="inlineRadio3" value="cukup">
+            <input class="form-check-input" type="radio" name="komunikasi" value="cukup">
             <label class="form-check-label" for="inlineRadio3">Cukup</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="komunikasi" id="inlineRadio4" value="baik">
+            <input class="form-check-input" type="radio" name="komunikasi" value="baik">
             <label class="form-check-label" for="inlineRadio4">Baik</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="komunikasi" id="inlineRadio5" value="sangat_baik">
+            <input class="form-check-input" type="radio" name="komunikasi" value="sangat_baik">
             <label class="form-check-label text-success" for="inlineRadio5">Sangat Baik</label>
         </div>
     </div>
@@ -123,23 +123,23 @@
     {{-- radio button keterlitan orangtua --}}
     <div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="keterlibatan_orangtua" id="inlineRadio1" value="sangat_buruk">
+            <input class="form-check-input" type="radio" name="keterlibatan_orangtua" value="sangat_buruk">
             <label class="form-check-label text-danger" for="inlineRadio1">Sangat Buruk</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="keterlibatan_orangtua" id="inlineRadio2" value="buruk">
+            <input class="form-check-input" type="radio" name="keterlibatan_orangtua" value="buruk">
             <label class="form-check-label" for="inlineRadio2">Buruk</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="keterlibatan_orangtua" id="inlineRadio3" value="cukup">
+            <input class="form-check-input" type="radio" name="keterlibatan_orangtua" value="cukup">
             <label class="form-check-label" for="inlineRadio3">Cukup</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="keterlibatan_orangtua" id="inlineRadio4" value="baik">
+            <input class="form-check-input" type="radio" name="keterlibatan_orangtua" value="baik">
             <label class="form-check-label" for="inlineRadio4">Baik</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="keterlibatan_orangtua" id="inlineRadio5" value="sangat_baik">
+            <input class="form-check-input" type="radio" name="keterlibatan_orangtua" value="sangat_baik">
             <label class="form-check-label text-success" for="inlineRadio5">Sangat Baik</label>
         </div>
     </div>
@@ -147,23 +147,23 @@
     {{-- radio button kesejahteraan siswa --}}
     <div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="kesejahteraan_siswa" id="inlineRadio1" value="sangat_buruk">
+            <input class="form-check-input" type="radio" name="kesejahteraan_siswa" value="sangat_buruk">
             <label class="form-check-label text-danger" for="inlineRadio1">Sangat Buruk</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="kesejahteraan_siswa" id="inlineRadio2" value="buruk">
+            <input class="form-check-input" type="radio" name="kesejahteraan_siswa" value="buruk">
             <label class="form-check-label" for="inlineRadio2">Buruk</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="kesejahteraan_siswa" id="inlineRadio3" value="cukup">
+            <input class="form-check-input" type="radio" name="kesejahteraan_siswa" value="cukup">
             <label class="form-check-label" for="inlineRadio3">Cukup</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="kesejahteraan_siswa" id="inlineRadio4" value="baik">
+            <input class="form-check-input" type="radio" name="kesejahteraan_siswa" value="baik">
             <label class="form-check-label" for="inlineRadio4">Baik</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="kesejahteraan_siswa" id="inlineRadio5" value="sangat_baik">
+            <input class="form-check-input" type="radio" name="kesejahteraan_siswa" value="sangat_baik">
             <label class="form-check-label text-success" for="inlineRadio5">Sangat Baik</label>
         </div>
     </div>
@@ -171,23 +171,23 @@
     {{-- radio button prestasi akademik --}}
     <div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="prestasi_akademik" id="inlineRadio1" value="sangat_buruk">
+            <input class="form-check-input" type="radio" name="prestasi_akademik" value="sangat_buruk">
             <label class="form-check-label text-danger" for="inlineRadio1">Sangat Buruk</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="prestasi_akademik" id="inlineRadio2" value="buruk">
+            <input class="form-check-input" type="radio" name="prestasi_akademik" value="buruk">
             <label class="form-check-label" for="inlineRadio2">Buruk</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="prestasi_akademik" id="inlineRadio3" value="cukup">
+            <input class="form-check-input" type="radio" name="prestasi_akademik" value="cukup">
             <label class="form-check-label" for="inlineRadio3">Cukup</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="prestasi_akademik" id="inlineRadio4" value="baik">
+            <input class="form-check-input" type="radio" name="prestasi_akademik" value="baik">
             <label class="form-check-label" for="inlineRadio4">Baik</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="prestasi_akademik" id="inlineRadio5" value="sangat_baik">
+            <input class="form-check-input" type="radio" name="prestasi_akademik" value="sangat_baik">
             <label class="form-check-label text-success" for="inlineRadio5">Sangat Baik</label>
         </div>
     </div>
@@ -196,23 +196,23 @@
     {{-- radio button kegiatan ekskul --}}
     <div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="kegiatan_ekstrakulikuler" id="inlineRadio1" value="sangat_buruk">
+            <input class="form-check-input" type="radio" name="kegiatan_ekstrakulikuler" value="sangat_buruk">
             <label class="form-check-label text-danger" for="inlineRadio1">Sangat Buruk</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="kegiatan_ekstrakulikuler" id="inlineRadio2" value="buruk">
+            <input class="form-check-input" type="radio" name="kegiatan_ekstrakulikuler" value="buruk">
             <label class="form-check-label" for="inlineRadio2">Buruk</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="kegiatan_ekstrakulikuler" id="inlineRadio3" value="cukup">
+            <input class="form-check-input" type="radio" name="kegiatan_ekstrakulikuler" value="cukup">
             <label class="form-check-label" for="inlineRadio3">Cukup</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="kegiatan_ekstrakulikuler" id="inlineRadio4" value="baik">
+            <input class="form-check-input" type="radio" name="kegiatan_ekstrakulikuler" value="baik">
             <label class="form-check-label" for="inlineRadio4">Baik</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="kegiatan_ekstrakulikuler" id="inlineRadio5" value="sangat_baik">
+            <input class="form-check-input" type="radio" name="kegiatan_ekstrakulikuler" value="sangat_baik">
             <label class="form-check-label text-success" for="inlineRadio5">Sangat Baik</label>
         </div>
     </div>
@@ -220,23 +220,23 @@
     {{-- radio button pengalaman keseluruhan --}}
     <div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="pengalaman_keseluruhan" id="inlineRadio1" value="sangat_buruk">
+            <input class="form-check-input" type="radio" name="pengalaman_keseluruhan" value="sangat_buruk">
             <label class="form-check-label text-danger" for="inlineRadio1">Sangat Buruk</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="pengalaman_keseluruhan" id="inlineRadio2" value="buruk">
+            <input class="form-check-input" type="radio" name="pengalaman_keseluruhan" value="buruk">
             <label class="form-check-label" for="inlineRadio2">Buruk</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="pengalaman_keseluruhan" id="inlineRadio3" value="cukup">
+            <input class="form-check-input" type="radio" name="pengalaman_keseluruhan" value="cukup">
             <label class="form-check-label" for="inlineRadio3">Cukup</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="pengalaman_keseluruhan" id="inlineRadio4" value="baik">
+            <input class="form-check-input" type="radio" name="pengalaman_keseluruhan" value="baik">
             <label class="form-check-label" for="inlineRadio4">Baik</label>
         </div>
         <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="pengalaman_keseluruhan" id="inlineRadio5" value="sangat_baik">
+            <input class="form-check-input" type="radio" name="pengalaman_keseluruhan" value="sangat_baik">
             <label class="form-check-label text-success" for="inlineRadio5">Sangat Baik</label>
         </div>
     </div>

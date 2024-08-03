@@ -11,26 +11,19 @@
     <title>Hello, world!</title>
   </head>
   <body>
-    <div class="container my-3 rounded bg-primary text-light text-center">
-        <div class="row">
-            <div class="card text-center container my-3" style="width: 40rem;">
-                <img src="..." class="card-img-top" alt="...">
-                <div class="card-body">
-                <h5 class="card-title">dani</h5>
-                <p class="card-text">Some quick example text to build on the dani and make up the bulk of the card's content.</p>
-                <a href="#" class="btn btn-primary">Go somewhere</a>
-                </div>
-            </div>
-            <div class="card text-center container my-3" style="width: 40rem;">
-                <img src="..." class="card-img-top" alt="...">
-                <div class="card-body">
-                <h5 class="card-title">dani</h5>
-                <p class="card-text">Some quick example text to build on the dani and make up the bulk of the card's content.</p>
-                <a href="#" class="btn btn-primary">Go somewhere</a>
-                </div>
-            </div>
-        </div>
-    </div>
+    <form action="{{ route('submit.radio') }}" method="POST">
+        @csrf
+        <label>
+            <input type="radio" name="option" value="option1"> Option 1
+        </label>
+        <label>
+            <input type="radio" name="option" value="option2"> Option 2
+        </label>
+        <label>
+            <input type="radio" name="option" value="option3"> Option 3
+        </label>
+        <button type="submit">Submit</button>
+    </form>
     <!-- Optional JavaScript; choose one of the two! -->
 
     <!-- Option 1: Bootstrap Bundle with Popper -->
