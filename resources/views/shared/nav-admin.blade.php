@@ -1,7 +1,7 @@
 <nav class="sb-topnav navbar navbar-expand navbar-light bg-secondary">
     <!-- Navbar Brand-->
-    <a class="navbar-brand fw-bold d-none d-sm-block p-2 text-light" href="#">
-        <img src="https://static.schoolmedia.id/assets/socmed/NI/photo/sman4banjarbaru.png" alt="" width="auto"
+    <a class="navbar-brand fw-bold d-none d-sm-block p-2 text-light" href="{{ route('dashboard') }}">
+        <img src="{{ asset('assets/logo.png') }}" alt="logo" width="auto"
             height="30" class="d-inline-block align-text-top me-2">TRACER STUDY SMAN 4 BANJARBARU
     </a>
     <!-- Navbar Search-->

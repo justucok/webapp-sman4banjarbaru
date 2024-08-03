@@ -6,15 +6,16 @@ use App\Models\Alumni;
 use App\Models\Beasiswa;
 use App\Models\Event;
 use App\Models\Jobfair;
+use App\Models\Loker;
 use App\Models\Survey;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
 class UserController extends Controller
 {
+    // DASHBOARD FUNCTION
     public function index()
     {
-
         // dump(Event::all());
         $events = Event::orderBy('created_at', 'desc');
         $jobfairs = Jobfair::orderBy('created_at', 'desc');
@@ -23,7 +24,7 @@ class UserController extends Controller
         if (request()->has('search')) {
             $events = $events->where('event_name', 'like', '%' . request()->get('search', '') . '%');
             $jobfairs = $jobfairs->where('nama_jobfair', 'like', '%' . request()->get('search', '') . '%');
-            $scholarships = $scholarships->where('nama_jobfair', 'like', '%' . request()->get('search', '') . '%');
+            $scholarships = $scholarships->where('nama_beasiswa', 'like', '%' . request()->get('search', '') . '%');
         }
 
         return view('users.dashboard', [
@@ -33,11 +34,52 @@ class UserController extends Controller
         ]);
     }
 
+    // END DASHBOARD FUNCTION
+
+    // PROFILE FUNCTION
+
     public function profile()
     {
-        return view('users.profile');
+        // Ambil data pengguna yang sedang login
+        $user = auth()->user();
+
+        // Ambil alumni_id dari pengguna yang login
+        $alumniId = $user->alumni_id;
+
+        // Cari data alumni berdasarkan alumni_id
+        $alumni = Alumni::where('id', $alumniId)->first();
+
+        // Kirim data alumni ke view
+        return view('users.profile', ['alumni' => $alumni]);
     }
 
+    public function update(Alumni $alumni) {
+        $validated = request()->validate([
+            'name' => 'required|min:3|max:40',
+            'birth' => 'required|date',
+            'address' => 'required|max:120',
+            'phone' => 'required|numeric',
+            'graduate' => 'required|numeric',
+            'class' => 'required',
+            'university' => 'required|min:3',
+            'major' => 'required|min:3',
+            'job' => 'required|min:3',
+            'office_address' => 'required|max:120',
+            'achievement' => '',
+            'instagram_account' => '',
+            'facebook_account' => '',
+            'other_account' => '',
+        ]);
+
+        $alumni->update($validated);
+
+        return redirect()->route('dashboard')->with('success', 'Data alumni berhasil diubah!!');
+    }
+
+
+    // END PROFILE FUNCTION
+
+    // SURVEY FUNCTION
     public function survey()
     {
         return view('users.survey');
@@ -84,23 +126,30 @@ class UserController extends Controller
         }
     }
 
+    // END SURVEY FUNCTION
 
+    // LOKER FUNCTION
+    public function loker()
+    {
+        $loker = Loker::orderBy('created_at', 'desc');
+        $jobfairs = Jobfair::orderBy('created_at', 'desc');
+
+        if (request()->has('search')) {
+            $loker = $loker->where('judul_loker', 'like', '%' . request()->get('search', '') . '%');
+            $jobfairs = $jobfairs->where('nama_jobfair', 'like', '%' . request()->get('search', '') . '%');
+        }
+        // dd($loker);
+        return view('users.loker', [
+            'loker' => $loker->get(),
+            'jobfairs' => $jobfairs->get(),
+        ]);
+    }
+    // END LOKER FUNCTION
 
     public function testing()
     {
         return view('testing');
     }
 
-    public function submitRadio(Request $request)
-    {
-        // Menangkap nilai dari radio button
-        $selectedOption = $request->input('option');
-
-        // Lakukan sesuatu dengan nilai yang diterima
-        // Misalnya, simpan ke database atau tampilkan kembali ke view
-
-        dd($selectedOption);
-
-        return view('testing', ['option' => $selectedOption]);
-    }
+    //
 }

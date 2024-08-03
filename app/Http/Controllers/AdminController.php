@@ -441,7 +441,7 @@ class AdminController extends Controller
     public function editBeasiswa(Beasiswa $beasiswa)
     {
         $editing = true;
-        // dd($item);
+        dd($beasiswa->id);
 
         return view('admin.create-beasiswa', compact('beasiswa', 'editing'));
     }
@@ -662,11 +662,22 @@ class AdminController extends Controller
     }
 
 
-    public function showSurvey(Survey $survey)
+    public function editSurvey(Survey $survey)
     {
+        // dd($survey->id);
 
-        return view('shared.modal', compact('survey'));
+        return view('admin.show-survey', compact('survey'));
     }
+
+    public function showSurvey()
+    {
+        $surveys = Survey::latest()->get();
+
+        return view('print-out.survey', [
+            'surveys' => $surveys,
+        ]);
+    }
+
     // End Survey Function
 
     // Loker Function

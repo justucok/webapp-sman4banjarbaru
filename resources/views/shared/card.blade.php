@@ -2,10 +2,49 @@
         <div class="row justify-content-center">
             <h3>Event Terdekat</h3>
             @php
-                $nearestEvent = $events
-                    ->where('event_date', '>=', now()->format('Y-m-d'))
-                    ->sortBy('event_date')
-                    ->first();
+                use Carbon\Carbon;
+
+                // Combine the events, jobfairs, and scholarships into a single collection
+                $allEvents = collect()
+                    ->merge(
+                        $events->map(function ($event) {
+                            return (object) [
+                                'event_name' => $event->event_name,
+                                'event_date' => $event->event_date,
+                                'event_time' => $event->event_time ?? 'Unknown Time',
+                                'note' => $event->note,
+                            ];
+                        }),
+                    )
+                    ->merge(
+                        $jobfairs->map(function ($jobfair) {
+                            return (object) [
+                                'event_name' => $jobfair->nama_jobfair,
+                                'event_date' => $jobfair->tanggal_mulai,
+                                'event_time' => 'Unknown Time', // Assuming jobfair doesn't have event_time
+                'note' => $jobfair->ket_jobfair,
+            ];
+        }),
+    )
+    ->merge(
+        $scholarships->map(function ($scholarship) {
+            return (object) [
+                'event_name' => $scholarship->event_name,
+                'event_date' => $scholarship->tanggal_mulai,
+                'event_time' => 'Unknown Time', // Assuming beasiswa doesn't have event_time
+                                'note' => $scholarship->ket_beasiswa,
+                            ];
+                        }),
+                    );
+
+                // Filter future events and sort by standardized date
+                $filteredEvents = $allEvents->filter(function ($event) {
+                    return Carbon::parse($event->event_date)->isFuture();
+                });
+
+                $sortedEvents = $filteredEvents->sortBy('event_date');
+
+                $nearestEvent = $sortedEvents->first();
             @endphp
 
             @if ($nearestEvent)
@@ -31,6 +70,7 @@
             @else
                 <p>Tidak ada acara terdekat.</p>
             @endif
+
 
         </div>
     </div>

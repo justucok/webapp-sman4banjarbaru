@@ -76,7 +76,7 @@
                                 <th scope="col">#</th>
                                 <th scope="col">NAMA</th>
                                 <th scope="col">ANGKATAN</th>
-                                <th scope="col">KELAS</th>
+                                <th scope="col">TAHUN LULUS</th>
                                 <th scope="col">AKSI</th>
                             </tr>
                         </thead>
@@ -88,15 +88,7 @@
                                     <td>{{ $survey->angkatan }}</td>
                                     <td>{{ $survey->thn_lulus }}</td>
                                     <td>
-                                        <!-- Button trigger modal -->
-                                        <button type="button" class="btn" data-bs-toggle="modal"
-                                            data-bs-target="#staticBackdrop"
-                                            data-id="{{$survey->id}}">
-
-                                            View
-                                        </button>
-                                        {{-- <a class="btn" data-bs-target="modal" href="{{ route('survey.show', $survey->id) }}">View</a> --}}
-                                        @include('shared.modal')
+                                        <a class="btn" href="{{ route('survey.edit', $survey->id) }}">View</a>
                                     </td>
                                 </tr>
                             @endforeach
