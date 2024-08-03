@@ -83,7 +83,7 @@
                         <tbody>
                             @foreach ($events as $event)
                                 <tr>
-                                    <th scope="row">{{ $event->id }}</th>
+                                    <th scope="row">{{ $loop->iteration }}</th>
                                     <td>{{ $event->event_date }}</td>
                                     <td>{{ $event->event_name }}</td>
                                     <td>{{ $event->location }}</td>

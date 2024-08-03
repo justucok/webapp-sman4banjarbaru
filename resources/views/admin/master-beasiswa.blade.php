@@ -83,7 +83,7 @@
                         <tbody>
                             @foreach ($beasiswas as $beasiswa)
                                 <tr>
-                                    <th scope="row">{{ $beasiswa->id }}</th>
+                                    <th scope="row">{{ $loop->iteration }}</th>
                                     <td>{{ $beasiswa->nama_beasiswa }}</td>
                                     <td>{{ $beasiswa->url_beasiswa }}</td>
                                     <td>{{ $beasiswa->ket_beasiswa }}</td>

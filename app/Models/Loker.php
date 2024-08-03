@@ -15,7 +15,8 @@ class Loker extends Model
         'kualifikasi',
         'alamat',
         'email',
-        'phone,'
+        'phone',
+        'tanggal',
     ];
 
 }

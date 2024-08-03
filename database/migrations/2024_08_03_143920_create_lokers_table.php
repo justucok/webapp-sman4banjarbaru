@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('alamat');
             $table->string('email')->unique();
             $table->string('phone');
+            $table->date('tanggal');
             $table->timestamps();
         });
     }

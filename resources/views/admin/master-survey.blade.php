@@ -83,7 +83,7 @@
                         <tbody>
                             @foreach ($surveys as $survey)
                                 <tr>
-                                    <th scope="row">{{ $survey->id }}</th>
+                                    <th scope="row">{{ $loop->iteration }}</th>
                                     <td>{{ $survey->nama }}</td>
                                     <td>{{ $survey->angkatan }}</td>
                                     <td>{{ $survey->thn_lulus }}</td>
@@ -92,7 +92,7 @@
                                         <button type="button" class="btn" data-bs-toggle="modal"
                                             data-bs-target="#staticBackdrop"
                                             data-id="{{$survey->id}}">
-                                        
+
                                             View
                                         </button>
                                         {{-- <a class="btn" data-bs-target="modal" href="{{ route('survey.show', $survey->id) }}">View</a> --}}

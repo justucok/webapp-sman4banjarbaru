@@ -14,7 +14,7 @@
                     <div class="card-body d-flex justify-content-between align-items-center">
                         <div>
                             <h5 class="card-title">Jumlah Loker</h5>
-                            <p class="card-text"></p>
+                            <p class="card-text">{{ $lokers->count() }}</p>
                         </div>
                         <div>
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
@@ -38,8 +38,8 @@
                     </div> --}}
                     {{-- end add button --}}
                     <div class="col-6">
-                        <form class="d-flex" action="" method="GET" role="search">
-                            <input class="form-control me-2" type="search" placeholder="Cari jobfair" name="search"
+                        <form class="d-flex" action="{{ route('loker.index') }}" method="GET" role="search">
+                            <input class="form-control me-2" type="search" placeholder="Cari loker" name="search"
                                 aria-label="Search">
                             <button class="btn btn-outline-secondary" type="submit">Search</button>
                         </form>
@@ -57,7 +57,7 @@
 
                     </div>
                     <div class="col pe-4 text-end ">
-                        <a class="btn btn-primary btn-sm" target="blank" href="">Download</a>
+                        <a class="btn btn-primary btn-sm" target="blank" href="{{ route('loker.show') }}">Download</a>
                     </div>
                 </div>
             </div>
@@ -74,14 +74,32 @@
                         <thead>
                             <tr>
                                 <th scope="col">#</th>
-                                <th scope="col">NAMA JOBFAIR</th>
-                                <th scope="col">URL</th>
-                                <th scope="col">KETERANGAN</th>
-                                <th scope="col">AKSI</th>
+                                <th scope="col">JUDUL</th>
+                                <th scope="col">PENYEDIA</th>
+                                <th scope="col">ALAMAT</th>
+                                <th scope="col">E-MAIL</th>
+                                <th scope="col">DEADLINE</th>
                             </tr>
                         </thead>
                         <tbody>
-
+                            @foreach ($lokers as $loker)
+                                <tr>
+                                    <th scope="row">{{ $loop->iteration }}</th>
+                                    <td>{{ $loker->judul_loker }}</td>
+                                    <td>{{ $loker->nama_penyedia }}</td>
+                                    <td>{{ $loker->alamat }}</td>
+                                    <td>{{ $loker->email }}</td>
+                                    <td>{{ $loker->tanggal }}</td>
+                                    <td>
+                                        <a class="btn" href="{{ route('loker.edit', $loker->id) }}">Edit</a>
+                                        <form action="{{ route('loker.destroy', $loker->id) }}" method="POST">
+                                            @csrf
+                                            @method('delete')
+                                            <button type="submit" class="btn btn-toggle text-danger">Hapus</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>

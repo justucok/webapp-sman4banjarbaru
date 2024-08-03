@@ -673,122 +673,99 @@ class AdminController extends Controller
 
     public function indexLoker()
     {
-        // if (!auth()->user()->is_admin) {
-        //     abort(403);
-        // }
+        if (!auth()->user()->is_admin) {
+            abort(403);
+        }
 
-        // $lokers = Loker::orderBy('created_at', 'asc');
+        $lokers = Loker::orderBy('created_at', 'asc');
 
-        // if (request()->has('search')) {
-        //     $jobfairs = $jobfairs->where('nama_jobfair', 'like', '%' . request()->get('search', '') . '%');
-        // }
+        if (request()->has('search')) {
+            $lokers = $lokers->where('judul_loker', 'like', '%' . request()->get('search', '') . '%');
+        }
 
         // dump($jobfair);
 
-        // return view('admin.master-jobfair', [
-        //     'jobfairs' => $jobfairs->get(),
-        // ]);
-        return view('admin.master-loker');
+        return view('admin.master-loker', [
+            'lokers' => $lokers->get(),
+        ]);
     }
 
     public function createLoker()
     {
-        return view('admin.create-jobfair');
+        return view('admin.create-loker');
     }
 
     public function storeLoker(Request $request)
     {
         // Validate the request data
         $validated = $request->validate([
-            'nama_jobfair' => 'required|min:3|max:40',
-            'ket_jobfair' => 'required|max:120',
-            'url_jobfair' => 'required|url',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'tanggal_mulai' => 'required|date',
-            'tanggal_selesai' => 'required|date',
+            'judul_loker' => 'required|min:3|max:40',
+            'nama_penyedia' => 'required|max:120',
+            'deskripsi' => 'required|max:120',
+            'kualifikasi' => 'required|max:120',
+            'alamat' => 'required|max:120',
+            'email' => 'required|email|max:120',
+            'phone' => 'required|numeric',
+            'tanggal' => 'required|date',
         ]);
+        // dd($validated);
 
-        // Check if the image is uploaded
-        if ($request->hasFile('image')) {
-            // Debugging: Check file details
-            $file = $request->file('image');
-            // dd($file->getClientMimeType(), $file->getClientOriginalExtension(), $file->isValid());
+        $loker = Loker::create([
+            'judul_loker' => $validated['judul_loker'],
+            'nama_penyedia' => $validated['nama_penyedia'],
+            'deskripsi' => $validated['deskripsi'],
+            'kualifikasi' => $validated['kualifikasi'],
+            'alamat' => $validated['alamat'],
+            'email' => $validated['email'],
+            'phone' => $validated['phone'],
+            'tanggal' => $validated['tanggal'],
+        ]);
+        $loker->save();
 
-            // Store the image and get the path
-            $imagePath = $request->file('image')->store('images', 'public');
-
-            // Debugging: Check the stored path
-            // dd($imagePath);
-
-            // Create the jobfair record
-            Jobfair::create([
-                'nama_jobfair' => $validated['nama_jobfair'],
-                'ket_jobfair' => $validated['ket_jobfair'],
-                'url_jobfair' => $validated['url_jobfair'],
-                'image' => $imagePath,
-                'tanggal_mulai' => $validated['tanggal_mulai'],
-                'tanggal_selesai' => $validated['tanggal_selesai'],
-            ]);
-
-            // Redirect to the jobfair index with success message
-            return redirect()->route('jobfair.index')->with('success', 'Jobfair created successfully.');
-        }
-
-        // Redirect back with an error message if the image upload fails
-        return redirect()->back()->withErrors(['image' => 'The image upload failed.']);
+        // Redirect to the loker index with success message
+        return redirect()->route('loker.index')->with('success', 'Loker created successfully');
     }
 
-    public function editLoker(Jobfair $jobfair)
+    public function editLoker(Loker $loker)
     {
         $editing = true;
 
-        return view('admin.create-jobfair', compact('jobfair', 'editing'));
+        return view('admin.create-loker', compact('loker', 'editing'));
     }
 
     public function updateLoker(Request $request, $id)
     {
         $validated = request()->validate([
-            'nama_jobfair' => 'required|min:3|max:40',
-            'ket_jobfair' => 'required|max:120',
-            'url_jobfair' => 'required|url',
-            'image' => 'image',
-            'tanggal_mulai' => 'required|date',
-            'tanggal_selesai' => 'required|date',
+            'judul_loker' => 'required|min:3|max:40',
+            'nama_penyedia' => 'required|max:120',
+            'deskripsi' => 'required|max:120',
+            'kualifikasi' => 'required|max:120',
+            'alamat' => 'required|max:120',
+            'email' => 'required|max:120',
+            'phone' => 'required|max:120',
+            'tanggal' => 'required|date'
         ]);
 
-        $jobfair = Jobfair::findOrFail($id);
+        $loker = Loker::findOrFail($id);
 
-        if ($request->hasFile('image')) {
-            // Delete old image if exists
-            if ($jobfair->image && Storage::exists('public/' . $jobfair->image)) {
-                Storage::delete('public/' . $jobfair->image);
-            }
+        $loker->update($validated);
 
-            // Store new image
-            $imagePath = $request->file('image')->store('image', 'public');
-            $validated['image'] = $imagePath;
-        } else {
-            $validated['image'] = $jobfair->image;
-        }
-
-        $jobfair->update($validated);
-
-        return redirect()->route('jobfair.index')->with('success', 'Data Jobfair berhasil diubah!!');
+        return redirect()->route('loker.index')->with('success', 'Data Loker berhasil diubah!!');
     }
 
-    public function destroyLoker(Jobfair $jobfair)
+    public function destroyLoker(Loker $loker)
     {
-        $jobfair->delete();
+        $loker->delete();
 
-        return redirect()->route('jobfair.index')->with('success', 'Data Jobfair berhasil dihapus!!');
+        return redirect()->route('loker.index')->with('success', 'Data Loker berhasil dihapus!!');
     }
 
     public function showLoker()
     {
-        $jobfair = Jobfair::latest()->get();
+        $loker = Loker::latest()->get();
 
-        return view('print-out.jobfair', [
-            'jobfairs' => $jobfair,
+        return view('print-out.loker', [
+            'lokers' => $loker,
         ]);
     }
 

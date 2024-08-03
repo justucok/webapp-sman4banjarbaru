@@ -83,7 +83,7 @@
                         <tbody>
                             @foreach ($jobfairs as $jobfair)
                                 <tr>
-                                    <th scope="row">{{ $jobfair->id }}</th>
+                                    <th scope="row">{{ $loop->iteration }}</th>
                                     <td>{{ $jobfair->nama_jobfair }}</td>
                                     <td>{{ $jobfair->url_jobfair }}</td>
                                     <td>{{ $jobfair->ket_jobfair }}</td>

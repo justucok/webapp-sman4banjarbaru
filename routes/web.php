@@ -149,7 +149,15 @@ Route::get('/master-survey/show', [AdminController::class, 'showSurvey'])-> name
 // Loker Routes
 
 Route::get('/master-loker', [AdminController::class, 'indexloker'])-> name('loker.index');
+Route::get('/master-loker/show', [AdminController::class, 'showloker'])-> name('loker.show');
+Route::get('/master-loker/{loker}/edit', [AdminController::class, 'editloker'])-> name('loker.edit');
+Route::put('/master-loker/{loker}', [AdminController::class, 'updateloker'])-> name('loker.update');
+Route::delete('/master-loker/{loker}', [AdminController::class, 'destroyloker'])-> name('loker.destroy');
 
+Route::get('/loker-create', [AdminController::class, 'createloker'])-> name('loker.create');
+Route::post('/loker-create', [AdminController::class, 'storeloker'])-> name('loker.store');
+
+Route::post('/loker/store', [AdminController::class, 'storeloker'])->name('loker.store');
 // End Loker Routes
 
 // End User Routes
