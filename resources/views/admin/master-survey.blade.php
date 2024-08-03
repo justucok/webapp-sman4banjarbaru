@@ -89,12 +89,14 @@
                                     <td>{{ $survey->thn_lulus }}</td>
                                     <td>
                                         <!-- Button trigger modal -->
-                                        {{-- <button type="button" class="btn" data-bs-toggle="modal"
-                                            data-bs-target="#staticBackdrop">
+                                        <button type="button" class="btn" data-bs-toggle="modal"
+                                            data-bs-target="#staticBackdrop"
+                                            data-id="{{$survey->id}}">
+                                        
                                             View
-                                        </button> --}}
-                                        <a class="btn" data-bs-target="modal" href="{{ route('survey.show', $survey->id) }}">View</a>
-                                        {{-- @include('shared.modal') --}}
+                                        </button>
+                                        {{-- <a class="btn" data-bs-target="modal" href="{{ route('survey.show', $survey->id) }}">View</a> --}}
+                                        @include('shared.modal')
                                     </td>
                                 </tr>
                             @endforeach

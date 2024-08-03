@@ -141,9 +141,15 @@ Route::get('/profile', [UserController::class , 'profile'] )-> name('profile')->
 // Survey Routes
 
 Route::get('/survey', [UserController::class, 'survey'])-> name('survey');
+Route::post('/survey', [UserController::class, 'store'])-> name('survey.store');
 Route::get('/master-survey/show', [AdminController::class, 'showSurvey'])-> name('survey.show');
 
-
 // End Survey Routes
+
+// Loker Routes
+
+Route::get('/master-loker', [AdminController::class, 'indexloker'])-> name('loker.index');
+
+// End Loker Routes
 
 // End User Routes

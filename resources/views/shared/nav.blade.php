@@ -13,6 +13,9 @@
                 <li class="nav-item">
                     <a class="nav-link active" aria-current="page" href="{{ route('dashboard') }}">Event</a>
                 </li>
+                {{-- <li class="nav-item">
+                    <a class="nav-link" href="{{ route('loker') }}">Lowongan Pekerjaan</a>
+                </li> --}}
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('survey') }}">Survey Kepuasan</a>
                 </li>
