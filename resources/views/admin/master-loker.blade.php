@@ -48,7 +48,7 @@
             </div>
             {{-- end search bar --}}
             {{-- download button --}}
-            <div class="container-fluid my-2">
+            <div class="container-fluid my-2 ">
                 <div class="row">
                     <div class="col ps-4">
 
@@ -63,7 +63,7 @@
             </div>
             {{-- end download button --}}
             {{-- start table --}}
-            <div class="container-fluid">
+            <div class="container-fluid border rounded m-4">
                 <div class="row align-items-start p-4">
                     {{-- <div class=" border rounded col">
                      <div class="container my-2">
