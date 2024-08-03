@@ -17,10 +17,10 @@
                     </div>
                 </div>
                 <div class="mb-3">
-                    
+
                     <label for="name" class="form-label">Nama</label>
                     <input type="text" class="form-control" name="name" id="name"
-                        placeholder="Masukan Password Anda">
+                        placeholder="Masukan Nama Lengkap Anda">
                     @error('name')
                         <span class="d-block text-danger mt-1"> {{ $message }} </span>
                     @enderror

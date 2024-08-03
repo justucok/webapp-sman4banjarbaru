@@ -83,9 +83,11 @@
                                             <div class="col-5">
                                                 <label for="image" class="form-label">Image</label>
                                                 @if ($jobfair->image)
-                                                    <div>
-                                                        <p>Current File: {{ basename($jobfair->image) }}</p>
-                                                    </div>
+                                                <div>
+                                                    <img src="{{ asset('storage/' . $jobfair->image) }}"
+                                                        class="img-thumbnail text-danger" alt="Cannot Load Images">
+                                                    <p>Current File: {{ basename($jobfair->image) }}</p>
+                                                </div>
                                                 @else
                                                     <p>No image uploaded</p>
                                                 @endif

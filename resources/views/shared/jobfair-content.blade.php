@@ -1,5 +1,5 @@
 <div class="container mx-auto align-item-center justify-center">
-        <div class="row py-2 justify-content-center">
+        <div class="row justify-content-center">
             @foreach ($jobfairs as $jobfair)
                 <div class="col-4 mb-4">
                     <div class="card mx-auto align-item-center justify-center text-center" style="width: 18rem;">

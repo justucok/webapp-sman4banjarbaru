@@ -1,6 +1,23 @@
 @extends('layout.dashboard')
 
 @section('content')
+<style>
+    .card-img-top {
+        width: 100%;
+        height: 200px; /* Set the height you want for all images */
+        object-fit: cover; /* This will crop the image to fit the dimensions */
+        .equalize-label {
+    display: flex;
+    align-items: baseline;
+}
+
+.equalize-label span {
+    min-width: 150px; /* Atur sesuai kebutuhan */
+}
+
+    }
+</style>
+
     {{-- Img Banner Start --}}
     <div style="position: relative; text-align: center;">
         <img src="https://sman4banjarbaru.sch.id/themes/template3/images/head.jpg" class="img-fluid"

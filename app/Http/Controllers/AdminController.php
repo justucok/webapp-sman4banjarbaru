@@ -441,7 +441,6 @@ class AdminController extends Controller
     public function editBeasiswa(Beasiswa $beasiswa)
     {
         $editing = true;
-        dd($beasiswa->id);
 
         return view('admin.create-beasiswa', compact('beasiswa', 'editing'));
     }

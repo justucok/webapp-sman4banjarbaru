@@ -104,29 +104,29 @@
                                 <div class="mb-3 ">
                                     <label for="judul_loker" class="form-label">Judul Loker</label>
                                     <input type="text" class="form-control" id="judul_loker" name="judul_loker"
-                                        placeholder="Masukan Judul Loker Yang Akan Ditambahkan">
+                                        placeholder="Masukan Posisi Lowongan Pekerjaan">
                                     @error('judul_loker')
                                         <span class="d-block text-danger mt-1"> {{ $message }} </span>
                                     @enderror
                                     <label for="nama_penyedia" class="form-label">Nama Penyedia</label>
                                     <input type="text" class="form-control" id="nama_penyedia" name="nama_penyedia"
-                                        placeholder="Masukan Nama Penyedia Yang Akan Ditambahkan">
+                                        placeholder="Masukan Nama Penyedia Penyedia Lowongan Pekerjaan">
                                     @error('nama_penyedia')
                                         <span class="d-block text-danger mt-1"> {{ $message }} </span>
                                     @enderror
                                     <label for="deskripsi" class="form-label">Deskripsi</label>
-                                    <textarea class="form-control" id="deskripsi" name="deskripsi" rows="3"></textarea>
+                                    <textarea class="form-control" placeholder="Masukan Deskripsi Pekerjaan" id="deskripsi" name="deskripsi" rows="3"></textarea>
                                     @error('deskripsi')
                                         <span class="d-block text-danger mt-1"> {{ $message }} </span>
                                     @enderror
                                     <label for="kualifikasi" class="form-label">Kualifikasi</label>
-                                    <textarea class="form-control" id="kualifikasi" name="kualifikasi" rows="3"></textarea>
+                                    <textarea class="form-control" placeholder="Masukan Kualifikasi yang dibutuhkan" id="kualifikasi" name="kualifikasi" rows="3"></textarea>
                                     @error('kualifikasi')
                                         <span class="d-block text-danger mt-1"> {{ $message }} </span>
                                     @enderror
                                     <label for="alamat" class="form-label">Alamat</label>
                                     <input type="text" class="form-control" id="alamat" name="alamat"
-                                        placeholder="Masukan Alamat Loker Perusahaan">
+                                        placeholder="Masukan Alamat Kantor">
                                     @error('alamat')
                                         <span class="d-block text-danger mt-1"> {{ $message }} </span>
                                     @enderror
@@ -138,7 +138,7 @@
                                     @enderror
                                     <label for="phone" class="form-label">No. Telpon</label>
                                     <input type="text" class="form-control" id="phone" name="phone"
-                                        placeholder="Masukan Nomor Telepon Perusahaan">
+                                        placeholder="Masukan Nomor Telepon Kantor">
                                     @error('phone')
                                         <span class="d-block text-danger mt-1"> {{ $message }} </span>
                                     @enderror

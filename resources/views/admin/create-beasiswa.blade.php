@@ -81,11 +81,11 @@
                                     <div class="col">
                                         <div class="row">
                                             <div class="col-5">
-                                                <label for="image" class="form-label">Image</label>
+                                                {{-- <label for="image" class="form-label">Image</label> --}}
                                                 @if ($beasiswa->image)
                                                     <div>
                                                         <img src="{{ asset('storage/' . $beasiswa->image) }}"
-                                                            alt="Current Image">
+                                                            class="img-thumbnail text-danger" alt="Cannot Load Images">
                                                         <p>Current File: {{ basename($beasiswa->image) }}</p>
                                                     </div>
                                                 @else
