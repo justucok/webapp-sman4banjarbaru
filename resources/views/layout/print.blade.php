@@ -45,12 +45,15 @@
 </head>
 
 <header>
+    {{-- banner print --}}
+    @include('shared.print-banner')
+    {{-- end banner print --}}
     {{-- print header start --}}
     <div class="container-fluid text-center">
         <div class="row m-2">
             <div class="col-2 m-2 text-end">
-                <img src="https://static.schoolmedia.id/assets/socmed/NI/photo/sman4banjarbaru.png" class="img-block"
-                    style="height: 45px; width: auto;" alt="...">
+                <img src="{{ asset('assets/logo.png') }}" class="img-block"
+                    style="height: 45px; width: auto;" alt="SMAN4BANJARBARU">
             </div>
             <div class="col text-start">
                 <h5>SMA Negeri 4 Banjarbaru</h5>

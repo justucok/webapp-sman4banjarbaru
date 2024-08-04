@@ -40,7 +40,7 @@
                     {{-- search bar --}}
                     <div class="container">
                         <form class="d-flex" action="{{ route('alumnis.index') }}" method="GET" role="search">
-                            <input class="form-control me-2" type="search" placeholder="Search" name="search"
+                            <input class="form-control me-2" type="search" placeholder="Cari nama" name="search"
                                 aria-label="Search">
                             <button class="btn btn-outline-secondary" type="submit">Search</button>
                         </form>

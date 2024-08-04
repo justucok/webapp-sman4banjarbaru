@@ -1,6 +1,6 @@
-<div class="col-md-6 d-flex justify-content-center align-items-center">
+<div class="d-flex justify-content-center align-items-center">
     {{-- LOGO --}}
-    <img src="https://sman4banjarbaru.com/assets/images/logo2.png" class="rounded mx-auto d-block"
-        style="max-height: 300px; width: auto;" alt="...">
+    <img src="{{ asset('assets/logo.png') }}" class="d-inline-block"
+        style="max-height: 300px; width: auto;" alt="Logo">
     {{-- END LOGO --}}
 </div>

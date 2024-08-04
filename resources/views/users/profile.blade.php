@@ -7,14 +7,15 @@
         style="height: 300px; width: 100%" alt="...">
     <div
         style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 30px; font-weight: bold;">
-        DATA DIRI ALUMNI
+        PROFILE SAYA
     </div>
 </div>
 {{-- Img Banner End --}}
 {{-- Form --}}
 
 <div class="container border border-2 rounded my-2 ">
-    <form action=" {{ route('store') }} " method="POST">
+    <form action=" {{ route('profile.update', $alumni->id) }} " method="POST">
+        @method('put')
         @csrf
         {{-- Data diri --}}
         <div class="container mt-3 ">

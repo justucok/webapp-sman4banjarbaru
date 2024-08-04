@@ -23,8 +23,7 @@
                                     <i class="bi bi-bootstrap"></i>
                                     <!-- Start Image -->
                                     <div class="text-center">
-                                        <img src="https://static.schoolmedia.id/assets/socmed/NI/photo/sman4banjarbaru.png"
-                                            class="d-inline-block" alt="..." style="height: 200px; width: 200px;">
+                                        @include('shared.logo')
                                         <h4 class="text-dark mt-3 fw-bold">SMA NEGERI 4 BANJARBARU</h4>
                                     </div>
                                     <!-- End Image -->
