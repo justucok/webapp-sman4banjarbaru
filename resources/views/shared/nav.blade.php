@@ -1,8 +1,8 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-light">
     <div class="container-fluid">
         <a class="navbar-brand fw-bold d-none d-sm-flex align-items-center" href="{{ route('dashboard') }}">
-            <img src="{{ asset('assets/logo.png') }}" alt="logo"
-                width="auto" height="50" class="d-inline-block align-text-top">
+            <img src="{{ asset('assets/logo.png') }}" alt="logo" width="auto" height="50"
+                class="d-inline-block align-text-top">
             <div class="brand-text ms-2"> <!-- Reduced margin from 'ms-3' to 'ms-2' -->
                 SISTEM TRACER STUDY
                 <br>
@@ -24,9 +24,11 @@
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('survey') }}">Survey Kepuasan</a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('profile') }}">Profile</a>
-                </li>
+                @if (!Auth::user()->is_admin)
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('profile') }}">Profile</a>
+                    </li>
+                @endif
             </ul>
             <div class="d-flex">
                 <form action="{{ route('logout') }}" method="POST">
