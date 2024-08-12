@@ -95,6 +95,7 @@ Route::put('/beasiswa/{id}', [AdminController::class, 'updateBeasiswa'])->name('
 Route::get('/master-survey', [AdminController::class, 'indexSurvey'])-> name('survey.index');
 Route::get('/master-survey/{survey}/edit', [AdminController::class, 'editSurvey'])-> name('survey.edit');
 Route::get('/master-survey/show', [AdminController::class, 'showSurvey'])->name('survey.show');
+Route::get('/master-survey/show/{survey}', [AdminController::class, 'showSurveyById'])->name('survey.show.id');
 
 // End Survey Route
 
@@ -155,7 +156,6 @@ Route::post('/survey', [UserController::class, 'store'])-> name('survey.store');
 
 // Loker Routes
 Route::get('/loker', [UserController::class, 'loker'])-> name('loker');
-Route::post('/loker', [UserController::class, 'store'])-> name('survey.store');
 
 // End Loker Routes
 

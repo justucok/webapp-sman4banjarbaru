@@ -277,7 +277,7 @@ class AdminController extends Controller
         // Validate the request data
         $validated = $request->validate([
             'nama_jobfair' => 'required|min:3|max:40',
-            'ket_jobfair' => 'required|max:120',
+            'ket_jobfair' => 'required|max:255',
             'url_jobfair' => 'required|url',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'tanggal_mulai' => 'required|date',
@@ -303,7 +303,7 @@ class AdminController extends Controller
             $imagePath = 'assets/' . $image;
 
             // Create the jobfair record
-            $data = Jobfair::create([
+            Jobfair::create([
                 'nama_jobfair' => $validated['nama_jobfair'],
                 'ket_jobfair' => $validated['ket_jobfair'],
                 'url_jobfair' => $validated['url_jobfair'],
@@ -330,7 +330,7 @@ class AdminController extends Controller
     {
         $validated = request()->validate([
             'nama_jobfair' => 'required|min:3|max:40',
-            'ket_jobfair' => 'required|max:120',
+            'ket_jobfair' => 'required|max:255',
             'url_jobfair' => 'required|url',
             'image' => 'image',
             'tanggal_mulai' => 'required|date',
@@ -405,7 +405,7 @@ class AdminController extends Controller
         // Validate the request data
         $validated = $request->validate([
             'nama_beasiswa' => 'required|min:3|max:40',
-            'ket_beasiswa' => 'required|max:120',
+            'ket_beasiswa' => 'required|max:255',
             'url_beasiswa' => 'required|url',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'tanggal_mulai' => 'required|date',
@@ -471,7 +471,7 @@ class AdminController extends Controller
     {
         $validated = request()->validate([
             'nama_beasiswa' => 'required|min:3|max:40',
-            'ket_beasiswa' => 'required|max:120',
+            'ket_beasiswa' => 'required|max:255',
             'url_beasiswa' => 'required|url',
             'image' => 'image',
             'tanggal_mulai' => 'required|date',
@@ -685,7 +685,7 @@ class AdminController extends Controller
 
     public function editSurvey(Survey $survey)
     {
-        // dd($survey->id);
+        // dd($survey);
 
         return view('admin.show-survey', compact('survey'));
     }
@@ -699,6 +699,11 @@ class AdminController extends Controller
         ]);
     }
 
+    public function showSurveyById(Survey $survey)
+    {
+
+        return view('print-out.survey-by-id', compact('survey'));
+    }
     // End Survey Function
 
     // Loker Function
@@ -742,7 +747,7 @@ class AdminController extends Controller
         ]);
         // dd($validated);
 
-        $loker = Loker::create([
+        Loker::create([
             'judul_loker' => $validated['judul_loker'],
             'nama_penyedia' => $validated['nama_penyedia'],
             'deskripsi' => $validated['deskripsi'],
@@ -752,7 +757,7 @@ class AdminController extends Controller
             'phone' => $validated['phone'],
             'tanggal' => $validated['tanggal'],
         ]);
-        $loker->save();
+        // $loker->save();
 
         // Redirect to the loker index with success message
         return redirect()->route('loker.index')->with('success', 'Loker created successfully');
