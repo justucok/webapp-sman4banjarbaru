@@ -10,6 +10,7 @@ use App\Models\Jobfair;
 use App\Models\Loker;
 use App\Models\Survey;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage; // Include this line
 
@@ -285,26 +286,24 @@ class AdminController extends Controller
 
         // Check if the image is uploaded
         if ($request->hasFile('image')) {
-            // Store the image in the 'public/assets' directory
-            $imagePath = $request->file('image')->move(public_path('assets'), $request->file('image')->getClientOriginalName());
 
-            // Save the path in the database
-            $model = new Jobfair(); // Replace 'YourModel' with your actual model
-            $model->image = 'assets/' . $request->file('image')->getClientOriginalName();
+            $file = $request->file('image');
 
-        // if ($request->hasFile('image')) {
-        //     // Debugging: Check file details
-        //     $file = $request->file('image');
-        //     // dd($file->getClientMimeType(), $file->getClientOriginalExtension(), $file->isValid());
+            // Buat hash dari nama file asli (atau dari timestamp untuk variasi)
+            $image = Hash::make($file->getClientOriginalName());
 
-        //     // Store the image and get the path
-        //     $imagePath = $request->file('image')->store('images', 'public');
+            // Bersihkan karakter hash yang tidak diizinkan dalam nama file
+            $image = str_replace(['$', '/', '.'], '', $image);
 
-            // Debugging: Check the stored path
-            // dd($imagePath);
+            // Tambahkan ekstensi asli pada nama file yang sudah di-hash
+            $image .= '.' . $file->getClientOriginalExtension();
+
+            $file->move(public_path('assets'), $image);
+
+            $imagePath = 'assets/' . $image;
 
             // Create the jobfair record
-            Jobfair::create([
+            $data = Jobfair::create([
                 'nama_jobfair' => $validated['nama_jobfair'],
                 'ket_jobfair' => $validated['ket_jobfair'],
                 'url_jobfair' => $validated['url_jobfair'],
@@ -413,21 +412,37 @@ class AdminController extends Controller
             'tanggal_selesai' => 'required|date',
         ]);
 
-        // Check if the image is uploaded
         if ($request->hasFile('image')) {
-            // Debugging: Check file details
-            $file = $request->file('image');
-            // dd($file->getClientMimeType(), $file->getClientOriginalExtension(), $file->isValid());
 
-            // Store the image and get the path
-            // $imagePath = $file->store('images', 'public');
-            $imagePath = $request->file('image')->store('images', 'public');
+            $file = $request->file('image');
+
+            // Buat hash dari nama file asli (atau dari timestamp untuk variasi)
+            $image = Hash::make($file->getClientOriginalName());
+
+            // Bersihkan karakter hash yang tidak diizinkan dalam nama file
+            $image = str_replace(['$', '/', '.'], '', $image);
+
+            // Tambahkan ekstensi asli pada nama file yang sudah di-hash
+            $image .= '.' . $file->getClientOriginalExtension();
+
+            $file->move(public_path('assets'), $image);
+
+            $imagePath = 'assets/' . $image;
+        // Check if the image is uploaded
+        // if ($request->hasFile('image')) {
+        //     // Debugging: Check file details
+        //     $file = $request->file('image');
+        //     // dd($file->getClientMimeType(), $file->getClientOriginalExtension(), $file->isValid());
+
+        //     // Store the image and get the path
+        //     // $imagePath = $file->store('images', 'public');
+        //     $imagePath = $request->file('image')->store('images', 'public');
 
             // Debugging: Check the stored path
             // dd($imagePath);
 
             // Create the beasiswa record
-            Beasiswa::create([
+            $data = Beasiswa::create([
                 'nama_beasiswa' => $validated['nama_beasiswa'],
                 'ket_beasiswa' => $validated['ket_beasiswa'],
                 'url_beasiswa' => $validated['url_beasiswa'],
