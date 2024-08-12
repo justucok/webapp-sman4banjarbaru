@@ -285,12 +285,20 @@ class AdminController extends Controller
 
         // Check if the image is uploaded
         if ($request->hasFile('image')) {
-            // Debugging: Check file details
-            $file = $request->file('image');
-            // dd($file->getClientMimeType(), $file->getClientOriginalExtension(), $file->isValid());
+            // Store the image in the 'public/assets' directory
+            $imagePath = $request->file('image')->move(public_path('assets'), $request->file('image')->getClientOriginalName());
 
-            // Store the image and get the path
-            $imagePath = $request->file('image')->store('images', 'public');
+            // Save the path in the database
+            $model = new Jobfair(); // Replace 'YourModel' with your actual model
+            $model->image = 'assets/' . $request->file('image')->getClientOriginalName();
+
+        // if ($request->hasFile('image')) {
+        //     // Debugging: Check file details
+        //     $file = $request->file('image');
+        //     // dd($file->getClientMimeType(), $file->getClientOriginalExtension(), $file->isValid());
+
+        //     // Store the image and get the path
+        //     $imagePath = $request->file('image')->store('images', 'public');
 
             // Debugging: Check the stored path
             // dd($imagePath);
@@ -304,7 +312,6 @@ class AdminController extends Controller
                 'tanggal_mulai' => $validated['tanggal_mulai'],
                 'tanggal_selesai' => $validated['tanggal_selesai'],
             ]);
-
             // Redirect to the jobfair index with success message
             return redirect()->route('jobfair.index')->with('success', 'Jobfair created successfully.');
         }
