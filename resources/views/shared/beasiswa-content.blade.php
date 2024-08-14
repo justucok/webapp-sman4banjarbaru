@@ -5,7 +5,7 @@
                 <div class="card mx-auto align-item-center justify-center text-center" style="width: 18rem;">
                     <div class="card-body">
                         @if ($scholarship->image)
-                            <img src="{{ asset('storage/' . $scholarship->image) }}" class="card-img-top"
+                            <img src="{{ asset($scholarship->image) }}" class="card-img-top"
                                 alt="{{ $scholarship->nama_beasiswa }}">
                         @else
                             <img src="{{ asset('https://img.freepik.com/free-photo/business-finance-employment-female-successful-entrepreneurs-concept-laughing-pleasant-professional-businesswoman-real-estate-broker-showing-clients-good-deal-carry-laptop-hand_1258-97907.jpg?ga=GA1.1.150392406.1722450813&semt=ais_hybrid') }}"

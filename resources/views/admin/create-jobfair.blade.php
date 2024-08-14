@@ -84,7 +84,7 @@
                                                 <label for="image" class="form-label">Image</label>
                                                 @if ($jobfair->image)
                                                 <div>
-                                                    <img src="{{ asset('storage/' . $jobfair->image) }}"
+                                                    <img src="{{ asset($jobfair->image) }}"
                                                         class="img-thumbnail text-danger" alt="Cannot Load Images">
                                                     <p>Current File: {{ basename($jobfair->image) }}</p>
                                                 </div>

@@ -10,6 +10,7 @@ use App\Models\Jobfair;
 use App\Models\Loker;
 use App\Models\Survey;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage; // Include this line
 
@@ -276,7 +277,7 @@ class AdminController extends Controller
         // Validate the request data
         $validated = $request->validate([
             'nama_jobfair' => 'required|min:3|max:40',
-            'ket_jobfair' => 'required|max:120',
+            'ket_jobfair' => 'required|max:255',
             'url_jobfair' => 'required|url',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'tanggal_mulai' => 'required|date',
@@ -285,23 +286,21 @@ class AdminController extends Controller
 
         // Check if the image is uploaded
         if ($request->hasFile('image')) {
-            // Store the image in the 'public/assets' directory
-            $imagePath = $request->file('image')->move(public_path('assets'), $request->file('image')->getClientOriginalName());
 
-            // Save the path in the database
-            $model = new Jobfair(); // Replace 'YourModel' with your actual model
-            $model->image = 'assets/' . $request->file('image')->getClientOriginalName();
+            $file = $request->file('image');
 
-        // if ($request->hasFile('image')) {
-        //     // Debugging: Check file details
-        //     $file = $request->file('image');
-        //     // dd($file->getClientMimeType(), $file->getClientOriginalExtension(), $file->isValid());
+            // Buat hash dari nama file asli (atau dari timestamp untuk variasi)
+            $image = Hash::make($file->getClientOriginalName());
 
-        //     // Store the image and get the path
-        //     $imagePath = $request->file('image')->store('images', 'public');
+            // Bersihkan karakter hash yang tidak diizinkan dalam nama file
+            $image = str_replace(['$', '/', '.'], '', $image);
 
-            // Debugging: Check the stored path
-            // dd($imagePath);
+            // Tambahkan ekstensi asli pada nama file yang sudah di-hash
+            $image .= '.' . $file->getClientOriginalExtension();
+
+            $file->move(public_path('assets'), $image);
+
+            $imagePath = 'assets/' . $image;
 
             // Create the jobfair record
             Jobfair::create([
@@ -331,7 +330,7 @@ class AdminController extends Controller
     {
         $validated = request()->validate([
             'nama_jobfair' => 'required|min:3|max:40',
-            'ket_jobfair' => 'required|max:120',
+            'ket_jobfair' => 'required|max:255',
             'url_jobfair' => 'required|url',
             'image' => 'image',
             'tanggal_mulai' => 'required|date',
@@ -406,28 +405,44 @@ class AdminController extends Controller
         // Validate the request data
         $validated = $request->validate([
             'nama_beasiswa' => 'required|min:3|max:40',
-            'ket_beasiswa' => 'required|max:120',
+            'ket_beasiswa' => 'required|max:255',
             'url_beasiswa' => 'required|url',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'tanggal_mulai' => 'required|date',
             'tanggal_selesai' => 'required|date',
         ]);
 
-        // Check if the image is uploaded
         if ($request->hasFile('image')) {
-            // Debugging: Check file details
-            $file = $request->file('image');
-            // dd($file->getClientMimeType(), $file->getClientOriginalExtension(), $file->isValid());
 
-            // Store the image and get the path
-            // $imagePath = $file->store('images', 'public');
-            $imagePath = $request->file('image')->store('images', 'public');
+            $file = $request->file('image');
+
+            // Buat hash dari nama file asli (atau dari timestamp untuk variasi)
+            $image = Hash::make($file->getClientOriginalName());
+
+            // Bersihkan karakter hash yang tidak diizinkan dalam nama file
+            $image = str_replace(['$', '/', '.'], '', $image);
+
+            // Tambahkan ekstensi asli pada nama file yang sudah di-hash
+            $image .= '.' . $file->getClientOriginalExtension();
+
+            $file->move(public_path('assets'), $image);
+
+            $imagePath = 'assets/' . $image;
+        // Check if the image is uploaded
+        // if ($request->hasFile('image')) {
+        //     // Debugging: Check file details
+        //     $file = $request->file('image');
+        //     // dd($file->getClientMimeType(), $file->getClientOriginalExtension(), $file->isValid());
+
+        //     // Store the image and get the path
+        //     // $imagePath = $file->store('images', 'public');
+        //     $imagePath = $request->file('image')->store('images', 'public');
 
             // Debugging: Check the stored path
             // dd($imagePath);
 
             // Create the beasiswa record
-            Beasiswa::create([
+            $data = Beasiswa::create([
                 'nama_beasiswa' => $validated['nama_beasiswa'],
                 'ket_beasiswa' => $validated['ket_beasiswa'],
                 'url_beasiswa' => $validated['url_beasiswa'],
@@ -456,7 +471,7 @@ class AdminController extends Controller
     {
         $validated = request()->validate([
             'nama_beasiswa' => 'required|min:3|max:40',
-            'ket_beasiswa' => 'required|max:120',
+            'ket_beasiswa' => 'required|max:255',
             'url_beasiswa' => 'required|url',
             'image' => 'image',
             'tanggal_mulai' => 'required|date',
@@ -670,7 +685,7 @@ class AdminController extends Controller
 
     public function editSurvey(Survey $survey)
     {
-        // dd($survey->id);
+        // dd($survey);
 
         return view('admin.show-survey', compact('survey'));
     }
@@ -684,6 +699,11 @@ class AdminController extends Controller
         ]);
     }
 
+    public function showSurveyById(Survey $survey)
+    {
+
+        return view('print-out.survey-by-id', compact('survey'));
+    }
     // End Survey Function
 
     // Loker Function
@@ -727,7 +747,7 @@ class AdminController extends Controller
         ]);
         // dd($validated);
 
-        $loker = Loker::create([
+        Loker::create([
             'judul_loker' => $validated['judul_loker'],
             'nama_penyedia' => $validated['nama_penyedia'],
             'deskripsi' => $validated['deskripsi'],
@@ -737,7 +757,7 @@ class AdminController extends Controller
             'phone' => $validated['phone'],
             'tanggal' => $validated['tanggal'],
         ]);
-        $loker->save();
+        // $loker->save();
 
         // Redirect to the loker index with success message
         return redirect()->route('loker.index')->with('success', 'Loker created successfully');

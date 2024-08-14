@@ -84,7 +84,7 @@
                                                 {{-- <label for="image" class="form-label">Image</label> --}}
                                                 @if ($beasiswa->image)
                                                     <div>
-                                                        <img src="{{ asset('storage/' . $beasiswa->image) }}"
+                                                        <img src="{{ asset( $beasiswa->image) }}"
                                                             class="img-thumbnail text-danger" alt="Cannot Load Images">
                                                         <p>Current File: {{ basename($beasiswa->image) }}</p>
                                                     </div>

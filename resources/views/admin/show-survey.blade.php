@@ -68,6 +68,7 @@
                         </tbody>
                     </table>
                     <div class="d-grid gap-3 d-md-flex justify-content-md-end my-2">
+                        <a class="text-white btn btn-primary btn-sm" href="{{ route('survey.show.id', $survey->id)}}">Download</a>
                         <a class="text-white btn btn-primary btn-sm" href="{{ route('survey.index') }}">Batal</a>
                     </div>
                 </div>
