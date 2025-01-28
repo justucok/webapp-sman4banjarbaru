@@ -81,7 +81,7 @@ class AdminController extends Controller
         ]);
 
         // dump(request()->get(Alumni::all()));
-
+        
         $alumni = Alumni::create([
             'name' => $validated['name'],
             'birth' => $validated['birth'],

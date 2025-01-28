@@ -6,24 +6,26 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->unsignedBigInteger('alumni_id')->nullable()->after('name');
+            // Only add the column if it doesn't exist
+            if (!Schema::hasColumn('users', 'alumni_id')) {
+                $table->unsignedBigInteger('alumni_id')->nullable()->after('name');
+            }
 
-            $table->foreign('alumni_id')->references('id')->on('alumnis');
+            // Add the foreign key constraint
+            $table->foreign('alumni_id')
+                  ->references('id')
+                  ->on('alumni')
+                  ->onDelete('set null');
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
+            $table->dropForeign(['alumni_id']);
             $table->dropColumn('alumni_id');
         });
     }
