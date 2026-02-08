@@ -7,11 +7,23 @@ use Illuminate\Database\Eloquent\Model;
 
 class Alumni extends Model
 {
+    protected $table = 'alumni';
     use HasFactory;
 
-    protected $fillable = ['name', 'birth', 'address', 'phone', 'graduate', 'class', 'university', 'major', 'job', 'office_address', 'achievement', 'instagram_account', 'facebook_account', 'other_account', 'image_url',];
+    protected $fillable = [
+        'nisn',
+        'name',
+        'email',
+        'birth',
+        'address',
+        'graduation_year',
+        'major',
+        'phone',
+        'is_registered',
+    ];
 
-    public function Account(){
-        return $this->belongsTo(User::class,'alumni_id');
-    }
+    // public function Account()
+    // {
+    //     return $this->belongsTo(User::class, 'alumni_id');
+    // }
 }
