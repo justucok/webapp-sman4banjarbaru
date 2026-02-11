@@ -39,6 +39,12 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
+        if (str_ends_with($request->email, '@sman4banjarbaru.com')) {
+            return redirect()->back()
+                ->withInput()
+                ->withErrors(['email' => 'You cannot use an @sman4banjarbaru.com email address for registration.']);
+        }
+
         // $user = User::create([
         //     'name' => $request->name,
         //     'email' => $request->email,

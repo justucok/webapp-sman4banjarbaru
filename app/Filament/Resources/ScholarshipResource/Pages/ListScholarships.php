@@ -10,6 +10,9 @@ class ListScholarships extends ListRecords
 {
     protected static string $resource = ScholarshipResource::class;
 
+    protected static ?string $title = "Posting Informasi Beasiswa";
+
+
     protected function getHeaderActions(): array
     {
         return [

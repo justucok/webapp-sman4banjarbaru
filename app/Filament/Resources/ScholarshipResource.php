@@ -19,7 +19,9 @@ class ScholarshipResource extends Resource
 
     protected static ?string $navigationLabel = 'Beasiswa';
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-globe-asia-australia';
+
+    protected static ?string $navigationGroup = 'Posting';
 
     public static function form(Form $form): Form
     {

@@ -20,56 +20,70 @@ class AlumniResource extends Resource
 
     protected static ?string $navigationLabel = 'Alumni';
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-document-text';
+
+    protected static ?string $navigationGroup = 'Master Data';
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('nisn')
-                    ->unique()
-                    ->label('NISN')
-                    ->numeric()
-                    ->required()
-                    ->maxLength(255),
-                Forms\Components\TextInput::make('name')
-                    ->label('Nama Lengkap')
-                    ->required()
-                    ->maxLength(255),
-                Forms\Components\TextInput::make('email')
-                    ->email()
-                    ->maxLength(255),
-                Forms\Components\DatePicker::make('birth')
-                    ->label('Tanggal Lahir')
-                    ->required(),
-                Forms\Components\TextInput::make('address')
-                    ->label('Alamat')
-                    ->required()
-                    ->maxLength(255),
-                Forms\Components\Select::make('graduation_year')
-                    ->label('Tahun Kelulusan')
-                    ->placeholder('Pilih Tahun Lulus')
-                    ->options(
-                        collect(range(date('Y'), 1990))->mapWithKeys(fn($year) => [$year => $year])
-                    )
-                    ->searchable()
-                    ->required(),
-                Forms\Components\Select::make('major')
-                    ->label('Jurusan')
-                    ->placeholder('Pilih Jurusan')
-                    ->options(
-                        collect([
-                            'IPA' => 'IPA',
-                            'IPS' => 'IPS',
-                            'Bahasa Indonesia' => 'Bahasa Indonesia',
-                        ])
-                    )
-                    ->native(false)
-                    ->required(),
-                Forms\Components\TextInput::make('phone')
-                    ->label('Nomor Telepon')
-                    ->tel()
-                    ->maxLength(255),
+                Forms\Components\Section::make('Data Pribadi')
+                    ->schema([
+                        Forms\Components\TextInput::make('name')
+                            ->label('Nama Lengkap')
+                            ->required()
+                            ->maxLength(255)
+                            ->columnSpanFull(),
+                        Forms\Components\TextInput::make('nisn')
+                            ->unique()
+                            ->label('NISN')
+                            ->numeric()
+                            ->required()
+                            ->maxLength(255),
+                        Forms\Components\DatePicker::make('birth')
+                            ->label('Tanggal Lahir')
+                            ->required(),
+                        Forms\Components\TextInput::make('email')
+                            ->email()
+                            ->label('Email')
+                            ->maxLength(255),
+                        Forms\Components\TextInput::make('phone')
+                            ->label('Nomor Telepon')
+                            ->tel()
+                            ->maxLength(255),
+                        Forms\Components\TextArea::make('address')
+                            ->label('Alamat')
+                            ->required()
+                            ->columnSpanFull()
+                            ->maxLength(255),
+                    ])
+                    ->columns(2),
+
+                Forms\Components\Section::make('Akademik')
+                    ->schema([
+                        Forms\Components\Select::make('major')
+                            ->label('Jurusan')
+                            ->placeholder('Pilih Jurusan')
+                            ->options(
+                                collect([
+                                    'IPA' => 'IPA',
+                                    'IPS' => 'IPS',
+                                    'Bahasa Indonesia' => 'Bahasa Indonesia',
+                                ])
+                            )
+                            ->native(false)
+                            ->required(),
+                        Forms\Components\Select::make('graduation_year')
+                            ->label('Tahun Kelulusan')
+                            ->placeholder('Pilih Tahun Lulus')
+                            ->options(
+                                collect(range(date('Y'), 1990))->mapWithKeys(fn($year) => [$year => $year])
+                            )
+                            ->searchable()
+                            ->required(),
+                    ])
+                    ->columns(2),
                 // Forms\Components\Toggle::make('is_registered')
                 //     ->required(),
             ]);

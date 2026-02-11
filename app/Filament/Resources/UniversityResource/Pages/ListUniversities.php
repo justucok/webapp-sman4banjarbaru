@@ -10,6 +10,8 @@ class ListUniversities extends ListRecords
 {
     protected static string $resource = UniversityResource::class;
 
+    protected static ?string $title = 'Master Data Universitas';
+
     protected function getHeaderActions(): array
     {
         return [

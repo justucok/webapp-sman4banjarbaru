@@ -1,6 +1,10 @@
 <?php
 
+use App\Http\Controllers\JobController;
+use App\Http\Controllers\LandingController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ScholarshipController;
+use App\Models\Scholarship;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,13 +18,18 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Route::get('/', function () {
+//     return view('welcome');
+// });
+
+Route::get('/', [LandingController::class, 'index'])->name('home.index');
+
+Route::resource('/jobs', JobController::class);
+Route::resource('/scholarships', ScholarshipController::class);
 
 Route::get('/dashboard', function () {
     return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+})->middleware(['auth'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

@@ -10,6 +10,8 @@ class EditAlumni extends EditRecord
 {
     protected static string $resource = AlumniResource::class;
 
+    protected static ?string $title = "Edit Data Alumni";
+
     protected function getHeaderActions(): array
     {
         return [

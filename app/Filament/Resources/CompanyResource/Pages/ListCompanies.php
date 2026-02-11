@@ -10,7 +10,7 @@ class ListCompanies extends ListRecords
 {
     protected static string $resource = CompanyResource::class;
 
-    protected static ?string $title = 'Master Data Company';
+    protected static ?string $title = 'Master Data Perusahaan';
 
     protected function getHeaderActions(): array
     {

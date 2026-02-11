@@ -32,12 +32,15 @@
             </label>
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
+        <div class="flex items-center justify-between mt-4">
+            {{-- @if (Route::has('password.request'))
                 <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
                     {{ __('Forgot your password?') }}
                 </a>
-            @endif
+            @endif --}}
+            <p class="text-sm text-gray-600 mt-2">
+                Having trouble logging in? <br>Please <a href="https://wa.me/+6287844626364" target="blank" class="text-teal-600 underline hover:text-teal-800">contact support</a> for assistance.
+            </p>
 
             <x-primary-button class="ms-3">
                 {{ __('Log in') }}
