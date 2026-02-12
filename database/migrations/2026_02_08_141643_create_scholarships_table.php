@@ -23,6 +23,8 @@ return new class extends Migration
             $table->enum('level', ['d3', 's1', 's2', 's3']);
             $table->date('deadline')->nullable();
 
+            $table->string('application_website')->nullable();
+
             $table->boolean('is_active')->default(true);
             $table->timestamp('published_at')->nullable();
 

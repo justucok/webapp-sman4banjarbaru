@@ -16,6 +16,7 @@ class Scholarship extends Model
         'description',
         'level',
         'deadline',
+        'application_website',
         'is_active',
         'published_at',
     ];

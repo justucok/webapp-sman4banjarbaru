@@ -20,6 +20,11 @@ class Alumni extends Model
         'major',
         'phone',
         'is_registered',
+        'status',
+        'company_name',
+        'job_position',
+        'university_name',
+        'major',
     ];
 
     // public function Account()

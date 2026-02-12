@@ -22,6 +22,12 @@ return new class extends Migration
             $table->string('major')->nullable();
             $table->string('phone')->nullable();
 
+            $table->enum('status', ['bekerja', 'kuliah', 'wirausaha', 'belum_bekerja'])->nullable();
+            $table->string('company_name')->nullable();
+            $table->string('job_position')->nullable();
+            $table->string('university_name')->nullable();
+            $table->string('university_major')->nullable();
+
             $table->boolean('is_registered')->default(false);
             $table->timestamps();
         });
